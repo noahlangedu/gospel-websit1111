@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111b19" />
+  <meta name="description" content="A welcoming Christian community to grow in faith, talk honestly, and find encouragement." />
+  <title>Gathered — Faith, friendship & hope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root{--bg:#f4f1e9;--paper:#fbfaf6;--ink:#1b2925;--muted:#69736d;--green:#29483d;--green2:#3d6252;--gold:#c6a66a;--line:#e3e0d6;--rose:#b77f78;--shadow:0 22px 70px rgba(27,41,37,.11)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;font-size:15px}.grain{pointer-events:none;position:fixed;inset:0;z-index:10;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 7.2%;border-bottom:1px solid rgba(41,72,61,.1);background:rgba(244,241,233,.84);position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}.brand{display:flex;gap:10px;align-items:center;font:600 25px "Playfair Display",serif;letter-spacing:-.7px}.brand-mark{color:var(--gold);font-size:24px}.brand-dot{color:var(--gold)}.nav-links{display:flex;gap:36px;color:#5f6b64;font-size:13px}.nav-links a:hover,.text-link:hover{color:var(--green2)}.top-actions{display:flex;gap:22px;align-items:center}.discord-link{font-size:13px;color:var(--green);font-weight:700}.button{border:0;background:var(--green);color:#fff;border-radius:4px;padding:15px 22px;font:600 13px "DM Sans";letter-spacing:.2px;cursor:pointer;box-shadow:0 7px 18px rgba(41,72,61,.14);transition:.2s}.button:hover{background:#365b4d;transform:translateY(-1px)}.button span{margin-left:12px;color:#d8c18f}.button-small{padding:11px 17px;font-size:12px}
+.hero{min-height:570px;padding:80px 7.2% 76px;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;max-width:1500px;margin:auto}.eyebrow,.section-kicker,.modal-kicker{font-size:10px;font-weight:700;letter-spacing:2.2px;color:var(--green2)}.eyebrow{display:flex;align-items:center;gap:12px}.eyebrow-line{height:1px;width:32px;background:var(--gold)}h1,h2,h3,p{margin-top:0}h1,h2,.room-card h3{font-family:"Playfair Display",serif;font-weight:500}h1{font-size:clamp(48px,5.3vw,76px);line-height:1.04;letter-spacing:-2px;margin:24px 0 22px}h1 em,h2 em{font-weight:500;color:var(--green2)}.hero-lede{font-size:15px;line-height:1.9;color:var(--muted);max-width:450px}.hero-buttons{display:flex;align-items:center;gap:28px;margin-top:32px}.text-link{font-size:13px;font-weight:600}.text-link span{color:var(--gold);padding-left:8px}.hero-note{font-size:11px;color:#78817b;margin-top:48px;letter-spacing:.3px}.online-dot{display:inline-block;width:7px;height:7px;background:#8ba68d;border-radius:50%;margin-right:8px}
+.hero-art{height:390px;position:relative;overflow:hidden;border-radius:3px;background:linear-gradient(160deg,#d8d8c8 0%,#e8d9bd 45%,#b4b9a5 100%);box-shadow:var(--shadow)}.hero-art:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,238,211,.1),rgba(27,51,43,.15))}.sun{position:absolute;width:170px;height:170px;border-radius:50%;background:#f6e5bd;top:55px;right:18%;filter:blur(.2px);box-shadow:0 0 70px rgba(247,226,183,.4)}.mountain{position:absolute;bottom:-4px;width:120%;left:-10%;height:62%;clip-path:polygon(0 100%,15% 48%,28% 66%,43% 23%,57% 60%,72% 18%,88% 61%,100% 38%,100% 100%)}.mountain-back{background:#849486;opacity:.75;transform:translateY(-28px)}.mountain-front{background:#344f43;clip-path:polygon(0 100%,17% 36%,30% 68%,48% 22%,63% 63%,77% 29%,100% 100%)}.art-quote{position:absolute;left:35px;top:42px;color:#344c40}.art-quote span{font:54px Georgia;color:#b99b65;line-height:.8}.art-quote p{font:22px/1.2 "Playfair Display";margin:4px 0 12px}.art-quote small,.support-card small{font-size:8px;letter-spacing:2px}.art-caption{position:absolute;bottom:22px;right:25px;color:#f6f2e7;font-size:10px;letter-spacing:1px}
+.verse-strip{margin:0 7.2%;background:#e9e6da;display:flex;align-items:center;gap:22px;padding:26px 36px;border-left:2px solid var(--gold)}.verse-symbol{font-size:28px;color:var(--gold)}.verse-label{font-size:9px;font-weight:700;letter-spacing:1.8px;color:#778077;margin-bottom:7px}.verse-text{font:17px "Playfair Display";margin:0;color:#34483e}
+.intro-section{padding:115px 7.2% 100px;max-width:1500px;margin:auto}.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:end;margin:20px 0 54px}.intro-grid h2,.support-section h2,.guidelines-section h2,.closing-cta h2{font-size:clamp(35px,4vw,51px);line-height:1.12;letter-spacing:-1px;margin:0}.intro-grid p{max-width:480px;color:var(--muted);font-size:14px;line-height:1.9;margin:0}.room-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}.room-card{padding:38px 40px 32px;min-height:275px;background:var(--paper);border:1px solid var(--line);position:relative}.tough-card{background:#eeece3}.room-icon{font-size:25px;color:var(--gold);margin-bottom:23px}.room-tag{font-size:9px;letter-spacing:1.6px;font-weight:700;color:#899189}.room-card h3{font-size:28px;margin:9px 0}.room-card p{color:var(--muted);font-size:13px;line-height:1.8;max-width:450px}.room-open{border:0;background:none;padding:8px 0 0;color:var(--green);font:700 12px "DM Sans";cursor:pointer}.room-open span{color:var(--gold);padding-left:12px}
+.support-section{background:#253e35;color:#f6f2e8;padding:94px 10%;display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:center;overflow:hidden}.support-section .section-kicker{color:#cbb17d}.support-section h2{margin:22px 0;color:#f5f0e4}.support-section h2 em{color:#c8d0bf}.support-copy>p{color:#c3cbc2;font-size:13px;line-height:1.9;max-width:440px}.support-number{display:flex;gap:18px;align-items:center;margin:27px 0;padding:18px 20px;border:1px solid rgba(230,221,197,.22);width:max-content;max-width:100%}.support-number>span:first-child{font:34px "Playfair Display";color:#d9c18f}.support-number>span:last-child{font-size:12px;line-height:1.5}.support-number small{font-size:10px;color:#b9c3b9}.support-copy .emergency-note{font-size:10px;color:#9eada2;max-width:430px}.support-art{height:320px;position:relative;display:grid;place-items:center}.support-circle{width:270px;height:270px;border-radius:50%;border:1px solid rgba(211,190,145,.45);box-shadow:0 0 0 25px rgba(211,190,145,.035),0 0 0 50px rgba(211,190,145,.025);position:absolute}.support-card{z-index:1;background:#e8e4d6;color:#344b3e;width:235px;padding:30px 27px;box-shadow:0 22px 45px rgba(0,0,0,.2);transform:rotate(-3deg)}.tiny-star{color:#b99a60}.support-card p{font:22px/1.3 "Playfair Display";margin:17px 0}.support-card small{color:#7b887d}.support-leaf{position:absolute;width:60px;height:130px;border:1px solid rgba(206,188,149,.5);border-radius:100% 0 100% 0;transform:rotate(36deg)}.leaf-one{right:10%;top:20px}.leaf-two{left:7%;bottom:10px;transform:rotate(215deg)}
+.guidelines-section{padding:105px 7.2%;max-width:1500px;margin:auto}.guidelines-section h2{margin:20px 0 50px}.guideline-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}.guideline-grid>div{border-top:1px solid #d6d2c5;padding-top:18px}.guideline-grid b{font-size:10px;color:var(--gold);letter-spacing:1px}.guideline-grid h3{font:20px "Playfair Display";margin:17px 0 10px}.guideline-grid p{font-size:12px;line-height:1.8;color:var(--muted)}
+.closing-cta{text-align:center;padding:80px 20px 90px;background:#eae7dc}.closing-star{font-size:28px;color:var(--gold);margin-bottom:15px}.closing-cta h2{font-size:40px}.closing-cta p{color:var(--muted);font-size:13px;margin:14px 0 26px}footer{min-height:90px;padding:20px 7.2%;display:flex;align-items:center;justify-content:space-between;color:#758078;font-size:10px;letter-spacing:.3px}.footer-brand{font-size:20px;color:var(--ink)}.footer-brand .brand-mark{font-size:19px}footer>a:last-child{color:var(--green);font-weight:700}
+.modal.hidden,.hidden{display:none!important}.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px}.modal-backdrop{position:absolute;inset:0;background:rgba(13,26,21,.68);backdrop-filter:blur(5px)}.modal-card{position:relative;background:var(--paper);width:min(100%,460px);padding:42px;box-shadow:var(--shadow);max-height:90vh;overflow:auto}.modal-close{position:absolute;right:17px;top:13px;border:0;background:none;font-size:25px;color:#738078;cursor:pointer}.modal-card h2{font:32px "Playfair Display";margin:12px 0}.modal-intro{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:24px}.modal-card label{display:block;font-size:11px;font-weight:700;color:#52645a;margin:15px 0}.modal-card input{display:block;width:100%;margin-top:8px;padding:13px 14px;border:1px solid #dcded4;background:#fff;font:13px "DM Sans";outline:none}.modal-card input:focus{border-color:var(--green2)}.privacy-note{font-size:10px;line-height:1.6;color:#8a928a}.full-width{width:100%;margin-top:10px}.terms-mini{font-size:10px;color:#858e86;margin:17px 0 0}.terms-mini a{text-decoration:underline}.form-error,.chat-error{color:#a04c42;font-size:11px;margin-top:10px;min-height:14px}
+.chat-view{position:fixed;inset:0;z-index:20;background:#f4f3ed}.chat-shell{height:100%;display:grid;grid-template-columns:235px minmax(0,1fr) 260px;max-width:1600px;margin:auto}.chat-sidebar{background:#263f36;color:#eaece4;padding:27px 17px;display:flex;flex-direction:column}.chat-brand{font-size:23px;color:#fff;margin:0 0 55px 10px}.sidebar-label,.right-kicker,.chat-room-kicker{font-size:9px;letter-spacing:1.7px;color:#9eab9f;font-weight:700}.sidebar-label{margin:0 0 14px 12px}.room-tab{width:100%;border:0;background:transparent;color:#d7e0d7;display:flex;gap:12px;text-align:left;align-items:center;padding:13px 12px;margin:3px 0;border-radius:4px;cursor:pointer}.room-tab.active{background:#3b5b4d;color:white}.room-tab>span:first-child{font-size:19px;color:#d2b77e}.room-tab b{font-size:12px;display:block}.room-tab small{font-size:9px;color:#aebbb0;display:block;margin-top:4px}.sidebar-bottom{margin-top:auto;display:grid;gap:17px;padding:14px 11px}.sidebar-bottom a,.sidebar-bottom button{font:11px "DM Sans";color:#d5ddd4;background:none;border:0;text-align:left;padding:0;cursor:pointer}.sidebar-bottom span{float:right;color:#d1b47b}
+.chat-main{display:flex;flex-direction:column;min-width:0;background:#faf9f5;border-right:1px solid #e7e5dd}.chat-header{padding:27px 32px 21px;border-bottom:1px solid #e9e7df;display:flex;align-items:center;justify-content:space-between;gap:15px}.chat-header h2{font:27px "Playfair Display";margin:7px 0 4px}.chat-header p{font-size:10px;color:#7c867e;margin:0}.chat-user{display:flex;align-items:center;gap:9px;font-size:11px;color:#536158;white-space:nowrap}.user-avatar{width:30px;height:30px;border-radius:50%;background:#e4e0d2;color:#405a4b;display:grid;place-items:center;font:16px "Playfair Display"}.chat-user button{border:0;background:none;color:#758078;cursor:pointer;font-size:18px}.message-list{padding:25px 32px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:18px}.loading-state{text-align:center;color:#89928a;font-size:12px;margin:auto}.message{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;max-width:800px}.message-avatar{width:29px;height:29px;border-radius:50%;background:#e6e3d8;display:grid;place-items:center;font:14px "Playfair Display";color:#52675a}.message-meta{display:flex;align-items:baseline;gap:9px;margin:1px 0 5px}.message-name{font-size:11px;font-weight:700;color:#344a3d}.message-time{font-size:9px;color:#a0a69f}.message-body{font-size:12px;line-height:1.7;color:#4f5c54;white-space:pre-wrap;overflow-wrap:anywhere}.message-tools{display:flex;gap:12px;margin-top:5px}.message-tools button{font-size:9px;color:#9b8271;border:0;background:none;padding:0;cursor:pointer}.message-form{display:flex;gap:10px;padding:15px 25px;border-top:1px solid #e9e7df}.message-form input{flex:1;min-width:0;border:1px solid #e1dfd5;background:#fff;padding:14px 16px;font:12px "DM Sans";outline:none}.message-form input:focus{border-color:#9cae9d}.send-button{width:43px;border:0;background:var(--green);color:white;font-size:21px;cursor:pointer}.chat-footnote{text-align:center;color:#a1a79f;font-size:9px;padding:0 10px 13px}.chat-right{padding:30px 18px;background:#f2f0e8}.right-card{background:#faf9f5;border:1px solid #e5e2d8;padding:20px;margin-bottom:15px}.right-kicker{color:#8a958b}.right-star{font-size:25px;color:var(--gold);margin:20px 0 8px}.verse-card p{font:19px/1.35 "Playfair Display";color:#405448}.verse-card small{font-size:8px;letter-spacing:1.7px;color:#9a8b6b}.right-card h3{font:20px "Playfair Display";margin:18px 0 8px}.right-card>p{font-size:10px;line-height:1.7;color:#7d887f;margin:0}.admin-link{margin:14px 0;border:0;background:none;color:#849087;font:10px "DM Sans";text-decoration:underline;cursor:pointer}.tough-notice{padding:12px 30px;background:#f0e9db;color:#665d4c;font-size:10px;line-height:1.6;border-bottom:1px solid #e6dcc9}.tough-notice a{font-weight:700;text-decoration:underline}.chat-error{padding:0 25px}.admin-modal{width:min(100%,540px)}.admin-panel-title{font:20px "Playfair Display";margin:28px 0 10px}.admin-panel-title small{display:block;font:10px "DM Sans";color:#899189;margin-top:4px}.identity-list{max-height:180px;overflow:auto;border:1px solid var(--line);padding:8px}.identity-row{display:flex;justify-content:space-between;gap:12px;padding:8px;border-bottom:1px solid var(--line);font-size:11px}.identity-row:last-child{border:0}.identity-row span:last-child{color:#7f8b82}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#263f36;color:white;padding:12px 18px;font-size:11px;z-index:50;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.nav-links{display:none}.hero{gap:5%;padding-left:5%;padding-right:5%}.verse-strip{margin:0 5%}.intro-section,.guidelines-section{padding-left:5%;padding-right:5%}.support-section{padding:75px 7%}.chat-shell{grid-template-columns:190px minmax(0,1fr)}.chat-right{display:none}}
+@media(max-width:650px){.topbar{height:68px;padding:0 18px}.topbar .brand{font-size:21px}.discord-link{display:none}.top-actions{gap:0}.button-small{padding:10px 12px}.hero{display:flex;flex-direction:column;align-items:stretch;padding:58px 22px 45px;gap:38px}.hero-art{height:300px}.hero-note{margin-top:30px}.verse-strip{margin:0 18px;padding:20px;gap:13px}.verse-text{font-size:15px}.intro-section{padding:75px 22px}.intro-grid{display:block;margin-bottom:30px}.intro-grid p{margin-top:18px}.room-cards{grid-template-columns:1fr}.room-card{padding:30px 26px}.support-section{grid-template-columns:1fr;padding:68px 24px;gap:25px}.support-art{height:260px}.guidelines-section{padding:75px 22px}.guideline-grid{grid-template-columns:1fr 1fr;gap:25px 18px}.closing-cta{padding:65px 18px}.closing-cta h2{font-size:34px}footer{padding:24px;gap:14px;flex-wrap:wrap}footer>span{order:3;width:100%}.chat-shell{grid-template-columns:1fr}.chat-sidebar{position:absolute;bottom:0;left:0;right:0;height:63px;padding:6px 10px;display:flex;flex-direction:row;align-items:center;z-index:2}.chat-brand,.sidebar-label,.sidebar-bottom{display:none}.room-tab{margin:0;padding:7px 12px;justify-content:center}.room-tab>span:first-child{font-size:18px}.room-tab small{display:none}.room-tab b{font-size:10px}.chat-main{height:calc(100% - 63px);border:0}.chat-header{padding:18px 17px}.chat-header h2{font-size:23px}.chat-header p{max-width:190px;line-height:1.5}.chat-user{font-size:9px}.message-list{padding:20px 16px}.message-form{padding:12px}.chat-footnote{padding-bottom:8px}.tough-notice{padding:10px 16px}.modal-card{padding:35px 24px}.room-tab.active{background:#3b5b4d}}
+
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span><span>gathered<span class="brand-dot">.</span></span></a>
+    <nav class="nav-links">
+      <a href="#about">Our heart</a>
+      <a href="#support">Support</a>
+      <a href="#guidelines">Guidelines</a>
+    </nav>
+    <div class="top-actions">
+      <a class="discord-link" href="https://discord.gg/whRSYSxsD" target="_blank" rel="noreferrer">Discord ↗</a>
+      <button id="joinTop" class="button button-small">Join the community</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A place to belong</div>
+        <h1>You don't have to<br><em>walk alone.</em></h1>
+        <p class="hero-lede">A community built around faith, honest conversations, and showing up for each other — on the good days and the hard ones.</p>
+        <div class="hero-buttons">
+          <button id="joinHero" class="button">Come on in <span>→</span></button>
+          <a class="text-link" href="#about">Get to know us <span>↓</span></a>
+        </div>
+        <div class="hero-note"><span class="online-dot"></span> A community for faith, friendship & hope</div>
+      </div>
+      <div class="hero-art" aria-label="Peaceful sunrise over a mountain landscape">
+        <div class="sun"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+        <div class="art-quote"><span>“</span><p>Be still, and know<br>that I am God.</p><small>PSALM 46:10</small></div>
+        <div class="art-caption">A little light goes a long way.</div>
+      </div>
+    </section>
+
+    <section class="verse-strip">
+      <div class="verse-symbol">✧</div>
+      <div>
+        <p class="verse-label">A reminder for the heavy days · Psalm 34:18</p>
+        <p class="verse-text">“The Lord is close to the brokenhearted and saves those who are crushed in spirit.”</p>
+      </div>
+    </section>
+
+    <section id="about" class="intro-section">
+      <div class="section-kicker">WHY WE'RE HERE</div>
+      <div class="intro-grid">
+        <h2>Faith is a journey.<br><em>Let's take it together.</em></h2>
+        <p>Whether you're growing closer to God, asking questions, making friends, or just need someone to listen — there's room for you here. No pretending. No pressure to have everything figured out.</p>
+      </div>
+      <div class="room-cards">
+        <article class="room-card community-card">
+          <div class="room-icon">✦</div><div class="room-tag">EVERYDAY CONVERSATION</div>
+          <h3>The Community</h3>
+          <p>Talk about life, faith, Scripture, prayer, music, and whatever's on your mind. Get to know people who want to grow together.</p>
+          <button class="room-open" data-room="community">Enter the community <span>↗</span></button>
+        </article>
+        <article class="room-card tough-card">
+          <div class="room-icon">♡</div><div class="room-tag">A GENTLER SPACE</div>
+          <h3>Tough Times</h3>
+          <p>For the days that feel heavier. Share what you're going through, ask for prayer, or simply be heard without judgment.</p>
+          <button class="room-open" data-room="tough-times">Visit Tough Times <span>↗</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section id="support" class="support-section">
+      <div class="support-copy">
+        <div class="section-kicker">YOU MATTER. ALWAYS.</div>
+        <h2>It's okay to<br><em>not be okay.</em></h2>
+        <p>You deserve care, patience, and support. You can talk with the community, but you never have to carry something dangerous or overwhelming alone.</p>
+        <a class="support-number" href="tel:988"><span>988</span><span>Call or text the Suicide & Crisis Lifeline<br><small>Free · Confidential · 24/7 in the U.S.</small></span></a>
+        <p class="emergency-note">If you or someone else is in immediate danger, call 911 or go to the nearest emergency department. This community is peer support, not professional or emergency care.</p>
+      </div>
+      <div class="support-art">
+        <div class="support-circle"></div>
+        <div class="support-card"><span class="tiny-star">✦</span><p>“You are seen.<br>You are loved.<br>You are not alone.”</p><small>TAKE IT ONE DAY AT A TIME</small></div>
+        <div class="support-leaf leaf-one"></div><div class="support-leaf leaf-two"></div>
+      </div>
+    </section>
+
+    <section id="guidelines" class="guidelines-section">
+      <div class="section-kicker">HOW WE CARE FOR EACH OTHER</div>
+      <h2>A few things we believe in.</h2>
+      <div class="guideline-grid">
+        <div><b>01</b><h3>Lead with kindness.</h3><p>Be respectful. No harassment, bullying, hate speech, threats, or personal attacks.</p></div>
+        <div><b>02</b><h3>Respect privacy.</h3><p>Don't share another member's personal information, screenshots, or stories outside the community.</p></div>
+        <div><b>03</b><h3>Make room for questions.</h3><p>People are at different points in their faith. Encourage; don't shame, pressure, or argue people down.</p></div>
+        <div><b>04</b><h3>Support, not treatment.</h3><p>Listen and encourage, but don't diagnose, give dangerous advice, or present yourself as a professional counselor.</p></div>
+      </div>
+    </section>
+
+    <section class="closing-cta">
+      <div class="closing-star">✧</div><h2>There's a seat for you here.</h2>
+      <p>Come as you are. Let's keep growing.</p>
+      <button id="joinBottom" class="button">Join the community <span>→</span></button>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">✦</span><span>gathered<span class="brand-dot">.</span></span></a><span>Built on faith. Held together by kindness.</span><a href="https://discord.gg/whRSYSxsD" target="_blank" rel="noreferrer">Find us on Discord ↗</a></footer>
+
+  <div id="joinModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+    <div class="modal-backdrop" data-close="join"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="join" aria-label="Close">×</button>
+      <div class="modal-kicker">WELCOME IN</div><h2 id="joinTitle">Let's get to know you.</h2>
+      <p class="modal-intro">Your gamertag is what everyone sees. Your real name is stored separately and only the site admin can access it.</p>
+      <form id="joinForm">
+        <label>Gamertag <input id="gamertag" maxlength="24" minlength="2" placeholder="The name everyone sees" required></label>
+        <label>Real name <input id="realName" maxlength="100" placeholder="Private — admin only" required></label>
+        <p class="privacy-note">Please don't use a name or details that make you feel unsafe. Your real name is not shown in chat.</p>
+        <button class="button full-width" type="submit">Enter the community →</button>
+      </form>
+      <div id="joinError" class="form-error" role="alert"></div>
+      <p class="terms-mini">By joining, you agree to our <a href="#guidelines" data-close="join">community guidelines</a>.</p>
+    </div>
+  </div>
+
+  <div id="chatView" class="chat-view hidden">
+    <div class="chat-shell">
+      <aside class="chat-sidebar">
+        <a class="brand chat-brand" href="#"><span class="brand-mark">✦</span><span>gathered<span class="brand-dot">.</span></span></a>
+        <div class="sidebar-label">YOUR SPACES</div>
+        <button class="room-tab active" data-room="community"><span>✦</span><span><b>Community</b><small>Faith & everyday life</small></span></button>
+        <button class="room-tab" data-room="tough-times"><span>♡</span><span><b>Tough Times</b><small>Support & encouragement</small></span></button>
+        <div class="sidebar-bottom">
+          <a href="#support" id="sidebarSupport">Need support? <span>↗</span></a>
+          <a href="https://discord.gg/whRSYSxsD" target="_blank" rel="noreferrer">Our Discord <span>↗</span></a>
+          <button id="leaveChat">← Back to home</button>
+        </div>
+      </aside>
+      <section class="chat-main">
+        <header class="chat-header">
+          <div><div class="chat-room-kicker">YOU'RE IN</div><h2 id="roomTitle">The Community</h2><p id="roomSubtitle">A place for faith, friendship, and everyday conversation.</p></div>
+          <div class="chat-user"><span class="user-avatar" id="userAvatar">G</span><span id="currentGamertag">Guest</span><button id="signOut" title="Sign out">↪</button></div>
+        </header>
+        <div id="toughNotice" class="tough-notice hidden"><b>A gentle reminder:</b> You deserve real support. If you're thinking about suicide or may hurt yourself, call or text <a href="tel:988">988</a> in the U.S. If you're in immediate danger, call 911. You can share here, but this is not emergency care.</div>
+        <div id="messageList" class="message-list"><div class="loading-state">Opening the room…</div></div>
+        <form id="messageForm" class="message-form">
+          <input id="messageInput" maxlength="1200" autocomplete="off" placeholder="Write a message…" required>
+          <button class="send-button" type="submit" aria-label="Send message">↑</button>
+        </form>
+        <div id="chatError" class="chat-error" role="alert"></div>
+        <div class="chat-footnote">Be kind. Protect each other's privacy. Messages may be moderated.</div>
+      </section>
+      <aside class="chat-right">
+        <div class="right-card verse-card"><div class="right-kicker">A LITTLE REMINDER</div><div class="right-star">✧</div><p>“Be strong and take heart, all you who hope in the Lord.”</p><small>PSALM 31:24</small></div>
+        <div class="right-card"><div class="right-kicker">COMMUNITY PROMISE</div><h3>Come as you are.</h3><p>You don't need perfect words or perfect faith. Treat people with patience and leave room for grace.</p></div>
+        <button id="adminOpen" class="admin-link">Admin sign in</button>
+      </aside>
+    </div>
+  </div>
+
+  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="admin"></div>
+    <div class="modal-card admin-modal">
+      <button class="modal-close" data-close="admin" aria-label="Close">×</button>
+      <div class="modal-kicker">SITE OWNER</div><h2>Admin access</h2>
+      <form id="adminLoginForm">
+        <label>Email <input id="adminEmail" type="email" autocomplete="username" value="noahlangedu@gmail.com" required></label>
+        <label>Password <input id="adminPassword" type="password" autocomplete="current-password" required></label>
+        <button class="button full-width" type="submit">Sign in</button>
+      </form>
+      <div id="adminError" class="form-error" role="alert"></div>
+      <div id="adminPanel" class="hidden">
+        <div class="admin-panel-title">Member identities <small>Private — admin only</small></div>
+        <div id="identityList" class="identity-list"></div>
+        <p class="privacy-note">Moderation tools are available on each message in the chat. Assign the admin role to your account in Supabase Auth user app_metadata.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
+
+const SUPABASE_URL = "https://crkrzwckqnkbkeljyouv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_lEJ2m_fOAUsN4pAqBg-FTw_TPRXNVPj";
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const API = "community-api";
+const $ = (id) => document.getElementById(id);
+let sessionUser = null;
+let gamertag = "";
+let currentRoom = "community";
+let subscription = null;
+let adminMode = false;
+
+const roomInfo = {
+  community: { title: "The Community", subtitle: "A place for faith, friendship, and everyday conversation." },
+  "tough-times": { title: "Tough Times", subtitle: "A gentler space to be heard, encouraged, and supported." }
+};
+
+function toast(message) {
+  const el = $("toast"); el.textContent = message; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2600);
+}
+function showModal(id) { $(id).classList.remove("hidden"); }
+function hideModal(id) { $(id).classList.add("hidden"); }
+function showError(id, message) { $(id).textContent = message || ""; }
+function openJoin() {
+  if (sessionUser && gamertag) { openChat("community"); return; }
+  showModal("joinModal");
+}
+$("joinTop").addEventListener("click", openJoin);
+$("joinHero").addEventListener("click", openJoin);
+$("joinBottom").addEventListener("click", openJoin);
+document.querySelectorAll(".room-open").forEach(btn => btn.addEventListener("click", () => {
+  if (sessionUser && gamertag) openChat(btn.dataset.room);
+  else { openJoin(); toast("Join first to enter a chat room."); }
+}));
+document.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", () => hideModal(el.dataset.close + "Modal")));
+$("leaveChat").addEventListener("click", () => { $("chatView").classList.add("hidden"); window.scrollTo(0,0); });
+$("sidebarSupport").addEventListener("click", () => { $("chatView").classList.add("hidden"); });
+$("signOut").addEventListener("click", async () => {
+  await supabase.auth.signOut(); sessionUser = null; gamertag = ""; adminMode = false;
+  $("chatView").classList.add("hidden"); toast("You have signed out.");
+});
+$("adminOpen").addEventListener("click", () => showModal("adminModal"));
+
+async function invoke(action, payload = {}) {
+  const { data, error } = await supabase.functions.invoke(API, { body: { action, ...payload } });
+  if (error) throw new Error(data?.error || error.message || "Request failed.");
+  if (data?.error) throw new Error(data.error);
+  return data;
+}
+
+$("joinForm").addEventListener("submit", async (event) => {
+  event.preventDefault(); showError("joinError", "");
+  const button = $("joinForm").querySelector("button"); button.disabled = true; button.textContent = "Joining…";
+  try {
+    let { data: { session } } = await supabase.auth.getSession();
+    if (!session) {
+      const { data, error } = await supabase.auth.signInAnonymously();
+      if (error) throw new Error(error.message.includes("Anonymous") ? "Anonymous sign-in is not enabled yet. In Supabase, open Authentication → Sign In / Providers → Anonymous Sign-Ins and enable it." : error.message);
+      session = data.session;
+    }
+    sessionUser = session.user;
+    gamertag = $("gamertag").value.trim();
+    await invoke("create-profile", { gamertag, realName: $("realName").value.trim() });
+    hideModal("joinModal"); openChat("community"); toast("Welcome in, " + gamertag + ".");
+  } catch (error) { showError("joinError", error.message); }
+  finally { button.disabled = false; button.textContent = "Enter the community →"; }
+});
+
+async function restoreSession() {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) return;
+  sessionUser = session.user;
+  const { data } = await supabase.from("member_profiles").select("gamertag").eq("user_id", session.user.id).maybeSingle();
+  if (data?.gamertag) { gamertag = data.gamertag; $("currentGamertag").textContent = gamertag; $("userAvatar").textContent = gamertag.slice(0,1).toUpperCase(); }
+}
+function openChat(room) {
+  currentRoom = room;
+  $("chatView").classList.remove("hidden");
+  $("roomTitle").textContent = roomInfo[room].title;
+  $("roomSubtitle").textContent = roomInfo[room].subtitle;
+  $("toughNotice").classList.toggle("hidden", room !== "tough-times");
+  document.querySelectorAll(".room-tab").forEach(tab => tab.classList.toggle("active", tab.dataset.room === room));
+  $("currentGamertag").textContent = gamertag;
+  $("userAvatar").textContent = gamertag.slice(0,1).toUpperCase();
+  loadMessages();
+  if (subscription) supabase.removeChannel(subscription);
+  subscription = supabase.channel("chat-" + room)
+    .on("postgres_changes", { event: "*", schema: "public", table: "chat_messages", filter: "room=eq." + room }, () => loadMessages())
+    .subscribe();
+}
+document.querySelectorAll(".room-tab").forEach(tab => tab.addEventListener("click", () => openChat(tab.dataset.room)));
+
+async function loadMessages() {
+  const list = $("messageList");
+  const { data: messages, error } = await supabase.from("chat_messages").select("id,user_id,room,body,created_at").eq("room", currentRoom).order("created_at", { ascending: true }).limit(100);
+  if (error) { list.innerHTML = '<div class="loading-state">Could not load messages. Please refresh.</div>'; return; }
+  if (!messages?.length) { list.innerHTML = '<div class="loading-state">It’s quiet in here. You can be the first to say hello. ✦</div>'; return; }
+  const ids = [...new Set(messages.map(m => m.user_id))];
+  const { data: profiles } = await supabase.from("member_profiles").select("user_id,gamertag").in("user_id", ids);
+  const names = Object.fromEntries((profiles || []).map(p => [p.user_id, p.gamertag]));
+  list.replaceChildren();
+  messages.forEach(message => {
+    const name = names[message.user_id] || "Community member";
+    const item = document.createElement("article"); item.className = "message";
+    const avatar = document.createElement("div"); avatar.className = "message-avatar"; avatar.textContent = name.slice(0,1).toUpperCase();
+    const content = document.createElement("div");
+    const meta = document.createElement("div"); meta.className = "message-meta";
+    const who = document.createElement("span"); who.className = "message-name"; who.textContent = name;
+    const when = document.createElement("span"); when.className = "message-time"; when.textContent = new Date(message.created_at).toLocaleString([], { hour: "numeric", minute: "2-digit" });
+    meta.append(who, when);
+    const body = document.createElement("div"); body.className = "message-body"; body.textContent = message.body;
+    const tools = document.createElement("div"); tools.className = "message-tools";
+    if (sessionUser && message.user_id !== sessionUser.id) {
+      const report = document.createElement("button"); report.textContent = "Report"; report.addEventListener("click", () => reportMessage(message.id)); tools.append(report);
+    }
+    if (adminMode) {
+      const mute = document.createElement("button"); mute.textContent = "Mute member"; mute.addEventListener("click", () => moderate("mute", message.user_id));
+      const hide = document.createElement("button"); hide.textContent = "Hide message"; hide.addEventListener("click", () => moderate("hide-message", message.user_id, message.id));
+      tools.append(mute, hide);
+    }
+    content.append(meta, body); if (tools.childElementCount) content.append(tools);
+    item.append(avatar, content); list.append(item);
+  });
+  list.scrollTop = list.scrollHeight;
+}
+async function reportMessage(messageId) {
+  const reason = prompt("What is the concern? Please keep it brief.");
+  if (!reason) return;
+  const { error } = await supabase.from("message_reports").insert({ reporter_id: sessionUser.id, message_id: messageId, reason: reason.slice(0,500) });
+  if (error) toast("Could not submit report: " + error.message); else toast("Report sent to the moderators. Thank you.");
+}
+async function moderate(action, targetUserId, messageId) {
+  const reason = prompt("Reason for moderation (optional):") || "";
+  try { await invoke("moderate", { moderationAction: action, targetUserId, messageId, reason }); toast("Moderation action completed."); loadMessages(); }
+  catch (error) { toast(error.message); }
+}
+$("messageForm").addEventListener("submit", async (event) => {
+  event.preventDefault(); showError("chatError", "");
+  const input = $("messageInput"); const body = input.value.trim(); if (!body) return;
+  const button = $("messageForm").querySelector("button"); button.disabled = true;
+  try { await invoke("send-message", { room: currentRoom, body }); input.value = ""; await loadMessages(); }
+  catch (error) { showError("chatError", error.message); }
+  finally { button.disabled = false; input.focus(); }
+});
+
+$("adminLoginForm").addEventListener("submit", async (event) => {
+  event.preventDefault(); showError("adminError", "");
+  const { data, error } = await supabase.auth.signInWithPassword({ email: $("adminEmail").value.trim(), password: $("adminPassword").value });
+  if (error) { showError("adminError", error.message); return; }
+  if (data.user?.app_metadata?.role !== "admin") { await supabase.auth.signOut(); showError("adminError", "This account does not have the admin role yet. Set app_metadata.role to admin in Supabase Auth → Users."); return; }
+  sessionUser = data.user; adminMode = true;
+  $("adminPanel").classList.remove("hidden");
+  try {
+    const result = await invoke("admin-identities");
+    const target = $("identityList"); target.replaceChildren();
+    (result.identities || []).forEach(person => {
+      const row = document.createElement("div"); row.className = "identity-row";
+      const real = document.createElement("strong"); real.textContent = person.real_name;
+      const id = document.createElement("span"); id.textContent = person.user_id.slice(0,8) + "…";
+      row.append(real,id); target.append(row);
+    });
+    if (!result.identities?.length) target.textContent = "No member identities yet.";
+    toast("Admin access enabled.");
+    hideModal("adminModal"); $("chatView").classList.remove("hidden"); loadMessages();
+  } catch (err) { showError("adminError", err.message); }
+});
+
+await restoreSession();
+
+  </script>
+</body>
+</html>
