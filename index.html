@@ -26,6 +26,25 @@ a{color:inherit;text-decoration:none}.topbar{height:82px;display:flex;align-item
 @media(max-width:900px){.nav-links{display:none}.hero{gap:5%;padding-left:5%;padding-right:5%}.verse-strip{margin:0 5%}.intro-section,.guidelines-section{padding-left:5%;padding-right:5%}.support-section{padding:75px 7%}.chat-shell{grid-template-columns:190px minmax(0,1fr)}.chat-right{display:none}}
 @media(max-width:650px){.topbar{height:68px;padding:0 18px}.topbar .brand{font-size:21px}.discord-link{display:none}.top-actions{gap:0}.button-small{padding:10px 12px}.hero{display:flex;flex-direction:column;align-items:stretch;padding:58px 22px 45px;gap:38px}.hero-art{height:300px}.hero-note{margin-top:30px}.verse-strip{margin:0 18px;padding:20px;gap:13px}.verse-text{font-size:15px}.intro-section{padding:75px 22px}.intro-grid{display:block;margin-bottom:30px}.intro-grid p{margin-top:18px}.room-cards{grid-template-columns:1fr}.room-card{padding:30px 26px}.support-section{grid-template-columns:1fr;padding:68px 24px;gap:25px}.support-art{height:260px}.guidelines-section{padding:75px 22px}.guideline-grid{grid-template-columns:1fr 1fr;gap:25px 18px}.closing-cta{padding:65px 18px}.closing-cta h2{font-size:34px}footer{padding:24px;gap:14px;flex-wrap:wrap}footer>span{order:3;width:100%}.chat-shell{grid-template-columns:1fr}.chat-sidebar{position:absolute;bottom:0;left:0;right:0;height:63px;padding:6px 10px;display:flex;flex-direction:row;align-items:center;z-index:2}.chat-brand,.sidebar-label,.sidebar-bottom{display:none}.room-tab{margin:0;padding:7px 12px;justify-content:center}.room-tab>span:first-child{font-size:18px}.room-tab small{display:none}.room-tab b{font-size:10px}.chat-main{height:calc(100% - 63px);border:0}.chat-header{padding:18px 17px}.chat-header h2{font-size:23px}.chat-header p{max-width:190px;line-height:1.5}.chat-user{font-size:9px}.message-list{padding:20px 16px}.message-form{padding:12px}.chat-footnote{padding-bottom:8px}.tough-notice{padding:10px 16px}.modal-card{padding:35px 24px}.room-tab.active{background:#3b5b4d}}
 
+
+/* Credits */
+.credits-section{padding:88px 7.2% 96px;max-width:1500px;margin:auto;text-align:center}
+.credits-section h2{font:500 clamp(34px,4vw,49px) "Playfair Display",serif;letter-spacing:-1px;margin:18px 0 12px}
+.credits-section h2 em{color:var(--green2);font-weight:500}
+.credits-intro{color:var(--muted);font-size:13px;line-height:1.8;margin:0 auto 35px;max-width:510px}
+.credits-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;text-align:left}
+.credit-card{background:var(--paper);border:1px solid var(--line);padding:26px 28px;min-height:150px}
+.credit-star{display:block;color:var(--gold);font-size:20px;margin-bottom:18px}
+.credit-role{font-size:9px;letter-spacing:1.7px;font-weight:700;color:#899189}
+.credit-card h3{font:23px "Playfair Display",serif;color:var(--green);margin:8px 0 0}
+/* Background music control */
+.music-toggle{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:9px;border:1px solid rgba(230,221,197,.3);border-radius:999px;background:#253e35;color:#f8f5ec;padding:12px 17px;font:600 11px "DM Sans",sans-serif;letter-spacing:.2px;box-shadow:0 8px 25px rgba(20,35,29,.24);cursor:pointer}
+.music-toggle:hover{background:#365b4d}
+.music-toggle .music-symbol{font-size:16px;color:#d9c18f;line-height:1}
+.music-toggle[aria-pressed="true"] .music-symbol{animation:musicPulse 1.2s ease-in-out infinite alternate}
+@keyframes musicPulse{from{transform:scale(.92)}to{transform:scale(1.12)}}
+@media(max-width:760px){.credits-section{padding:65px 7.2%}.credits-grid{grid-template-columns:1fr}.credit-card{min-height:auto;padding:22px 24px}.music-toggle{right:12px;bottom:12px;padding:11px 14px}}
+
   </style>
 </head>
 <body>
@@ -118,6 +137,18 @@ a{color:inherit;text-decoration:none}.topbar{height:82px;display:flex;align-item
       </div>
     </section>
 
+
+    <section id="credits" class="credits-section">
+      <div class="section-kicker">MADE POSSIBLE BY</div>
+      <h2>People behind <em>Gathered.</em></h2>
+      <p class="credits-intro">A little appreciation for the people helping bring this community to life.</p>
+      <div class="credits-grid">
+        <article class="credit-card"><span class="credit-star">✦</span><div class="credit-role">CREATOR</div><h3>PiLLTae</h3></article>
+        <article class="credit-card"><span class="credit-star">✦</span><div class="credit-role">SOCIAL MEDIA MANAGER</div><h3>Elliot</h3></article>
+        <article class="credit-card"><span class="credit-star">♫</span><div class="credit-role">MUSIC DEVELOPER</div><h3>KL4YZZ!</h3></article>
+      </div>
+    </section>
+
     <section class="closing-cta">
       <div class="closing-star">✧</div><h2>There's a seat for you here.</h2>
       <p>Come as you are. Let's keep growing.</p>
@@ -127,6 +158,15 @@ a{color:inherit;text-decoration:none}.topbar{height:82px;display:flex;align-item
 
   <footer><a class="brand footer-brand" href="#"><span class="brand-mark">✦</span><span>gathered<span class="brand-dot">.</span></span></a><span>Built on faith. Held together by kindness.</span><a href="https://discord.gg/whRSYSxsD" target="_blank" rel="noreferrer">Find us on Discord ↗</a></footer>
 
+
+  <audio id="backgroundMusic" preload="auto" loop>
+    <source src="./background-music.mp3" type="audio/mpeg">
+  </audio>
+  <button id="musicToggle" class="music-toggle" type="button" aria-pressed="false" aria-label="Play background music">
+    <span class="music-symbol" aria-hidden="true">♫</span>
+    <span id="musicLabel">Tap to play music</span>
+  </button>
+
   <div id="joinModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
     <div class="modal-backdrop" data-close="join"></div>
     <div class="modal-card">
@@ -134,11 +174,14 @@ a{color:inherit;text-decoration:none}.topbar{height:82px;display:flex;align-item
       <div class="modal-kicker">WELCOME IN</div><h2 id="joinTitle">Let's get to know you.</h2>
       <p class="modal-intro">Your gamertag is what everyone sees. Your real name is stored separately and only the site admin can access it.</p>
       <form id="joinForm">
-        <label>Gamertag <input id="gamertag" maxlength="24" minlength="2" placeholder="The name everyone sees" required></label>
-        <label>Real name <input id="realName" maxlength="100" placeholder="Private — admin only" required></label>
-        <p class="privacy-note">Please don't use a name or details that make you feel unsafe. Your real name is not shown in chat.</p>
-        <button class="button full-width" type="submit">Enter the community →</button>
+        <label>Email address <input id="memberEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password <input id="memberPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></label>
+        <label id="gamertagLabel">Gamertag <input id="gamertag" maxlength="24" minlength="2" placeholder="The name everyone sees" required></label>
+        <label id="realNameLabel">Real name <input id="realName" maxlength="100" placeholder="Private — admin only" required></label>
+        <p id="joinPrivacy" class="privacy-note">Your gamertag is public. Your real name is private and only available to the site admin. Use an email you can access.</p>
+        <button id="joinSubmit" class="button full-width" type="submit">Create account →</button>
       </form>
+      <button id="authModeToggle" class="admin-link" type="button">Already have an account? Sign in</button>
       <div id="joinError" class="form-error" role="alert"></div>
       <p class="terms-mini">By joining, you agree to our <a href="#guidelines" data-close="join">community guidelines</a>.</p>
     </div>
@@ -212,6 +255,7 @@ let gamertag = "";
 let currentRoom = "community";
 let subscription = null;
 let adminMode = false;
+let authMode = "signup";
 
 const roomInfo = {
   community: { title: "The Community", subtitle: "A place for faith, friendship, and everyday conversation." },
@@ -252,22 +296,65 @@ async function invoke(action, payload = {}) {
   return data;
 }
 
+function setAuthMode(mode) {
+  authMode = mode;
+  const signingUp = mode === "signup";
+  $("joinTitle").textContent = signingUp ? "Create your account." : "Welcome back.";
+  $("joinSubmit").textContent = signingUp ? "Create account →" : "Sign in →";
+  $("authModeToggle").textContent = signingUp ? "Already have an account? Sign in" : "Need an account? Create one";
+  $("gamertagLabel").classList.remove("hidden");
+  $("realNameLabel").classList.remove("hidden");
+  $("gamertag").required = signingUp;
+  $("realName").required = signingUp;
+  $("memberPassword").autocomplete = signingUp ? "new-password" : "current-password";
+  $("joinPrivacy").textContent = signingUp
+    ? "Your gamertag is public. Your real name is private and only available to the site admin. Use an email you can access."
+    : "Sign in with the email and password you used when creating your account.";
+  showError("joinError", "");
+}
+$("authModeToggle").addEventListener("click", () => setAuthMode(authMode === "signup" ? "login" : "signup"));
+
 $("joinForm").addEventListener("submit", async (event) => {
   event.preventDefault(); showError("joinError", "");
-  const button = $("joinForm").querySelector("button"); button.disabled = true; button.textContent = "Joining…";
+  const button = $("joinSubmit"); button.disabled = true;
+  button.textContent = authMode === "signup" ? "Creating account…" : "Signing in…";
   try {
-    let { data: { session } } = await supabase.auth.getSession();
-    if (!session) {
-      const { data, error } = await supabase.auth.signInAnonymously();
-      if (error) throw new Error(error.message.includes("Anonymous") ? "Anonymous sign-in is not enabled yet. In Supabase, open Authentication → Sign In / Providers → Anonymous Sign-Ins and enable it." : error.message);
-      session = data.session;
+    const email = $("memberEmail").value.trim();
+    const password = $("memberPassword").value;
+    let user;
+    if (authMode === "signup") {
+      const { data, error } = await supabase.auth.signUp({
+        email, password,
+        options: { emailRedirectTo: window.location.origin + window.location.pathname }
+      });
+      if (error) throw error;
+      if (!data.session) {
+        showError("joinError", "Account created. Check your email and confirm your address, then return here and choose ‘Already have an account? Sign in’. Your profile details will be entered after you sign in.");
+        setAuthMode("login");
+        return;
+      }
+      user = data.user;
+    } else {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      user = data.user;
     }
-    sessionUser = session.user;
-    gamertag = $("gamertag").value.trim();
-    await invoke("create-profile", { gamertag, realName: $("realName").value.trim() });
-    hideModal("joinModal"); openChat("community"); toast("Welcome in, " + gamertag + ".");
-  } catch (error) { showError("joinError", error.message); }
-  finally { button.disabled = false; button.textContent = "Enter the community →"; }
+    sessionUser = user;
+    const { data: existingProfile, error: profileError } = await supabase
+      .from("member_profiles").select("gamertag").eq("user_id", user.id).maybeSingle();
+    if (profileError) throw profileError;
+    if (existingProfile?.gamertag) {
+      gamertag = existingProfile.gamertag;
+    } else {
+      if (authMode !== "signup" && !$("gamertag").value.trim()) {
+        throw new Error("Your account has no profile yet. Switch to Create account and enter your gamertag and real name.");
+      }
+      gamertag = $("gamertag").value.trim();
+      await invoke("create-profile", { gamertag, realName: $("realName").value.trim() });
+    }
+    hideModal("joinModal"); openChat("community"); toast("Welcome, " + gamertag + ".");
+  } catch (error) { showError("joinError", error.message || "Could not sign in. Please try again."); }
+  finally { button.disabled = false; button.textContent = authMode === "signup" ? "Create account →" : "Sign in →"; }
 });
 
 async function restoreSession() {
@@ -368,6 +455,41 @@ $("adminLoginForm").addEventListener("submit", async (event) => {
     hideModal("adminModal"); $("chatView").classList.remove("hidden"); loadMessages();
   } catch (err) { showError("adminError", err.message); }
 });
+
+
+// Background music: try autoplay, then use the visible button if the browser blocks it.
+const backgroundMusic = $("backgroundMusic");
+const musicToggle = $("musicToggle");
+const musicLabel = $("musicLabel");
+function updateMusicButton(isPlaying) {
+  musicToggle.setAttribute("aria-pressed", String(isPlaying));
+  musicToggle.setAttribute("aria-label", isPlaying ? "Pause background music" : "Play background music");
+  musicLabel.textContent = isPlaying ? "Pause music" : "Play background music";
+}
+async function startBackgroundMusic() {
+  try {
+    await backgroundMusic.play();
+    try { localStorage.setItem("gathered-music-enabled", "true"); } catch (_) {}
+    updateMusicButton(true);
+  } catch (_) {
+    updateMusicButton(false);
+    musicLabel.textContent = "Tap to play music";
+  }
+}
+function pauseBackgroundMusic() {
+  backgroundMusic.pause();
+  try { localStorage.setItem("gathered-music-enabled", "false"); } catch (_) {}
+  updateMusicButton(false);
+}
+musicToggle.addEventListener("click", () => {
+  if (backgroundMusic.paused) startBackgroundMusic();
+  else pauseBackgroundMusic();
+});
+backgroundMusic.addEventListener("play", () => updateMusicButton(true));
+backgroundMusic.addEventListener("pause", () => updateMusicButton(false));
+let musicWasEnabled = true;
+try { musicWasEnabled = localStorage.getItem("gathered-music-enabled") !== "false"; } catch (_) {}
+if (musicWasEnabled) startBackgroundMusic();
 
 await restoreSession();
 
