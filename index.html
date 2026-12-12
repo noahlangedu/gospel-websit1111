@@ -200,6 +200,7 @@ a{color:inherit;text-decoration:none}.topbar{height:82px;display:flex;align-item
         <button id="joinSubmit" class="button full-width" type="submit">Create account →</button>
       </form>
       <button id="authModeToggle" class="admin-link" type="button">Already have an account? Sign in</button>
+      <button id="resendConfirmation" class="admin-link hidden" type="button">Resend confirmation email</button>
       <div id="joinError" class="form-error" role="alert"></div>
       <p class="terms-mini">By joining, you agree to our <a href="#guidelines" data-close="join">community guidelines</a>.</p>
     </div>
@@ -345,6 +346,30 @@ function setAuthMode(mode) {
 }
 $("authModeToggle").addEventListener("click", () => setAuthMode(authMode === "signup" ? "login" : "signup"));
 
+$("resendConfirmation").addEventListener("click", async () => {
+  showError("joinError", "");
+  const email = $("memberEmail").value.trim();
+  if (!email) { showError("joinError", "Enter the email address you used to sign up first."); return; }
+  const resendButton = $("resendConfirmation");
+  resendButton.disabled = true;
+  resendButton.textContent = "Sending…";
+  try {
+    const { error } = await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: window.location.origin + window.location.pathname } });
+    if (error) throw error;
+    showError("joinError", "If this address has an unconfirmed account, a new confirmation email has been requested. Check inbox and spam. Wait at least 60 seconds before requesting another.");
+  } catch (error) {
+    const message = String(error.message || "");
+    if (/rate limit|too many requests|over_email_send_rate_limit/i.test(message)) {
+      showError("joinError", "Supabase has reached its email sending limit. This is a server email-provider limit, not a website password setting. Set up custom SMTP in Supabase, then try again.");
+    } else {
+      showError("joinError", message || "Could not request another confirmation email.");
+    }
+  } finally {
+    resendButton.disabled = false;
+    resendButton.textContent = "Resend confirmation email";
+  }
+});
+
 $("joinForm").addEventListener("submit", async (event) => {
   event.preventDefault(); showError("joinError", "");
   const button = $("joinSubmit"); button.disabled = true;
@@ -356,17 +381,25 @@ $("joinForm").addEventListener("submit", async (event) => {
     if (authMode === "signup") {
       const requestedGamertag = $("gamertag").value.trim();
       const requestedRealName = $("realName").value.trim();
+      if (password.length < 8) throw new Error("Your password must be at least 8 characters long.");
       if (requestedGamertag.length < 2 || !requestedRealName) {
         throw new Error("Please enter a gamertag (at least 2 characters) and your real name.");
       }
       savePendingProfile(email, requestedGamertag, requestedRealName);
       const { data, error } = await supabase.auth.signUp({
-        email, password,
-        options: { emailRedirectTo: window.location.origin + window.location.pathname }
+        email,
+        password,
+        options: {
+          emailRedirectTo: window.location.origin + window.location.pathname,
+          // Keep the chosen public name with the account so it survives email confirmation
+          // even if the member confirms on a different device.
+          data: { gamertag: requestedGamertag }
+        }
       });
       if (error) throw error;
       if (!data.session) {
-        showError("joinError", "Your account request was received. Check your inbox and spam folder for the confirmation email. After confirming, return here and sign in on this same browser so we can finish saving your gamertag.");
+        showError("joinError", "Your signup was received. Check your inbox and spam folder for the confirmation link. Confirm your email, return here, and sign in. If the email does not arrive, use Resend confirmation email below.");
+        $("resendConfirmation").classList.remove("hidden");
         setAuthMode("login");
         return;
       }
@@ -385,17 +418,31 @@ $("joinForm").addEventListener("submit", async (event) => {
       clearPendingProfile();
     } else {
       const pending = readPendingProfile(email);
-      const tag = $("gamertag").value.trim() || pending?.gamertag || "";
+      const tag = $("gamertag").value.trim() || pending?.gamertag || user.user_metadata?.gamertag || "";
       const realName = $("realName").value.trim() || pending?.realName || "";
       if (tag.length < 2 || !realName) {
-        throw new Error("Your email is confirmed, but your profile is not finished. Switch to Create account, enter your gamertag and real name, then sign in again.");
+        throw new Error("Your email is confirmed, but your profile still needs finishing. Enter your gamertag and real name in the fields above, then sign in again. Your real name is stored privately for the site admin.");
       }
       gamertag = tag;
       await invoke("create-profile", { gamertag, realName });
       clearPendingProfile();
     }
+    $("resendConfirmation").classList.add("hidden");
     hideModal("joinModal"); openChat("community"); toast("Welcome, " + gamertag + ".");
-  } catch (error) { showError("joinError", error.message || "Could not sign in. Please try again."); }
+  } catch (error) {
+    const message = String(error.message || "");
+    if (/over_email_send_rate_limit|email rate limit exceeded/i.test(message)) {
+      showError("joinError", "Email sending limit reached. Supabase's built-in email sender is limited. Configure custom SMTP in Supabase to send verification emails to everyone.");
+    } else if (/email_address_not_authorized/i.test(message)) {
+      showError("joinError", "Supabase's built-in email sender only sends to approved team addresses. Configure custom SMTP so members can receive verification emails at their own addresses.");
+    } else if (/password should be at least|weak_password/i.test(message)) {
+      showError("joinError", "Choose a stronger password with at least 8 characters.");
+    } else if (/email not confirmed/i.test(message)) {
+      showError("joinError", "Please confirm your email using the link we sent before signing in. Check your spam folder if needed.");
+    } else {
+      showError("joinError", message || "Could not sign in. Please try again.");
+    }
+  }
   finally { button.disabled = false; button.textContent = authMode === "signup" ? "Create account →" : "Sign in →"; }
 });
 
