@@ -130,7 +130,7 @@ a{color:#d9878c}.eyebrow,.attach{color:#a5c2aa}
  <div class="tag-statusbar"><span id="tagRole" class="tag-role">Not in a round</span><span id="tagStatus">Join to enter the arena.</span><span id="tagBoostStatus">Boost ready</span></div><div class="tag-event" id="tagEventStatus">Arena events every 20 seconds</div>
  <div class="tag-arena-wrap"><canvas id="tagCanvas" width="900" height="520" aria-label="Tag game arena"></canvas><div id="tagCanvasHint" class="tag-canvas-hint">Join Tag to enter the arena</div></div>
  <div class="tag-controls"><button class="btn btn-primary" id="tagJoinBtn" onclick="joinTag()">Join Tag</button><button class="btn btn-secondary hidden" id="tagLeaveBtn" onclick="leaveTag()">Leave round</button><div class="tag-key"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move</span></div><div class="tag-key"><kbd>F</kbd><span>Boost</span></div></div><div class="tag-shop-shortcut"><div><b>Make your dot yours</b><p>Unlock new colors with coins earned in Tag. The red dot stays reserved for the current tagger.</p></div><button class="btn btn-secondary btn-small" onclick="showPage('shop')">Open Shop →</button></div>
- <div class="tag-info-grid"><div class="tag-info-card"><b>How to play</b><p>Stay away from the red tagger. If the tagger catches you, you become the new tagger and the old tagger becomes a runner.</p></div><div class="tag-info-card"><b>Boost only</b><p>Press Space to boost. The arena changes its rules every 20 seconds.</p></div><div class="tag-info-card"><b>Earn money</b><p>Tag someone to earn 100 money. Spend it to unlock and equip new dot colors.</p></div></div>
+ <div class="tag-info-grid"><div class="tag-info-card"><b>How to play</b><p>Stay away from the red tagger. If the tagger catches you, you become the new tagger and the old tagger becomes a runner.</p></div><div class="tag-info-card"><b>Boost only</b><p>Press F to boost. Boost lasts briefly and recharges in two seconds. The arena changes its rules every 20 seconds.</p></div><div class="tag-info-card"><b>Earn coins</b><p>Catch a runner as tagger to earn 100 coins. Spend them in the Shop to unlock and equip new dot colors.</p></div></div>
  <div class="tag-players-panel"><div class="tag-players-title"><b>Players in this round</b><span id="tagPlayerCount">0 players</span></div><div id="tagPlayersList" class="tag-players-list"><div class="empty">No players yet.</div></div></div>
 </div>
 </section>
@@ -328,13 +328,13 @@ function switchArcade(game){
  document.getElementById("tagTab").classList.toggle("active",game==="tag");
  if(game==="tag")drawTagArena();else if(tagJoined)leaveTag();
 }
-let tagChannel=null,tagJoined=false,tagFrame=0,tagLastFrame=0,tagSendTimer=null,tagPlayers={},tagTaggerId=null,tagKeys={},tagX=450,tagY=260,tagBoostUntil=0,tagBoostReadyAt=0,tagLastTagAt=0,tagUsername="Member",tagLastUiAt=0,tagFrozenUntil=0,tagFreezeKeyDown=false,tagWallet={money:0,equipped_color:"#65c987",owned_colors:["#65c987"]},tagWalletLoaded=false;
+let tagChannel=null,tagJoined=false,tagFrame=0,tagLastFrame=0,tagSendTimer=null,tagPlayers={},tagTaggerId=null,tagKeys={},tagX=450,tagY=260,tagBoostUntil=0,tagBoostReadyAt=0,tagLastTagAt=0,tagUsername="Member",tagLastUiAt=0,tagWallet={money:0,equipped_color:"#65c987",owned_colors:["#65c987"]},tagWalletLoaded=false;
 const TAG_W=900,TAG_H=520,TAG_RADIUS=12;
 const TAG_COLORS=[["#65c987","Mint",0],["#55b8e8","Sky",150],["#b58af0","Violet",200],["#f0c75e","Gold",250],["#f08b4f","Orange",300],["#f18ac1","Pink",350],["#f1f1f1","White",400],["#8b9aa8","Silver",450],["#a6d85f","Lime",500],["#43d6c5","Aqua",550],["#d5a6ff","Lavender",600]];
 function tagEventState(){const n=Date.now(),e=n%20000,i=Math.floor(n/20000)%4;return {i,active:e<8000,seconds:Math.ceil((e<8000?8000-e:20000-e)/1000)}}
 function tagHazardX(){return ((Date.now()%20000)/20000)*TAG_W}
 async function loadTagWallet(){if(!currentUser)return;try{let r=await db.from('tag_wallets').select('money,equipped_color,owned_colors').eq('user_id',currentUser.id).maybeSingle();if(r.error)throw r.error;if(!r.data){r=await db.rpc('tag_buy_color',{p_color:'#65c987'});if(r.error)throw r.error;r.data=Array.isArray(r.data)?r.data[0]:r.data}if(r.data){tagWallet={money:Number(r.data.money)||0,equipped_color:r.data.equipped_color||'#65c987',owned_colors:r.data.owned_colors||['#65c987']};tagWalletLoaded=true;renderTagShop()}}catch(e){toast('Tag shop: '+e.message,true)}}
-function renderTagShop(){const b=document.getElementById('tagMoneyBalance'),g=document.getElementById('tagColorShop');if(!b||!g)return;b.textContent='💵 '+Number(tagWallet.money||0).toLocaleString('en-US');g.replaceChildren();TAG_COLORS.forEach(([color,name,cost])=>{const own=tagWallet.owned_colors.includes(color),eq=tagWallet.equipped_color===color,el=document.createElement('button');el.type='button';el.className='tag-color-option'+(own?' owned':'')+(eq?' equipped':'');const dot=document.createElement('span');dot.className='tag-color-swatch';dot.style.background=color;const t=document.createElement('span');t.textContent=eq?'Equipped':own?name:cost+' money';el.append(dot,t);el.disabled=eq;el.addEventListener('click',()=>buyTagColor(color));g.append(el)})}
+function renderTagShop(){const b=document.getElementById('tagMoneyBalance'),g=document.getElementById('tagColorShop');if(!b||!g)return;b.textContent='💵 '+Number(tagWallet.money||0).toLocaleString('en-US');const owned=TAG_COLORS.filter(([color])=>tagWallet.owned_colors.includes(color)).length;const ownedEl=document.getElementById('tagShopOwnedCount'),countEl=document.getElementById('tagShopCount');if(ownedEl)ownedEl.textContent=owned+' / '+TAG_COLORS.length;if(countEl)countEl.textContent=TAG_COLORS.length+' colors';g.replaceChildren();TAG_COLORS.forEach(([color,name,cost])=>{const own=tagWallet.owned_colors.includes(color),eq=tagWallet.equipped_color===color,el=document.createElement('button');el.type='button';el.className='tag-color-option'+(own?' owned':'')+(eq?' equipped':'');const dot=document.createElement('span');dot.className='tag-color-swatch';dot.style.background=color;const t=document.createElement('span');t.textContent=eq?'Equipped':own?'Equip '+name:cost+' coins';el.append(dot,t);el.disabled=eq;el.addEventListener('click',()=>buyTagColor(color));g.append(el)})}
 async function buyTagColor(color){try{const r=await db.rpc('tag_buy_color',{p_color:color});if(r.error)throw r.error;const w=Array.isArray(r.data)?r.data[0]:r.data;if(w)tagWallet={money:Number(w.money)||0,equipped_color:w.equipped_color,owned_colors:w.owned_colors||[]};renderTagShop();if(tagPlayers[currentUser.id])tagPlayers[currentUser.id].color=tagWallet.equipped_color;if(tagChannel)await tagChannel.track({userId:currentUser.id,username:tagUsername,joinedAt:tagPlayers[currentUser.id]?.joinedAt||Date.now(),dotColor:tagWallet.equipped_color});drawTagArena();toast('Color equipped!')}catch(e){toast(e.message,true)}}
 const TAG_WALLS=[{x:155,y:95,w:155,h:26},{x:555,y:82,w:30,h:130},{x:350,y:185,w:170,h:28},{x:95,y:300,w:32,h:125},{x:255,y:390,w:155,h:25},{x:505,y:350,w:145,h:28},{x:740,y:270,w:32,h:130},{x:685,y:115,w:120,h:25},{x:425,y:455,w:120,h:24},{x:35,y:205,w:85,h:24},{x:790,y:445,w:75,h:25}];
 function tagWalls(){return TAG_WALLS}
@@ -398,8 +398,7 @@ async function joinTag(){
  channel.on("presence",{event:"sync"},syncTagPresence)
   .on("broadcast",{event:"position"},({payload})=>{if(!payload?.id||payload.id===currentUser.id)return;const p=tagPlayers[payload.id];if(p){p.tx=Number(payload.x);p.ty=Number(payload.y);p.name=tagSafeName(payload.name);p.color=payload.color||p.color||"#65c987"}})
   .on("broadcast",{event:"tagged"},({payload})=>{if(payload?.from!==tagTaggerId||!payload?.to)return;tagTaggerId=payload.to;tagLastTagAt=Date.now();updateTagUI()})
-  .on("broadcast",{event:"freeze"},({payload})=>{if(payload?.to===currentUser.id)tagFrozenUntil=Math.max(tagFrozenUntil,Date.now()+500)})
-  .on("broadcast",{event:"tagger-pulse"},({payload})=>{if(payload?.from===tagTaggerId&&payload?.to===currentUser.id)tagFrozenUntil=Math.max(tagFrozenUntil,Number(payload.until)||Date.now()+450)});
+  ;
  channel.subscribe(async status=>{
   if(status!=="SUBSCRIBED"){document.getElementById("tagStatus").textContent="Connecting to the arena...";return}
   tagJoined=true;
@@ -415,38 +414,29 @@ function leaveTag(){
 }
 function tagKeyDown(e){
  if(!tagJoined||document.getElementById("tagGamePanel").classList.contains("hidden"))return;
- const k=e.key.toLowerCase();if(["w","a","s","d"," "].includes(k)){e.preventDefault();tagKeys[k]=true}if(k==="f"&&isAdmin&&!tagFreezeKeyDown){e.preventDefault();tagFreezeKeyDown=true;ownerFreezeTarget()}
+ const k=e.key.toLowerCase();if(["w","a","s","d","f"].includes(k)){e.preventDefault();tagKeys[k]=true}
 }
-function tagKeyUp(e){const k=e.key.toLowerCase();if(["w","a","s","d"," "].includes(k))tagKeys[k]=false;if(k==="f")tagFreezeKeyDown=false}
+function tagKeyUp(e){const k=e.key.toLowerCase();if(["w","a","s","d","f"].includes(k))tagKeys[k]=false}
 window.addEventListener("keydown",tagKeyDown);window.addEventListener("keyup",tagKeyUp);window.addEventListener("blur",()=>{tagKeys={}});
 function startTagLoop(){if(tagFrame)cancelAnimationFrame(tagFrame);tagLastFrame=performance.now();if(tagSendTimer)clearInterval(tagSendTimer);tagSendTimer=setInterval(sendTagPosition,75);tagFrame=requestAnimationFrame(tagTick)}
 function sendTagPosition(){
  if(!tagJoined||!tagChannel)return;
  tagChannel.send({type:"broadcast",event:"position",payload:{id:currentUser.id,name:tagUsername,x:Math.round(tagX*10)/10,y:Math.round(tagY*10)/10,color:tagWallet.equipped_color}});
 }
-function ownerFreezeTarget(){
- if(!tagJoined||!isAdmin||!tagChannel)return;
- const target=tagPlayerList()
-  .filter(p=>p.id!==currentUser.id)
-  .map(p=>({...p,d:Math.hypot((p.tx??p.x)-tagX,(p.ty??p.y)-tagY)}))
-  .filter(p=>p.d<260)
-  .sort((a,b)=>a.d-b.d)[0];
- if(!target)return;
- tagChannel.send({type:"broadcast",event:"freeze",payload:{to:target.id,until:Date.now()+500}});
-}
+
 function tagTick(now){
  if(!tagJoined)return;
  const dt=Math.min(.04,Math.max(0,(now-tagLastFrame)/1000));tagLastFrame=now;
- const isTagger=tagTaggerId===currentUser.id,frozen=Date.now()<tagFrozenUntil,event=tagEventState();
+ const isTagger=tagTaggerId===currentUser.id,event=tagEventState();
  let dx=(tagKeys.d?1:0)-(tagKeys.a?1:0),dy=(tagKeys.s?1:0)-(tagKeys.w?1:0);
  if(event.active&&event.i===1&&!isTagger)dx+=.42;
  if(dx||dy){const len=Math.hypot(dx,dy);dx/=len;dy/=len}
- const boosting=!isTagger&&tagKeys[' ']&&Date.now()>=tagBoostReadyAt;
- if(boosting&&tagBoostUntil===0){tagBoostUntil=Date.now()+700;tagBoostReadyAt=Date.now()+4300}
+ const boosting=!isTagger&&tagKeys.f&&Date.now()>=tagBoostReadyAt;
+ if(boosting&&tagBoostUntil===0){tagBoostUntil=Date.now()+700;tagBoostReadyAt=Date.now()+2000}
  const boostActive=!isTagger&&Date.now()<tagBoostUntil;let speed=(isTagger?158:150)*(boostActive?2.05:1);
  if(event.active&&event.i===2)speed*=isTagger?1.38:1.18;
  if(event.active&&event.i===3&&Math.abs(tagX-tagHazardX())<78)speed*=.42;
- if(!frozen)[tagX,tagY]=tagMoveAxis(tagX,tagY,dx*speed*dt,dy*speed*dt);
+ [tagX,tagY]=tagMoveAxis(tagX,tagY,dx*speed*dt,dy*speed*dt);
  const me=tagPlayers[currentUser.id];if(me){me.x=tagX;me.y=tagY;me.tx=tagX;me.ty=tagY}
  if(!boostActive&&Date.now()>=tagBoostUntil)tagBoostUntil=0;
  if(isTagger&&Date.now()-tagLastTagAt>700){
