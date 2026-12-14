@@ -20,6 +20,14 @@ footer{border-top:1px solid #ffffff12;background:#0b120e;padding:28px 24px;color
 
 @media(max-width:900px){.head-inner{flex-wrap:wrap;gap:10px}.nav{order:3;flex-basis:100%;overflow:auto}.nav button{white-space:nowrap}.head-actions{margin-left:auto}.layout{grid-template-columns:1fr}.side-panel{display:grid;grid-template-columns:1fr 1fr;gap:15px}.grid3{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.head-inner{padding:11px 15px}.brandname{font-size:12px}.account-chip{display:none}.support{padding:8px 9px}.shell{padding:24px 14px 50px}.hero{padding:35px 23px}.hero:after{right:-20px;font-size:130px}.hero h1{letter-spacing:-1.2px}.hero p{font-size:14px}.grid3{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.page-title{font-size:24px}.panel{padding:14px}.chatbox{height:430px}.chat-toolbar{flex-direction:column;align-items:stretch}.search{max-width:none}.side-panel{display:block}.composer{grid-template-columns:1fr}.composer .btn{width:100%}.admin-grid{grid-template-columns:1fr}.admin-member{grid-template-columns:1fr}.file-row{align-items:flex-start;flex-direction:column}.foot-inner{flex-direction:column}.auth-card,.dialog-card{padding:22px}}
+
+/* Compact community music player */
+.music-player{position:fixed;right:18px;bottom:18px;z-index:900;display:flex;align-items:center;gap:10px;padding:9px 12px;background:#10251d;border:1px solid #315b46;border-radius:999px;box-shadow:0 8px 28px #0003;color:#fff}
+.music-player button{border:0;border-radius:50%;width:34px;height:34px;background:#75c69a;color:#10251d;font-size:15px;font-weight:800;cursor:pointer}
+.music-player .music-name{font-size:12px;font-weight:700;white-space:nowrap}
+.music-player input[type=range]{width:76px;accent-color:#75c69a;cursor:pointer}
+.discord-link{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid #5865f2;border-radius:999px;background:#5865f2;color:#fff!important;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
+@media(max-width:700px){.discord-link{padding:7px 9px;font-size:11px}.music-player{right:10px;bottom:10px;gap:7px;padding:7px 10px}.music-player .music-name{display:none}.music-player input[type=range]{width:62px}}
 </style>
 </head>
 <body>
@@ -29,8 +37,10 @@ footer{border-top:1px solid #ffffff12;background:#0b120e;padding:28px 24px;color
 <nav class="nav" id="mainNav">
 <button class="active" data-page="home">Home</button><button data-page="chat">Community</button><button data-page="files">Shared files</button><button data-page="members">Members</button><button data-page="terms">Terms</button><button data-page="admin" id="adminNav" class="hidden">Admin</button>
 </nav>
-<div class="head-actions"><a class="support" href="https://988lifeline.org/" target="_blank" rel="noopener">988 · Get help</a><span class="account-chip" id="accountName"></span><button class="btn btn-secondary btn-small hidden" id="logoutBtn" onclick="logout()">Sign out</button><button class="btn btn-primary btn-small" id="loginBtn" onclick="openAuth()">Sign in</button></div>
+<div class="head-actions"><a class="discord-link" href="https://discord.gg/w4m3zRajN" target="_blank" rel="noopener">Discord ↗</a><a class="support" href="https://988lifeline.org/" target="_blank" rel="noopener">988 · Get help</a><span class="account-chip" id="accountName"></span><button class="btn btn-secondary btn-small hidden" id="logoutBtn" onclick="logout()">Sign out</button><button class="btn btn-primary btn-small" id="loginBtn" onclick="openAuth()">Sign in</button></div>
 </div></header>
+
+<div class="music-player" id="musicPlayer" aria-label="Community music player"><button id="musicToggle" type="button" aria-label="Play music">▶</button><span class="music-name">Community music</span><input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.35" aria-label="Music volume"><audio id="communitySong" preload="none" src="https://crkrzwckqnkbkeljyouv.supabase.co/storage/v1/object/public/gospel-community-files/site-music/free-Your-Stepdad-Type-Beat---December(1).mp3"></audio></div>
 <main class="shell">
 <section class="page active" id="home">
 <div class="hero"><div class="eyebrow">A community built on kindness</div><h1>Faith. Friendship.<br><em>A place to belong.</em></h1><p>Welcome to Gospel Community — a place to connect, share encouragement, talk about life, enjoy games and friendship, and grow closer to God. You do not have to be a Christian to be here. Everyone is welcome; kindness and respect are expected.</p><div class="hero-actions"><button class="btn btn-primary" onclick="enterCommunity()">Visit the community&nbsp; →</button><button class="btn btn-secondary" onclick="showPage('terms')">Read our community standards</button></div><div class="hero-note"><span class="dot"></span> A welcoming space for conversation, encouragement and friendship.</div></div>
@@ -100,6 +110,15 @@ async function acceptGateTerms(){if(!document.getElementById("gateTermsCheck").c
 async function boot(){const {data:{session}}=await db.auth.getSession();if(!session)return;currentUser=session.user;try{const {data:accepted,error}=await db.from("terms_acceptances").select("id").eq("user_id",currentUser.id).eq("terms_version",TERMS_VERSION).maybeSingle();if(error)throw error;if(!accepted){document.getElementById("termsGate").classList.remove("hidden");return}await afterLogin()}catch(e){toast("Could not load your account: "+e.message,true)}}
 db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){currentUser=null;isAdmin=false}if(event==="TOKEN_REFRESHED"&&session)currentUser=session.user});
 document.getElementById("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
+const communitySong=document.getElementById("communitySong");
+const musicToggle=document.getElementById("musicToggle");
+const musicVolume=document.getElementById("musicVolume");
+communitySong.volume=Number(musicVolume.value);
+musicVolume.addEventListener("input",()=>{communitySong.volume=Number(musicVolume.value)});
+musicToggle.addEventListener("click",async()=>{if(communitySong.paused){try{await communitySong.play();musicToggle.textContent="Ⅱ";musicToggle.setAttribute("aria-label","Pause music")}catch(e){toast("The music file still needs to be uploaded to the website.",true)}}else{communitySong.pause();musicToggle.textContent="▶";musicToggle.setAttribute("aria-label","Play music")}});
+communitySong.addEventListener("ended",()=>{musicToggle.textContent="▶"});
+communitySong.addEventListener("error",()=>{musicToggle.textContent="▶"});
+
 boot();
 </script>
 </body>
