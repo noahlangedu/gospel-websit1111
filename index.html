@@ -376,6 +376,7 @@ async function resignChessGame(){
 
 
 function switchArcade(game){
+ stopMiniGames();document.getElementById("miniGamePanel").classList.add("hidden");
  const chess=document.getElementById("chessGamePanel"),tag=document.getElementById("tagGamePanel");
  chess.classList.toggle("hidden",game!=="chess");tag.classList.toggle("hidden",game!=="tag");
  document.getElementById("chessTab").classList.toggle("active",game==="chess");
