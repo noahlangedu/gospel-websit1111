@@ -152,7 +152,7 @@ function renderAdminMembers(list){const box=document.getElementById("adminMember
 async function moderateUser(userId,action,duration){let text=action==="timeout"?"Apply a "+duration+" timeout?":action==="ban"?"Permanently ban this member?":"Remove this member's ban?";if(!confirm(text))return;try{await callApi({action:"moderate",targetUserId:userId,moderationAction:action,timeoutDuration:duration});toast("Moderation action completed.");await loadAdmin()}catch(e){toast(e.message,true)}}
 async function moderateMessage(messageId,moderationAction,legacy=false){if(!confirm("Confirm "+moderationAction.replaceAll("-"," ")+"?"))return;try{await callApi({action:"moderate",messageId,moderationAction,legacy});toast("Message updated.");await loadMessages();await loadAdmin()}catch(e){toast(e.message,true)}}
 
-let chessGame=null,chessPlayerNames={},chessRatings={},chessSelected=null,chessChannel=null,chessClockTimer=null,chessQueueTimer=null,chessBusy=false;
+let chessGame=null,chessPlayerNames={},chessRatings={},chessSelected=null,chessChannel=null,chessClockTimer=null,chessQueueTimer=null,chessBusy=false,chessTimeoutRequested=false;
 const CHESS_GLYPHS={w:{k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"},b:{k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"}};
 function chessCall(action,extra={}){return callApi({action,...extra})}
 async function loadChessLeaderboard(){
@@ -183,7 +183,7 @@ async function cancelChessQueue(){
  document.getElementById("chessStatus").textContent="Search cancelled";document.getElementById("chessHint").textContent="Find an opponent whenever you're ready.";
 }
 async function setChessGame(game){
- chessGame=game;chessSelected=null;
+ chessGame=game;chessSelected=null;chessTimeoutRequested=false;
  if(chessQueueTimer)clearInterval(chessQueueTimer);chessQueueTimer=null;
  document.getElementById("findChessBtn").classList.add("hidden");document.getElementById("cancelChessBtn").classList.add("hidden");
  const {data:profiles}=await db.from("member_profiles").select("user_id,gamertag").in("user_id",[game.white_id,game.black_id]);
@@ -246,6 +246,7 @@ function updateChessClocks(){
  const meWhite=chessGame.white_id===currentUser.id;
  document.getElementById("bottomClock").textContent=fmt(meWhite?w:b);document.getElementById("topClock").textContent=fmt(meWhite?b:w);
  document.getElementById("bottomClock").classList.toggle("clock-low",(meWhite?w:b)<60000);document.getElementById("topClock").classList.toggle("clock-low",(meWhite?b:w)<60000);
+ const activeRemaining=chessGame.fen.split(" ")[1]==="w"?w:b;if(chessGame.status==="active"&&activeRemaining<=0&&!chessTimeoutRequested){chessTimeoutRequested=true;refreshChessGame()}
 }
 async function resignChessGame(){
  if(!chessGame||chessGame.status!=="active"||!confirm("Resign this rated game? Your opponent will win and your rating will change."))return;
