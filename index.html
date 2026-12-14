@@ -4,513 +4,848 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Community Messenger</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>Gospel Community</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101114;color:#eee;font-family:Arial,sans-serif}
-button,input,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:7px;padding:10px 14px;background:#d9e6dc;color:#111;font-weight:bold}
-button:hover{opacity:.85}
-button:disabled{opacity:.5;cursor:wait}
-input,textarea{background:#202228;color:#fff;border:1px solid #383b43;border-radius:7px;padding:12px;outline:none}
-input:focus,textarea:focus{border-color:#91b69a}
-.top{height:58px;padding:10px 18px;border-bottom:1px solid #292b31;display:flex;align-items:center;justify-content:space-between}
-.brand{font-weight:bold;letter-spacing:1px}
-.admin-entry{display:flex;gap:6px}
-.admin-entry input{width:150px;padding:9px}
-.admin-entry button{padding:9px}
-main{max-width:950px;margin:auto;padding:20px}
-#join{max-width:400px;margin:90px auto;text-align:center;background:#191b20;border:1px solid #2d3037;border-radius:12px;padding:28px}
-#join input{width:100%;margin:12px 0}
-#chat{display:none}
-.chat-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
-.chat-head small{color:#999}
-#adminPanel{display:none;background:#24251f;border:1px solid #55533a;border-radius:9px;padding:14px;margin-bottom:15px}
-#adminPanel input{width:190px;margin-right:5px}
-#messages{height:60vh;min-height:300px;overflow-y:auto;background:#17191e;border:1px solid #292c33;border-radius:10px;padding:15px}
-.message{padding:12px 0;border-bottom:1px solid #292c33;overflow-wrap:anywhere}
-.message:last-child{border:0}
-.message-top{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-.username{font-weight:bold;color:#cbd8ce}
-.admin-badge{font-size:10px;background:#d8e8d9;color:#182019;padding:3px 6px;border-radius:4px;font-weight:bold}
-.time{font-size:11px;color:#777}
-.message-content{white-space:pre-wrap;margin-top:8px;line-height:1.5}
-.attachment{display:block;margin-top:9px;color:#b9d8c0;word-break:break-all}
-.preview{max-width:min(300px,100%);max-height:240px;display:block;margin-top:10px;border-radius:7px}
-.message-actions{display:flex;gap:7px;margin-top:9px}
-.message-actions button{font-size:11px;padding:6px 9px}
-.hidden-message{opacity:.55;background:#29251e;padding:10px;border-radius:6px}
-#composer{display:flex;gap:9px;margin-top:12px;align-items:center}
-#messageInput{flex:1;min-width:0;resize:vertical;min-height:45px;max-height:130px}
-#fileInput{display:none}
-.file-label{background:#252830;color:#ddd;border:1px solid #41444d;border-radius:7px;padding:11px;cursor:pointer}
-#status{color:#e2a1a1;font-size:13px;min-height:20px;margin-top:9px}
-#selectedFile{font-size:12px;color:#aaa;margin-top:7px}
-@media(max-width:600px){
- main{padding:12px}
- .top{padding:9px}
- .admin-entry input{width:105px}
- #messages{height:58vh}
- #composer{flex-wrap:wrap}
- #messageInput{flex-basis:100%}
- #adminPanel input{width:100%;margin:5px 0}
+:root {
+    --bg: #0b0d0c;
+    --panel: #121614;
+    --panel2: #191f1b;
+    --border: #29332c;
+    --green: #75b987;
+    --text: #f0f3f0;
+    --muted: #929d94;
+    --danger: #d66c6c;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+header {
+    height: 70px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    background: #0e110f;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.logo { font-size: 21px; font-weight: bold; letter-spacing: 1px; }
+.logo span { color: var(--green); }
+nav { display: flex; gap: 8px; flex-wrap: wrap; }
+nav button {
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    padding: 10px 12px;
+    border-radius: 7px;
+}
+nav button.active, nav button:hover {
+    background: var(--panel2);
+    color: var(--green);
+}
+main { max-width: 1200px; margin: auto; padding: 35px 20px; }
+.page { display: none; }
+.page.active { display: block; }
+.hero {
+    min-height: 300px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 55px 35px;
+    background: linear-gradient(120deg, #17241b, #101411 65%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.hero h1 { font-size: clamp(32px, 6vw, 55px); margin: 0 0 15px; }
+.hero h1 span { color: var(--green); }
+.hero p { color: var(--muted); max-width: 600px; line-height: 1.7; }
+.primary {
+    background: var(--green);
+    color: #09110b;
+    border: 0;
+    padding: 12px 19px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+.secondary {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 7px;
+}
+.danger {
+    background: #3a2020;
+    color: #f3aaaa;
+    border: 1px solid #704040;
+    padding: 8px 11px;
+    border-radius: 6px;
+}
+.section-title { margin: 0 0 8px; font-size: 26px; }
+.subtext { color: var(--muted); margin: 0 0 25px; line-height: 1.6; }
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 22px;
+}
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 22px;
+}
+.card h3 { margin-top: 0; }
+.card p { color: var(--muted); line-height: 1.6; }
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 18px;
+}
+.chat-layout {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 15px;
+}
+.chat-box {
+    height: 480px;
+    overflow-y: auto;
+    padding: 15px;
+    background: #0e110f;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+.message {
+    padding: 13px;
+    border-bottom: 1px solid #202820;
+    overflow-wrap: anywhere;
+}
+.message.pinned { background: #1b291e; border-radius: 7px; }
+.message-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+.username { color: var(--green); font-weight: bold; }
+.time { color: var(--muted); font-size: 12px; }
+.message-body { white-space: pre-wrap; line-height: 1.5; }
+.message a { color: var(--green); }
+.message img, .message video {
+    display: block;
+    max-width: min(100%, 420px);
+    max-height: 300px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+.message audio { display: block; max-width: 100%; margin-top: 10px; }
+.composer { display: flex; gap: 9px; margin-top: 12px; }
+.composer textarea {
+    flex: 1;
+    min-width: 0;
+    resize: vertical;
+    min-height: 48px;
+}
+input, textarea {
+    background: #0d110e;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 12px;
+    width: 100%;
+    outline: none;
+}
+input:focus, textarea:focus { border-color: var(--green); }
+.member {
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+.member::before { content: "●"; color: var(--green); margin-right: 9px; }
+.file-item {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+.file-item a { color: var(--green); }
+.admin-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.admin-actions button { font-size: 12px; }
+.search { margin-bottom: 15px; }
+#status {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    border-radius: 8px;
+    display: none;
+    z-index: 30;
+    max-width: 90%;
+}
+#joinScreen {
+    position: fixed;
+    inset: 0;
+    background: rgba(5,8,6,.97);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.join-card {
+    width: 100%;
+    max-width: 390px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 28px;
+}
+.join-card h1 { margin-top: 0; }
+.join-card p { color: var(--muted); line-height: 1.6; }
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 50px;
+}
+footer strong { color: var(--green); }
+#adminPanel { display: none; margin-top: 20px; }
+@media(max-width: 760px) {
+    header { height: auto; min-height: 65px; padding: 12px; flex-direction: column; gap: 10px; }
+    nav { justify-content: center; }
+    nav button { padding: 8px; font-size: 13px; }
+    .chat-layout { grid-template-columns: 1fr; }
+    .chat-box { height: 420px; }
+    .hero { padding: 35px 20px; }
+    main { padding: 25px 12px; }
 }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="brand">COMMUNITY CHAT</div>
-  <div class="admin-entry">
-    <input id="adminCode" type="password" placeholder="Admin code">
-    <button id="adminUnlock">Unlock</button>
-  </div>
+<header>
+    <div class="logo">GOSPEL <span>COMMUNITY</span></div>
+    <nav>
+        <button class="active" data-page="home">Home</button>
+        <button data-page="chat">Community</button>
+        <button data-page="files">Shared Files</button>
+        <button data-page="members">Members</button>
+        <button data-page="admin">Admin</button>
+    </nav>
 </header>
 
 <main>
-  <section id="join">
-    <h2>Join the community</h2>
-    <p style="color:#999">Choose a username to enter the chat.</p>
-    <input id="usernameInput" maxlength="20" placeholder="Your username">
-    <button id="joinButton" style="width:100%">Join chat</button>
-    <div id="joinStatus" style="color:#e2a1a1;margin-top:12px"></div>
-  </section>
+    <section class="page active" id="home">
+        <div class="hero">
+            <h1>Faith. Community. <span>Fellowship.</span></h1>
+            <p>A place to connect, share, encourage one another, and grow together through faith in Jesus Christ.</p>
+            <div><button class="primary" onclick="showPage('chat')">Enter Community</button></div>
+        </div>
+        <div class="cards">
+            <div class="card">
+                <h3>Community Chat</h3>
+                <p>Talk with other members and share messages in real time.</p>
+                <button class="secondary" onclick="showPage('chat')">Open chat</button>
+            </div>
+            <div class="card">
+                <h3>Share Files</h3>
+                <p>Share pictures, videos, documents, and other community files.</p>
+                <button class="secondary" onclick="showPage('files')">View files</button>
+            </div>
+            <div class="card">
+                <h3>Our Members</h3>
+                <p>See the usernames of people in the community.</p>
+                <button class="secondary" onclick="showPage('members')">View members</button>
+            </div>
+        </div>
+    </section>
 
-  <section id="chat">
-    <div class="chat-head">
-      <div>
-        <strong id="welcome"></strong>
-        <br><small>Community message board</small>
-      </div>
-      <button id="leaveButton" style="background:#30333a;color:white">Leave</button>
-    </div>
+    <section class="page" id="chat">
+        <h2 class="section-title">Community Chat</h2>
+        <p class="subtext">Talk, share, and encourage one another.</p>
+        <div class="chat-layout">
+            <div class="panel">
+                <input class="search" id="messageSearch" placeholder="Search messages..." oninput="renderMessages()">
+                <div class="chat-box" id="messages">
+                    <p class="subtext">Loading messages...</p>
+                </div>
+                <div class="composer">
+                    <textarea id="messageInput" placeholder="Write a message..." maxlength="2000"></textarea>
+                    <button class="primary" onclick="sendMessage()">Send</button>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap">
+                    <label class="secondary" style="cursor:pointer">
+                        Attach file
+                        <input type="file" id="fileInput" style="display:none" onchange="sendFile()">
+                    </label>
+                    <span class="time">Maximum file size: 25 MB</span>
+                </div>
+            </div>
+            <aside class="panel">
+                <h3>Community</h3>
+                <p class="subtext">Members</p>
+                <div id="chatMembers">Loading...</div>
+            </aside>
+        </div>
+    </section>
 
-    <div id="adminPanel">
-      <strong>ADMIN PANEL</strong>
-      <p style="font-size:13px;color:#c5c5b4">Moderate users and messages.</p>
-      <input id="banUsername" placeholder="Username to moderate">
-      <button id="banButton">Ban</button>
-      <button id="unbanButton">Unban</button>
-    </div>
+    <section class="page" id="files">
+        <h2 class="section-title">Shared Files</h2>
+        <p class="subtext">Files and media shared by community members.</p>
+        <input class="search" id="fileSearch" placeholder="Search shared files..." oninput="renderFiles()">
+        <div class="panel" id="fileList">Loading files...</div>
+    </section>
 
-    <div id="messages"></div>
+    <section class="page" id="members">
+        <h2 class="section-title">Community Members</h2>
+        <p class="subtext">Everyone who has joined the community.</p>
+        <div class="panel" id="memberList">Loading members...</div>
+    </section>
 
-    <div id="selectedFile"></div>
-    <div id="composer">
-      <textarea id="messageInput" maxlength="5000" placeholder="Write a message..."></textarea>
-      <label class="file-label" for="fileInput">Attach file</label>
-      <input id="fileInput" type="file">
-      <button id="sendButton">Send</button>
-    </div>
-    <div id="status"></div>
-  </section>
+    <section class="page" id="admin">
+        <h2 class="section-title">Administration</h2>
+        <p class="subtext">Private community moderation controls.</p>
+        <div class="panel">
+            <div id="adminLogin">
+                <h3>Admin access</h3>
+                <p class="subtext">Enter your private administrator code.</p>
+                <input type="password" id="adminCode" placeholder="Admin code">
+                <button class="primary" style="margin-top:12px" onclick="adminLogin()">Unlock admin</button>
+            </div>
+            <div id="adminPanel">
+                <h3>Admin unlocked</h3>
+                <p class="subtext">Moderate messages below.</p>
+                <button class="secondary" onclick="adminLogout()">Lock admin</button>
+                <button class="secondary" onclick="loadMessages()">Refresh messages</button>
+                <div id="adminMessages" style="margin-top:20px"></div>
+            </div>
+        </div>
+    </section>
 </main>
+
+<footer>
+    GOSPEL COMMUNITY<br><br>
+    Built with faith and community.<br>
+    Creator: <strong>PiLLTae</strong>
+</footer>
+
+<div id="joinScreen">
+    <div class="join-card">
+        <h1>Welcome.</h1>
+        <p>Choose a username to enter the Gospel Community. No email or password required.</p>
+        <input id="usernameInput" maxlength="20" placeholder="Choose a username">
+        <button class="primary" style="width:100%;margin-top:14px" onclick="joinCommunity()">Enter Community</button>
+        <p style="font-size:12px;margin-bottom:0">Usernames must be 3–20 letters, numbers, or underscores.</p>
+    </div>
+</div>
+
+<div id="status"></div>
 
 <script>
 const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
+const BUCKET = "gospel-community-files";
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const $ = id => document.getElementById(id);
-
-let clientId = localStorage.getItem("community_client_id");
-if (!clientId) {
-  clientId = crypto.randomUUID();
-  localStorage.setItem("community_client_id", clientId);
-}
-
-let username = localStorage.getItem("community_username") || "";
-let adminToken = localStorage.getItem("community_admin_token") || "";
+let db = null;
+let deviceId = localStorage.getItem("gospel_device_id");
+let username = localStorage.getItem("gospel_username");
+let messages = [];
+let members = [];
 let isAdmin = false;
-let channel = null;
-let sending = false;
+let adminCode = "";
 
-function status(message) {
-  $("status").textContent = message || "";
+if (!deviceId) {
+    deviceId = crypto.randomUUID();
+    localStorage.setItem("gospel_device_id", deviceId);
 }
 
-function joinStatus(message) {
-  $("joinStatus").textContent = message || "";
+function notify(message) {
+    const box = document.getElementById("status");
+    box.textContent = message;
+    box.style.display = "block";
+    clearTimeout(window.statusTimer);
+    window.statusTimer = setTimeout(() => box.style.display = "none", 3500);
 }
 
-async function joinChat(name) {
-  joinStatus("");
-
-  const { data, error } = await db.rpc("community_register_user", {
-    p_client_id: clientId,
-    p_username: name
-  });
-
-  if (error) throw error;
-
-  username = data.username;
-  isAdmin = data.is_admin === true;
-
-  localStorage.setItem("community_username", username);
-
-  $("join").style.display = "none";
-  $("chat").style.display = "block";
-  $("welcome").textContent = "@" + username;
-
-  if (adminToken) {
-    await verifyAdmin();
-  }
-
-  await loadMessages();
-  subscribeToMessages();
+function escapeText(value) {
+    return String(value ?? "");
 }
 
-async function verifyAdmin() {
-  if (!adminToken) return;
+function showPage(page) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+    document.getElementById(page).classList.add("active");
+    document.querySelector(`[data-page="${page}"]`)?.classList.add("active");
 
-  const { data, error } = await db.rpc("community_admin_get_messages", {
-    p_client_id: clientId,
-    p_token: adminToken
-  });
-
-  if (error) {
-    adminToken = "";
-    isAdmin = false;
-    localStorage.removeItem("community_admin_token");
-    $("adminPanel").style.display = "none";
-    return;
-  }
-
-  isAdmin = true;
-  $("adminPanel").style.display = "block";
-  renderMessages(data || []);
+    if (page === "members") loadMembers();
+    if (page === "files") renderFiles();
+    if (page === "admin" && isAdmin) renderAdmin();
 }
 
-async function unlockAdmin() {
-  if (!username) {
-    alert("Join the chat first.");
-    return;
-  }
+document.querySelectorAll("nav button").forEach(button => {
+    button.addEventListener("click", () => showPage(button.dataset.page));
+});
 
-  const code = $("adminCode").value;
-  if (!code) return;
-
-  const { data, error } = await db.rpc("community_unlock_admin", {
-    p_client_id: clientId,
-    p_code: code
-  });
-
-  $("adminCode").value = "";
-
-  if (error) {
-    alert(error.message);
-    return;
-  }
-
-  adminToken = data;
-  isAdmin = true;
-  localStorage.setItem("community_admin_token", adminToken);
-  $("adminPanel").style.display = "block";
-  await loadMessages();
-  alert("Admin unlocked.");
-}
-
-async function loadMessages() {
-  let data;
-  let error;
-
-  if (isAdmin && adminToken) {
-    const result = await db.rpc("community_admin_get_messages", {
-      p_client_id: clientId,
-      p_token: adminToken
-    });
-    data = result.data;
-    error = result.error;
-  } else {
-    const result = await db
-      .from("community_messages")
-      .select("*, community_users(is_admin)")
-      .eq("is_hidden", false)
-      .order("created_at", { ascending: true })
-      .limit(300);
-
-    data = result.data;
-    error = result.error;
-  }
-
-  if (error) {
-    status(error.message);
-    return;
-  }
-
-  renderMessages(data || []);
-}
-
-function renderMessages(items) {
-  const box = $("messages");
-  box.replaceChildren();
-
-  for (const m of items) {
+function createMessageElement(message, adminMode = false) {
     const article = document.createElement("article");
-    article.className = "message" + (m.is_hidden ? " hidden-message" : "");
+    article.className = "message" + (message.pinned ? " pinned" : "");
 
     const top = document.createElement("div");
     top.className = "message-top";
 
     const name = document.createElement("span");
     name.className = "username";
-    name.textContent = "@" + String(m.username || "");
-    top.appendChild(name);
-
-    if (m.is_admin || m.community_users?.is_admin) {
-      const badge = document.createElement("span");
-      badge.className = "admin-badge";
-      badge.textContent = "ADMIN";
-      top.appendChild(badge);
-    }
+    name.textContent = message.username;
 
     const time = document.createElement("span");
     time.className = "time";
-    time.textContent = new Date(m.created_at).toLocaleString();
-    top.appendChild(time);
-    article.appendChild(top);
+    time.textContent = new Date(message.created_at).toLocaleString();
 
-    if (m.content) {
-      const body = document.createElement("div");
-      body.className = "message-content";
-      body.textContent = m.content;
-      article.appendChild(body);
+    top.append(name, time);
+    article.append(top);
+
+    if (message.pinned) {
+        const pin = document.createElement("div");
+        pin.className = "time";
+        pin.textContent = "PINNED ANNOUNCEMENT";
+        article.append(pin);
     }
 
-    if (m.file_url) {
-      const link = document.createElement("a");
-      link.className = "attachment";
-      link.href = m.file_url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "📎 " + String(m.file_name || "Open attachment");
-      article.appendChild(link);
-
-      if (/\.(png|jpe?g|gif|webp|bmp)$/i.test(m.file_name || "")) {
-        const img = document.createElement("img");
-        img.className = "preview";
-        img.src = m.file_url;
-        img.alt = "Image attachment";
-        img.loading = "lazy";
-        article.appendChild(img);
-      }
+    if (message.body) {
+        const body = document.createElement("div");
+        body.className = "message-body";
+        body.textContent = message.body;
+        article.append(body);
     }
 
-    if (isAdmin && adminToken) {
-      const actions = document.createElement("div");
-      actions.className = "message-actions";
+    if (message.file_path) {
+        const url = db.storage.from(BUCKET).getPublicUrl(message.file_path).data.publicUrl;
+        const type = message.file_type || "";
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Open " + (message.file_name || "shared file");
 
-      const hide = document.createElement("button");
-      hide.textContent = m.is_hidden ? "Unhide" : "Hide";
-      hide.onclick = () => moderateMessage(
-        "community_admin_set_hidden",
-        m.id,
-        !m.is_hidden
-      );
-
-      const del = document.createElement("button");
-      del.textContent = "Delete";
-      del.style.background = "#572e2e";
-      del.style.color = "white";
-      del.onclick = () => {
-        if (confirm("Permanently delete this message?")) {
-          moderateMessage("community_admin_delete_message", m.id);
+        if (type.startsWith("image/")) {
+            const img = document.createElement("img");
+            img.src = url;
+            img.alt = message.file_name || "Shared image";
+            img.loading = "lazy";
+            article.append(img);
+        } else if (type.startsWith("video/")) {
+            const video = document.createElement("video");
+            video.src = url;
+            video.controls = true;
+            article.append(video);
+        } else if (type.startsWith("audio/")) {
+            const audio = document.createElement("audio");
+            audio.src = url;
+            audio.controls = true;
+            article.append(audio);
         }
-      };
 
-      actions.append(hide, del);
-      article.appendChild(actions);
+        const fileLink = document.createElement("div");
+        fileLink.style.marginTop = "10px";
+        fileLink.append(link);
+        article.append(fileLink);
     }
 
-    box.appendChild(article);
-  }
+    if (adminMode && isAdmin) {
+        const actions = document.createElement("div");
+        actions.className = "admin-actions";
 
-  box.scrollTop = box.scrollHeight;
+        const addAction = (label, action, danger = false) => {
+            const button = document.createElement("button");
+            button.className = danger ? "danger" : "secondary";
+            button.textContent = label;
+            button.onclick = () => performAdminAction(action, message.id);
+            actions.append(button);
+        };
+
+        addAction(message.pinned ? "Unpin" : "Pin", message.pinned ? "unpin" : "pin");
+        addAction("Hide", "hide");
+        addAction("Delete", "delete", true);
+        if (message.file_path) addAction("Remove attachment", "remove_file", true);
+
+        article.append(actions);
+    }
+
+    return article;
 }
 
-async function moderateMessage(functionName, messageId, hiddenValue) {
-  const args = {
-    p_client_id: clientId,
-    p_token: adminToken,
-    p_message_id: messageId
-  };
+function renderMessages() {
+    const container = document.getElementById("messages");
+    const search = (document.getElementById("messageSearch")?.value || "").toLowerCase();
 
-  if (functionName === "community_admin_set_hidden") {
-    args.p_hidden = hiddenValue;
-  }
+    container.replaceChildren();
 
-  const { error } = await db.rpc(functionName, args);
+    const filtered = messages.filter(m =>
+        !m.hidden &&
+        (m.body + " " + m.username + " " + (m.file_name || "")).toLowerCase().includes(search)
+    );
 
-  if (error) {
-    status(error.message);
-    return;
-  }
+    if (!filtered.length) {
+        const empty = document.createElement("p");
+        empty.className = "subtext";
+        empty.textContent = "No messages found.";
+        container.append(empty);
+        return;
+    }
 
-  status("Moderation action completed.");
-  await loadMessages();
+    filtered.forEach(m => container.append(createMessageElement(m)));
+    container.scrollTop = container.scrollHeight;
 }
 
-async function moderateUser(banned) {
-  const target = $("banUsername").value.trim();
+function renderFiles() {
+    const container = document.getElementById("fileList");
+    if (!container) return;
 
-  if (!target) {
-    status("Enter a username first.");
-    return;
-  }
+    const search = (document.getElementById("fileSearch")?.value || "").toLowerCase();
+    container.replaceChildren();
 
-  const { error } = await db.rpc("community_admin_ban_user", {
-    p_client_id: clientId,
-    p_token: adminToken,
-    p_username: target,
-    p_banned: banned
-  });
+    const files = messages.filter(m =>
+        m.file_path &&
+        !m.hidden &&
+        (m.file_name || "").toLowerCase().includes(search)
+    );
 
-  if (error) {
-    status(error.message);
-    return;
-  }
+    if (!files.length) {
+        container.textContent = "No shared files found.";
+        return;
+    }
 
-  status(target + (banned ? " was banned." : " was unbanned."));
-  $("banUsername").value = "";
+    files.forEach(m => {
+        const item = document.createElement("div");
+        item.className = "file-item";
+
+        const title = document.createElement("strong");
+        title.textContent = m.file_name || "Shared file";
+
+        const details = document.createElement("p");
+        details.className = "time";
+        details.textContent = "Shared by " + m.username + " · " + new Date(m.created_at).toLocaleString();
+
+        const link = document.createElement("a");
+        link.href = db.storage.from(BUCKET).getPublicUrl(m.file_path).data.publicUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Open or download";
+
+        item.append(title, details, link);
+        container.append(item);
+    });
+}
+
+async function loadMessages() {
+    const { data, error } = await db
+        .from("gospel_messages")
+        .select("id,username,body,file_path,file_name,file_type,pinned,hidden,created_at")
+        .order("created_at", { ascending: true })
+        .limit(200);
+
+    if (error) {
+        notify("Could not load messages: " + error.message);
+        return;
+    }
+
+    messages = data || [];
+    renderMessages();
+    renderFiles();
+    if (isAdmin) renderAdmin();
+}
+
+async function loadMembers() {
+    const { data, error } = await db.rpc("gospel_get_members");
+
+    if (error) {
+        notify("Could not load members.");
+        return;
+    }
+
+    members = data || [];
+
+    const memberList = document.getElementById("memberList");
+    const chatMembers = document.getElementById("chatMembers");
+
+    memberList.replaceChildren();
+    chatMembers.replaceChildren();
+
+    if (!members.length) {
+        memberList.textContent = "No members yet.";
+        chatMembers.textContent = "No members yet.";
+        return;
+    }
+
+    members.forEach(member => {
+        const a = document.createElement("div");
+        a.className = "member";
+        a.textContent = member.username;
+        memberList.append(a);
+
+        const b = document.createElement("div");
+        b.className = "member";
+        b.textContent = member.username;
+        chatMembers.append(b);
+    });
+}
+
+async function joinCommunity() {
+    if (!db) {
+        notify("Add your Supabase URL and public key in index.html first.");
+        return;
+    }
+
+    const entered = document.getElementById("usernameInput").value.trim();
+
+    const { data, error } = await db.rpc("gospel_join", {
+        p_device_id: deviceId,
+        p_username: entered
+    });
+
+    if (error) {
+        notify(error.message);
+        return;
+    }
+
+    if (data?.error) {
+        notify(data.error);
+        return;
+    }
+
+    username = data.username;
+    localStorage.setItem("gospel_username", username);
+    document.getElementById("joinScreen").style.display = "none";
+
+    notify("Welcome to the community, " + username + ".");
+    await loadMessages();
+    await loadMembers();
 }
 
 async function sendMessage() {
-  if (sending) return;
+    const body = document.getElementById("messageInput").value.trim();
+    if (!body) return;
 
-  const content = $("messageInput").value.trim();
-  const file = $("fileInput").files[0];
-
-  if (!content && !file) {
-    status("Write a message or attach a file.");
-    return;
-  }
-
-  if (file && file.size > 20 * 1024 * 1024) {
-    status("Files must be 20 MB or smaller.");
-    return;
-  }
-
-  sending = true;
-  $("sendButton").disabled = true;
-  status("Sending...");
-
-  try {
-    let fileUrl = null;
-    let fileName = null;
-
-    if (file) {
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const path = clientId + "/" + crypto.randomUUID() + "-" + safeName;
-
-      const { error: uploadError } = await db.storage
-        .from("community-files")
-        .upload(path, file, {
-          cacheControl: "3600",
-          upsert: false
-        });
-
-      if (uploadError) throw uploadError;
-
-      const { data: publicData } = db.storage
-        .from("community-files")
-        .getPublicUrl(path);
-
-      fileUrl = publicData.publicUrl;
-      fileName = file.name;
-    }
-
-    const { error } = await db.from("community_messages").insert({
-      sender_id: clientId,
-      username: username,
-      content: content || null,
-      file_url: fileUrl,
-      file_name: fileName
+    const { data, error } = await db.rpc("gospel_post_message", {
+        p_device_id: deviceId,
+        p_body: body,
+        p_file_path: null,
+        p_file_name: null,
+        p_file_type: null
     });
 
-    if (error) throw error;
+    if (error || data?.error) {
+        notify(data?.error || error.message);
+        return;
+    }
 
-    $("messageInput").value = "";
-    $("fileInput").value = "";
-    $("selectedFile").textContent = "";
-    status("");
+    document.getElementById("messageInput").value = "";
     await loadMessages();
-  } catch (error) {
-    status(error.message || "Could not send message.");
-  } finally {
-    sending = false;
-    $("sendButton").disabled = false;
-  }
 }
 
-function subscribeToMessages() {
-  if (channel) db.removeChannel(channel);
+async function sendFile() {
+    const input = document.getElementById("fileInput");
+    const file = input.files[0];
+    if (!file) return;
 
-  channel = db
-    .channel("community-chat-live")
-    .on(
-      "postgres_changes",
-      {
-        event: "*",
-        schema: "public",
-        table: "community_messages"
-      },
-      () => loadMessages()
-    )
-    .subscribe();
+    if (file.size > 25 * 1024 * 1024) {
+        notify("Files must be 25 MB or smaller.");
+        input.value = "";
+        return;
+    }
+
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const path = deviceId + "/" + crypto.randomUUID() + "_" + safeName;
+
+    notify("Uploading file...");
+
+    const { error: uploadError } = await db.storage
+        .from(BUCKET)
+        .upload(path, file, {
+            contentType: file.type || "application/octet-stream",
+            upsert: false
+        });
+
+    if (uploadError) {
+        notify("Upload failed: " + uploadError.message);
+        input.value = "";
+        return;
+    }
+
+    const { data, error } = await db.rpc("gospel_post_message", {
+        p_device_id: deviceId,
+        p_body: "",
+        p_file_path: path,
+        p_file_name: file.name,
+        p_file_type: file.type || ""
+    });
+
+    if (error || data?.error) {
+        notify(data?.error || error.message);
+        input.value = "";
+        return;
+    }
+
+    input.value = "";
+    notify("File shared successfully.");
+    await loadMessages();
 }
 
-function leaveChat() {
-  if (!confirm("Leave this chat on this browser?")) return;
+async function adminLogin() {
+    const code = document.getElementById("adminCode").value;
+    if (!code) {
+        notify("Enter your admin code.");
+        return;
+    }
 
-  localStorage.removeItem("community_client_id");
-  localStorage.removeItem("community_username");
-  localStorage.removeItem("community_admin_token");
-  location.reload();
+    const { data, error } = await db.rpc("gospel_admin_action", {
+        p_admin_code: code,
+        p_action: "invalid_check",
+        p_target: "00000000-0000-0000-0000-000000000000"
+    });
+
+    if (error) {
+        notify(error.message);
+        return;
+    }
+
+    if (!data?.error || data.error !== "Unknown admin action.") {
+        notify("Incorrect admin code.");
+        return;
+    }
+
+    adminCode = code;
+    isAdmin = true;
+    sessionStorage.setItem("gospel_admin_code", code);
+    document.getElementById("adminLogin").style.display = "none";
+    document.getElementById("adminPanel").style.display = "block";
+    await loadMessages();
+    renderAdmin();
+    notify("Admin access unlocked.");
 }
 
-$("joinButton").addEventListener("click", async () => {
-  try {
-    await joinChat($("usernameInput").value.trim());
-  } catch (error) {
-    joinStatus(error.message);
-  }
-});
-
-$("usernameInput").addEventListener("keydown", event => {
-  if (event.key === "Enter") $("joinButton").click();
-});
-
-$("adminUnlock").addEventListener("click", unlockAdmin);
-$("sendButton").addEventListener("click", sendMessage);
-$("leaveButton").addEventListener("click", leaveChat);
-$("banButton").addEventListener("click", () => moderateUser(true));
-$("unbanButton").addEventListener("click", () => moderateUser(false));
-
-$("fileInput").addEventListener("change", () => {
-  const file = $("fileInput").files[0];
-  $("selectedFile").textContent = file ? "Selected: " + file.name : "";
-});
-
-$("messageInput").addEventListener("keydown", event => {
-  if (event.key === "Enter" && !event.shiftKey) {
-    event.preventDefault();
-    sendMessage();
-  }
-});
-
-if (username) {
-  $("usernameInput").value = username;
-
-  joinChat(username).catch(error => {
-    localStorage.removeItem("community_username");
-    username = "";
-    $("join").style.display = "block";
-    $("chat").style.display = "none";
-    joinStatus(error.message);
-  });
+function adminLogout() {
+    isAdmin = false;
+    adminCode = "";
+    sessionStorage.removeItem("gospel_admin_code");
+    document.getElementById("adminLogin").style.display = "block";
+    document.getElementById("adminPanel").style.display = "none";
+    document.getElementById("adminCode").value = "";
 }
+
+async function performAdminAction(action, target) {
+    if (!isAdmin) return;
+
+    if (!confirm("Are you sure you want to " + action.replace("_", " ") + " this item?")) return;
+
+    const { data, error } = await db.rpc("gospel_admin_action", {
+        p_admin_code: adminCode,
+        p_action: action,
+        p_target: target
+    });
+
+    if (error || data?.error) {
+        notify(data?.error || error.message);
+        return;
+    }
+
+    notify("Action completed.");
+    await loadMessages();
+}
+
+function renderAdmin() {
+    const container = document.getElementById("adminMessages");
+    if (!container) return;
+
+    container.replaceChildren();
+
+    messages.slice().reverse().forEach(message => {
+        const item = createMessageElement(message, true);
+        container.append(item);
+    });
+}
+
+function setupRealtime() {
+    db.channel("gospel-live-community")
+        .on("postgres_changes", {
+            event: "*",
+            schema: "public",
+            table: "gospel_messages"
+        }, async () => {
+            await loadMessages();
+        })
+        .subscribe();
+}
+
+async function start() {
+    if (
+        SUPABASE_URL.includes("YOUR_SUPABASE") ||
+        SUPABASE_ANON_KEY.includes("YOUR_SUPABASE")
+    ) {
+        document.getElementById("joinScreen").style.display = "flex";
+        notify("Add your Supabase project URL and anon key first.");
+        return;
+    }
+
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const savedCode = sessionStorage.getItem("gospel_admin_code");
+    if (savedCode) {
+        adminCode = savedCode;
+        isAdmin = true;
+        document.getElementById("adminLogin").style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+    }
+
+    if (username) {
+        const { data, error } = await db.rpc("gospel_join", {
+            p_device_id: deviceId,
+            p_username: username
+        });
+
+        if (!error && data && !data.error) {
+            username = data.username;
+            document.getElementById("joinScreen").style.display = "none";
+        } else {
+            localStorage.removeItem("gospel_username");
+            username = null;
+        }
+    }
+
+    if (!username) {
+        document.getElementById("joinScreen").style.display = "flex";
+        document.getElementById("usernameInput").value = "";
+    }
+
+    if (username) {
+        await loadMessages();
+        await loadMembers();
+        setupRealtime();
+    }
+}
+
+document.getElementById("messageInput").addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+    }
+});
+
+start();
 </script>
 </body>
 </html>
