@@ -291,7 +291,7 @@ function switchArcade(game){
 }
 let tagChannel=null,tagJoined=false,tagFrame=0,tagLastFrame=0,tagSendTimer=null,tagPlayers={},tagTaggerId=null,tagKeys={},tagX=450,tagY=260,tagBoostUntil=0,tagBoostReadyAt=0,tagLastTagAt=0,tagUsername="Member",tagLastUiAt=0;
 const TAG_W=900,TAG_H=520,TAG_RADIUS=12;
-const TAG_WALLS=[{x:245,y:145,w:155,h:28},{x:590,y:325,w:34,h:125}];
+const TAG_WALLS=(()=>{let seed=20261214;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};return [{x:230+Math.floor(rnd()*100),y:115+Math.floor(rnd()*170),w:145,h:27},{x:545+Math.floor(rnd()*135),y:265+Math.floor(rnd()*90),w:30,h:112}]})();
 function tagWalls(){return TAG_WALLS}
 function tagSafeName(s){return String(s||"Member").replace(/[<>]/g,"").slice(0,24)}
 function tagPlayerList(){return Object.values(tagPlayers).sort((a,b)=>String(a.id).localeCompare(String(b.id)))}
@@ -331,6 +331,7 @@ function updateTagUI(){
 function tagIsBlocked(x,y){
  return x<TAG_RADIUS+5||x>TAG_W-TAG_RADIUS-5||y<TAG_RADIUS+5||y>TAG_H-TAG_RADIUS-5||tagWalls().some(w=>x+TAG_RADIUS>w.x&&x-TAG_RADIUS<w.x+w.w&&y+TAG_RADIUS>w.y&&y-TAG_RADIUS<w.y+w.h);
 }
+function tagWallBlocksLine(ax,ay,bx,by){return tagWalls().some(w=>{for(let t=.08;t<1;t+=.08){const x=ax+(bx-ax)*t,y=ay+(by-ay)*t;if(x>w.x-4&&x<w.x+w.w+4&&y>w.y-4&&y<w.y+w.h+4)return true}return false})}
 function tagMoveAxis(x,y,dx,dy){
  let nx=Math.max(TAG_RADIUS+5,Math.min(TAG_W-TAG_RADIUS-5,x+dx)),ny=Math.max(TAG_RADIUS+5,Math.min(TAG_H-TAG_RADIUS-5,y+dy));
  if(tagWalls().some(w=>nx+TAG_RADIUS>w.x&&nx-TAG_RADIUS<w.x+w.w&&y+TAG_RADIUS>w.y&&y-TAG_RADIUS<w.y+w.h))nx=x;
@@ -389,7 +390,7 @@ function tagTick(now){
  const me=tagPlayers[currentUser.id];if(me){me.x=tagX;me.y=tagY;me.tx=tagX;me.ty=tagY}
  if(!boostActive&&Date.now()>=tagBoostUntil)tagBoostUntil=0;
  if(isTagger&&Date.now()-tagLastTagAt>700){
-  const caught=tagPlayerList().find(p=>p.id!==currentUser.id&&Math.hypot((p.tx??p.x)-tagX,(p.ty??p.y)-tagY)<27);
+  const caught=tagPlayerList().find(p=>p.id!==currentUser.id&&Math.hypot((p.tx??p.x)-tagX,(p.ty??p.y)-tagY)<27&&!tagWallBlocksLine(tagX,tagY,p.tx??p.x,p.ty??p.y));
   if(caught){tagLastTagAt=Date.now();tagTaggerId=caught.id;tagChannel?.send({type:"broadcast",event:"tagged",payload:{from:currentUser.id,to:caught.id,at:Date.now()}});updateTagUI()}
  }
  Object.values(tagPlayers).forEach(p=>{if(p.id!==currentUser.id){p.x+=(p.tx-p.x)*Math.min(1,dt*13);p.y+=(p.ty-p.y)*Math.min(1,dt*13)}});
