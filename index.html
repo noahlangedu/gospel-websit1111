@@ -1,405 +1,103 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b16">
+<meta name="description" content="Gospel Community — a place for faith, friendship, encouragement and conversation.">
 <title>Gospel Community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#0b100d;--panel:#141c16;--line:#29372d;--green:#8bc79a;--muted:#a2afa5;--white:#f4f7f4}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font:15px Arial}
-button,input,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:8px;padding:11px 15px;background:var(--green);color:#0b160e;font-weight:bold}
-button.secondary{background:#202c23;color:white;border:1px solid var(--line)}
-button.danger{background:#512929;color:#ffe1e1}
-header{position:sticky;top:0;z-index:5;background:#101711;border-bottom:1px solid var(--line);padding:15px 4%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo{font-size:19px;font-weight:bold;letter-spacing:1px}
-.logo span{color:var(--green)}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-nav button{background:transparent;color:var(--muted);padding:9px 11px}
-nav button.active,nav button:hover{background:#223027;color:var(--green)}
-main{max-width:1100px;margin:auto;padding:28px 16px;min-height:75vh}
-.page{display:none}.page.active{display:block}
-.hero,.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:13px}
-.hero{padding:48px 30px;background:linear-gradient(120deg,#1b3020,#121a15)}
-h1{font-size:clamp(32px,6vw,52px);margin:0 0 12px}
-.hero h1 span{color:var(--green)}
-p{line-height:1.6}
-.muted,.sub{color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
-.card,.panel{padding:18px}
-.card h3{margin-top:0}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:14px}
-.chatbox{height:460px;overflow:auto;background:#0d130f;border:1px solid var(--line);border-radius:9px;padding:12px}
-.message{padding:12px 5px;border-bottom:1px solid #253128;overflow-wrap:anywhere}
-.message.pinned{background:#1d2c20;padding:12px;border-radius:8px}
-.msghead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:7px}
-.uname{color:var(--green);font-weight:bold}
-.time{font-size:12px;color:var(--muted)}
-.body{white-space:pre-wrap;line-height:1.5}
-.message img,.message video{display:block;max-width:min(100%,440px);max-height:300px;border-radius:8px;margin-top:10px}
-.message audio{display:block;max-width:100%;margin-top:10px}
-.message a,.file a{color:var(--green)}
-.composer{display:flex;gap:8px;margin-top:10px}
-textarea,input{width:100%;background:#0c120e;color:white;border:1px solid var(--line);border-radius:8px;padding:12px;outline:none}
-textarea{min-height:48px;resize:vertical}
-input:focus,textarea:focus{border-color:var(--green)}
-.search{margin-bottom:12px}
-.member,.file{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-.admin-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
-.admin-actions button{font-size:12px;padding:8px 10px}
-#join{position:fixed;inset:0;background:#070b08f5;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px}
-.joincard{width:min(100%,390px);padding:25px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
-#status{position:fixed;bottom:15px;right:15px;background:#253329;border:1px solid var(--line);padding:12px 15px;border-radius:8px;display:none;z-index:30;max-width:90%}
-footer{text-align:center;border-top:1px solid var(--line);padding:28px;color:var(--muted);font-size:13px}
-#adminPanel{display:none}
-@media(max-width:720px){header{justify-content:center}.layout{grid-template-columns:1fr}.chatbox{height:420px}.hero{padding:30px 20px}.composer{flex-wrap:wrap}}
+:root{color-scheme:dark;--bg:#0d1511;--surface:#131e18;--surface2:#18251e;--surface3:#202f26;--line:#2a3b30;--text:#edf4ee;--muted:#a0b0a4;--green:#a6d5ad;--green2:#76b985;--gold:#d9c18a;--red:#e58b8b;--shadow:0 22px 70px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% -15%,#243b2b 0,transparent 36%),var(--bg);color:var(--text);font:15px 'DM Sans',sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:var(--green)}.hidden{display:none!important}
+.topline{height:3px;background:linear-gradient(90deg,#527d5d,#b2dcb5,#527d5d)}header{position:sticky;top:0;z-index:20;background:#0d1511ed;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}.head-inner{max-width:1240px;margin:auto;padding:13px 26px;display:flex;align-items:center;gap:24px}.brand{display:flex;align-items:center;gap:11px;min-width:max-content;color:var(--text);text-decoration:none}.brandmark{width:38px;height:38px;border:1px solid #5d8767;border-radius:12px;display:grid;place-items:center;color:var(--green);font:800 17px Manrope;background:#203528}.brandname{font:800 14px Manrope;letter-spacing:1.15px}.brandname span{display:block;color:var(--muted);font:500 10px 'DM Sans';letter-spacing:2px;margin-top:2px}.nav{display:flex;align-items:center;gap:5px;flex:1}.nav button,.nav a{background:transparent;border:0;color:var(--muted);padding:10px 12px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:600}.nav button:hover,.nav button.active{background:var(--surface3);color:var(--green)}.head-actions{display:flex;align-items:center;gap:10px}.support{font-size:12px;font-weight:700;text-decoration:none;color:#f2d9d9;border:1px solid #754c4c;background:#3a2525;padding:9px 12px;border-radius:9px;white-space:nowrap}.support:hover{background:#513030}.account-chip{font-size:12px;color:var(--muted);white-space:nowrap}.btn{border:1px solid transparent;border-radius:9px;padding:10px 15px;font-weight:700;font-size:13px;transition:.15s}.btn-primary{background:var(--green);color:#122017}.btn-primary:hover{background:#bde5c2;transform:translateY(-1px)}.btn-secondary{background:var(--surface3);border-color:var(--line);color:var(--text)}.btn-secondary:hover{border-color:#63816b}.btn-danger{background:#482929;border-color:#704141;color:#ffdede}.btn-small{padding:7px 10px;font-size:12px}.shell{max-width:1180px;margin:auto;padding:38px 24px 70px;min-height:calc(100vh - 160px)}.page{display:none}.page.active{display:block}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase}.hero{position:relative;overflow:hidden;padding:62px 58px;border:1px solid #415c48;border-radius:22px;background:linear-gradient(115deg,#1d3425 0%,#17271d 55%,#17221b 100%);box-shadow:var(--shadow)}.hero:after{content:'✝';position:absolute;right:7%;top:50%;transform:translateY(-50%);font:200px Georgia;color:#d7f1dc0b;pointer-events:none}.hero h1{font:800 clamp(34px,5vw,58px)/1.08 Manrope;letter-spacing:-2px;max-width:690px;margin:17px 0}.hero h1 em{font-style:normal;color:var(--green)}.hero p{color:#bdcbbf;max-width:620px;line-height:1.8;font-size:16px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.hero-note{display:flex;gap:10px;align-items:center;margin-top:28px;color:#c5d2c8;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green2);box-shadow:0 0 12px #8fc89b}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:34px 0 16px}.section-head h2,.page-title{font:750 25px Manrope;margin:0}.section-head p,.page-intro{color:var(--muted);margin:7px 0 0;line-height:1.6}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.feature,.panel{background:linear-gradient(145deg,#17231c,#131d17);border:1px solid var(--line);border-radius:15px}.feature{padding:22px}.feature-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:#263d2d;color:var(--green);font-size:17px}.feature h3{font:700 16px Manrope;margin:16px 0 7px}.feature p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}.feature a{display:inline-block;margin-top:15px;text-decoration:none;font-size:12px;font-weight:700}.page-top{margin-bottom:22px}.page-title{font-size:28px}.page-intro{max-width:760px}.panel{padding:20px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px}.chat-panel{padding:14px}.chat-toolbar{display:flex;gap:10px;align-items:center;margin-bottom:12px}.field{width:100%;background:#0c1510;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:12px 13px;outline:none}.field:focus{border-color:#80b18b;box-shadow:0 0 0 3px #80b18b1c}.field::placeholder{color:#788a7c}.search{max-width:260px}.chatbox{height:480px;overflow:auto;padding:8px 12px;background:#0d1711;border:1px solid #26382c;border-radius:12px;scrollbar-color:#3c5944 transparent}.message{padding:15px 4px;border-bottom:1px solid #26352b;overflow-wrap:anywhere}.message:last-child{border-bottom:0}.message.pinned{background:#1d3023;border:1px solid #385640;border-radius:10px;padding:13px;margin:8px 0}.msghead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px}.uname{color:var(--green);font-weight:700}.time{color:#819287;font-size:11px}.body{white-space:pre-wrap;line-height:1.65;color:#e1eae3}.message img,.message video{display:block;max-width:min(100%,460px);max-height:320px;border-radius:10px;margin-top:12px}.message audio{display:block;max-width:100%;margin-top:12px}.filelink{display:inline-flex;margin-top:10px;padding:9px 12px;background:#213629;border:1px solid #395542;border-radius:8px;text-decoration:none;font-size:12px}.composer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:12px}.composer textarea{min-height:48px;max-height:140px;resize:vertical}.composer-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px}.attach{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:12px;font-weight:700;cursor:pointer}.side-title{font:700 14px Manrope;margin:2px 0 12px}.member{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #26352b;font-size:13px}.member:last-child{border:0}.avatar{width:27px;height:27px;border-radius:9px;background:#294333;color:var(--green);display:grid;place-items:center;font-size:11px;font-weight:800}.count{color:var(--muted);font-size:11px}.file-list,.member-list{display:grid;gap:10px}.file-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px;background:#101a14;border:1px solid var(--line);border-radius:10px}.file-row strong{font-size:13px}.file-row small{display:block;color:var(--muted);margin-top:5px}.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.admin-member{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}.admin-member:last-child{border:0}.admin-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.admin-actions select{max-width:110px;padding:7px;font-size:12px}.status-pill{display:inline-block;border-radius:30px;padding:4px 8px;font-size:10px;font-weight:800;background:#263c2d;color:var(--green)}.status-pill.warn{background:#422d25;color:#efc69e}.status-pill.bad{background:#452a2a;color:#f0aaaa}.terms{max-width:850px}.terms h3{font:700 16px Manrope;margin:25px 0 8px}.terms p,.terms li{color:#b9c7bc;line-height:1.8;font-size:13px}.terms ul{padding-left:20px}.terms-version{font-size:11px;color:var(--muted);margin-top:15px}.support-card{border:1px solid #654646;background:#241b1b;border-radius:13px;padding:20px;margin-top:20px}.support-card h3{margin:0 0 8px;color:#f1caca}.support-card p{color:#d0baba;font-size:13px;line-height:1.7}.support-actions{display:flex;gap:9px;flex-wrap:wrap}.support-actions a{display:inline-block;padding:10px 13px;border:1px solid #805c5c;border-radius:8px;text-decoration:none;color:#ffe3e3;font-size:12px;font-weight:700}
+footer{border-top:1px solid #ffffff12;background:#0b120e;padding:28px 24px;color:var(--muted);font-size:12px}.foot-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot-links{display:flex;gap:18px;flex-wrap:wrap}.foot-links a{color:var(--muted);text-decoration:none}.foot-links a:hover{color:var(--green)}
+#authOverlay,#termsGate{position:fixed;inset:0;z-index:60;background:#07100beF;backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}.auth-card,.dialog-card{width:min(100%,450px);background:#15221a;border:1px solid #3b5642;border-radius:18px;padding:27px;box-shadow:var(--shadow)}.auth-card h2,.dialog-card h2{font:800 25px Manrope;margin:6px 0}.auth-card>p,.dialog-card>p{color:var(--muted);font-size:13px;line-height:1.65}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#0d1711;border:1px solid var(--line);padding:4px;border-radius:10px;margin:20px 0}.tabs button{border:0;background:transparent;color:var(--muted);padding:10px;border-radius:7px;font-size:13px;font-weight:700}.tabs button.active{background:#2b4432;color:var(--green)}.formrow{margin:12px 0}.formrow label{display:block;color:#c5d1c8;font-size:12px;font-weight:700;margin-bottom:7px}.auth-submit{width:100%;margin-top:10px;padding:13px}.checkline{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:12px;line-height:1.55;margin:14px 0}.checkline input{margin-top:2px;accent-color:#9fd1a8}.auth-foot{margin-top:16px!important;text-align:center;font-size:11px!important}.auth-error{color:#f0aaaa!important;min-height:18px}.dialog-card{width:min(100%,520px)}.dialog-scroll{max-height:48vh;overflow:auto;padding-right:8px}.toast{position:fixed;bottom:20px;right:20px;z-index:100;max-width:min(420px,calc(100vw - 40px));background:#213329;border:1px solid #47634e;color:var(--text);padding:13px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:13px;display:none}.toast.error{background:#3b2525;border-color:#714545}
+@media(max-width:900px){.head-inner{flex-wrap:wrap;gap:10px}.nav{order:3;flex-basis:100%;overflow:auto}.nav button{white-space:nowrap}.head-actions{margin-left:auto}.layout{grid-template-columns:1fr}.side-panel{display:grid;grid-template-columns:1fr 1fr;gap:15px}.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.head-inner{padding:11px 15px}.brandname{font-size:12px}.account-chip{display:none}.support{padding:8px 9px}.shell{padding:24px 14px 50px}.hero{padding:35px 23px}.hero:after{right:-20px;font-size:130px}.hero h1{letter-spacing:-1.2px}.hero p{font-size:14px}.grid3{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.page-title{font-size:24px}.panel{padding:14px}.chatbox{height:430px}.chat-toolbar{flex-direction:column;align-items:stretch}.search{max-width:none}.side-panel{display:block}.composer{grid-template-columns:1fr}.composer .btn{width:100%}.admin-grid{grid-template-columns:1fr}.admin-member{grid-template-columns:1fr}.file-row{align-items:flex-start;flex-direction:column}.foot-inner{flex-direction:column}.auth-card,.dialog-card{padding:22px}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="logo">GOSPEL <span>COMMUNITY</span></div>
-<nav>
-<button class="active" data-page="home">Home</button>
-<button data-page="chat">Community</button>
-<button data-page="files">Shared Files</button>
-<button data-page="members">Members</button>
-<button data-page="admin">Admin</button>
+<div class="topline"></div>
+<header><div class="head-inner">
+<a class="brand" href="#" onclick="showPage('home');return false"><div class="brandmark">✝</div><div class="brandname">GOSPEL COMMUNITY<span>FAITH · FRIENDSHIP · FELLOWSHIP</span></div></a>
+<nav class="nav" id="mainNav">
+<button class="active" data-page="home">Home</button><button data-page="chat">Community</button><button data-page="files">Shared files</button><button data-page="members">Members</button><button data-page="terms">Terms</button><button data-page="admin" id="adminNav" class="hidden">Admin</button>
 </nav>
-</header>
-
-<main>
+<div class="head-actions"><a class="support" href="https://988lifeline.org/" target="_blank" rel="noopener">988 · Get help</a><span class="account-chip" id="accountName"></span><button class="btn btn-secondary btn-small hidden" id="logoutBtn" onclick="logout()">Sign out</button><button class="btn btn-primary btn-small" id="loginBtn" onclick="openAuth()">Sign in</button></div>
+</div></header>
+<main class="shell">
 <section class="page active" id="home">
-<div class="hero">
-<h1>Faith. Community. <span>Fellowship.</span></h1>
-<p class="sub">A place to connect, share, encourage one another, and grow together through faith in Jesus Christ.</p>
-<button onclick="showPage('chat')">Enter Community</button>
-</div>
-<div class="cards">
-<div class="card"><h3>Community Chat</h3><p class="sub">Talk with other members in real time.</p><button class="secondary" onclick="showPage('chat')">Open chat</button></div>
-<div class="card"><h3>Share Files</h3><p class="sub">Share pictures, videos, audio and documents.</p><button class="secondary" onclick="showPage('files')">View files</button></div>
-<div class="card"><h3>Members</h3><p class="sub">See who has joined the community.</p><button class="secondary" onclick="showPage('members')">View members</button></div>
-</div>
+<div class="hero"><div class="eyebrow">A community built on kindness</div><h1>Faith. Friendship.<br><em>A place to belong.</em></h1><p>Welcome to Gospel Community — a place to connect, share encouragement, talk about life, enjoy games and friendship, and grow closer to God. You do not have to be a Christian to be here. Everyone is welcome; kindness and respect are expected.</p><div class="hero-actions"><button class="btn btn-primary" onclick="enterCommunity()">Visit the community&nbsp; →</button><button class="btn btn-secondary" onclick="showPage('terms')">Read our community standards</button></div><div class="hero-note"><span class="dot"></span> A welcoming space for conversation, encouragement and friendship.</div></div>
+<div class="section-head"><div><h2>What brings us together</h2><p>Faith is part of our foundation. Friendship is part of our everyday life.</p></div></div>
+<div class="grid3"><article class="feature"><div class="feature-icon">✦</div><h3>Community conversation</h3><p>Share thoughts, ask questions, encourage one another and have good conversations in a respectful space.</p><a href="#" onclick="enterCommunity();return false">Join the conversation →</a></article><article class="feature"><div class="feature-icon">▧</div><h3>Shared files</h3><p>Share photos, videos, audio and useful documents with other members of the community.</p><a href="#" onclick="enterPage('files');return false">Browse shared files →</a></article><article class="feature"><div class="feature-icon">♡</div><h3>Support and kindness</h3><p>Everyone has hard days. Treat people with care, listen without judgment and reach out for support when you need it.</p><a href="https://988lifeline.org/" target="_blank" rel="noopener">Find support resources →</a></article></div>
+<div class="support-card"><h3>Need someone to talk to right now?</h3><p>If you're in emotional distress or having thoughts of suicide, call or text 988 in the United States to reach the Suicide & Crisis Lifeline. You do not need to be suicidal to contact them. If you are in immediate danger, call 911.</p><div class="support-actions"><a href="tel:988">Call 988</a><a href="sms:988">Text 988</a><a href="https://988lifeline.org/" target="_blank" rel="noopener">Visit 988lifeline.org</a></div></div>
 </section>
-
-<section class="page" id="chat">
-<h2>Community Chat</h2>
-<p class="sub">Be respectful and encourage one another.</p>
-<div class="layout">
-<div class="panel">
-<input id="messageSearch" class="search" placeholder="Search messages..." oninput="renderMessages()">
-<div id="messages" class="chatbox">Connecting...</div>
-<div class="composer">
-<textarea id="messageInput" maxlength="2000" placeholder="Write a message..."></textarea>
-<button onclick="sendMessage()">Send</button>
-</div>
-<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px">
-<label class="secondary" style="padding:10px;border-radius:8px;cursor:pointer">Attach file <input id="fileInput" type="file" hidden onchange="sendFile()"></label>
-<span class="time">Max 25 MB</span>
-</div>
-</div>
-<aside class="panel"><h3>Members</h3><div id="chatMembers" class="sub">Loading...</div></aside>
-</div>
+<section class="page" id="chat"><div class="page-top"><div class="eyebrow">The community room</div><h1 class="page-title">Community chat</h1><p class="page-intro">Talk, share, and encourage one another. Please keep conversations kind and respectful.</p></div>
+<div class="layout"><div class="panel chat-panel"><div class="chat-toolbar"><input id="messageSearch" class="field search" placeholder="Search the conversation..." oninput="renderMessages()"><span class="count" id="chatCount">Community conversation</span></div><div id="messages" class="chatbox"><div class="empty">Sign in to view the conversation.</div></div><div class="composer"><textarea id="messageInput" class="field" maxlength="1200" placeholder="Write something kind..."></textarea><button class="btn btn-primary" onclick="sendMessage()">Send</button></div><div class="composer-tools"><label class="attach">＋ Attach a file <input id="fileInput" type="file" hidden onchange="sendFile()"></label><span class="time">Files up to 25 MB · Be mindful of what you share.</span></div></div><aside class="panel side-panel"><div><h3 class="side-title">Community members</h3><div id="chatMembers"><div class="empty">Loading members...</div></div></div><div><h3 class="side-title">A gentle reminder</h3><p class="count" style="line-height:1.8">Speak to others the way you would want someone to speak to you. No harassment, threats, hate or explicit content.</p><button class="btn btn-secondary btn-small" onclick="showPage('terms')">Community guidelines</button></div></aside></div>
 </section>
-
-<section class="page" id="files">
-<h2>Shared Files</h2>
-<p class="sub">Media and files shared by members.</p>
-<input id="fileSearch" class="search" placeholder="Search files..." oninput="renderFiles()">
-<div class="panel" id="fileList">Loading...</div>
-</section>
-
-<section class="page" id="members">
-<h2>Community Members</h2>
-<p class="sub">Everyone who has joined.</p>
-<div class="panel" id="memberList">Loading...</div>
-</section>
-
-<section class="page" id="admin">
-<h2>Administration</h2>
-<div class="panel">
-<div id="adminLogin">
-<h3>Admin access</h3>
-<p class="sub">Enter your private admin code.</p>
-<input id="adminCode" type="password" placeholder="Admin code">
-<button style="margin-top:10px" onclick="adminLogin()">Unlock</button>
-</div>
-<div id="adminPanel">
-<h3>Admin controls</h3>
-<button class="secondary" onclick="adminLogout()">Lock admin</button>
-<button class="secondary" onclick="loadMessages()">Refresh</button>
-<div id="adminMessages" style="margin-top:15px"></div>
-<h3>Ban or unban a username</h3>
-<input id="memberTarget" placeholder="Exact username">
-<div class="admin-actions">
-<button class="danger" onclick="memberAction('ban')">Ban</button>
-<button class="secondary" onclick="memberAction('unban')">Unban</button>
-</div>
-</div>
-</div>
-</section>
+<section class="page" id="files"><div class="page-top"><div class="eyebrow">Community library</div><h1 class="page-title">Shared files</h1><p class="page-intro">Photos, videos, audio and documents shared in the community.</p></div><div class="panel"><input id="fileSearch" class="field" style="max-width:360px;margin-bottom:15px" placeholder="Search shared files..." oninput="renderFiles()"><div class="file-list" id="fileList"><div class="empty">Sign in to view shared files.</div></div></div></section>
+<section class="page" id="members"><div class="page-top"><div class="eyebrow">People make the community</div><h1 class="page-title">Members</h1><p class="page-intro">Meet the people who have joined Gospel Community.</p></div><div class="panel"><div id="memberList" class="member-list"><div class="empty">Sign in to view members.</div></div></div></section>
+<section class="page" id="terms"><div class="page-top"><div class="eyebrow">Community policies</div><h1 class="page-title">Terms of Service & Community Guidelines</h1><p class="page-intro">These terms explain how Gospel Community is intended to be used and what members can expect from one another.</p></div><div class="panel terms">
+<p><b>Effective date: December 13, 2026 · Version 1.0</b></p>
+<h3>1. Welcome and eligibility</h3><p>Gospel Community is an online community for friendship, conversation, sharing, encouragement and faith. People of different beliefs are welcome. You do not need to believe in God or identify as Christian to participate. You must be at least 13 years old to create an account. If local law requires a higher minimum age, that age applies.</p>
+<h3>2. Respectful conduct</h3><p>Members must treat others with dignity. Disagreement is allowed; harassment is not. Do not mock or deliberately target another member's faith, beliefs, identity or personal circumstances. Do not bully, threaten, stalk, intimidate, impersonate, discriminate against or encourage harm toward anyone.</p>
+<ul><li>No hate speech, slurs, targeted harassment or threats.</li><li>No sexually explicit material, graphic sexual content or unwanted sexual messages.</li><li>No promotion of self-harm, suicide, violence, dangerous challenges or illegal activity.</li><li>No spam, scams, phishing, malicious links, malware or attempts to disrupt the website.</li><li>Do not share another person's private information, images or conversations without permission.</li></ul>
+<h3>3. Accounts and passwords</h3><p>You are responsible for keeping your password private and for activity on your account. Choose a username that does not impersonate another person or use abusive language. Do not attempt to access another member's account, bypass a timeout or ban, or create accounts to evade moderation. Contact the site administrators if you believe your account has been compromised.</p>
+<h3>4. Messages and user uploads</h3><p>You are responsible for content you post and files you upload. Only share material you own or have permission to share. Do not upload unlawful, harmful, infringing, deceptive or malicious material. Uploaded files may be accessible to other members and may be publicly retrievable through their file links. Do not upload sensitive personal information, passwords, financial details or private documents.</p>
+<h3>5. Moderation and enforcement</h3><p>Administrators may remove content, hide messages, issue warnings, mute accounts, apply temporary timeouts or permanently ban accounts when needed to protect the community. Timeouts may last one minute, one hour, one day or one week. Serious or repeated violations may result in longer restrictions. Moderation decisions are made to protect members and keep the service usable.</p>
+<h3>6. Privacy and service availability</h3><p>Gospel Community uses Supabase to provide account authentication, chat, member profiles and file storage. Do not assume that chat messages or shared files are private or confidential. The service may be changed, interrupted or discontinued. We cannot guarantee uninterrupted availability, permanent storage or recovery of deleted content.</p>
+<h3>7. No professional or emergency service</h3><p>This community is not a medical, mental-health, legal or emergency service. Members are not a substitute for trained professionals. If you or someone else may be in immediate danger, contact emergency services. In the United States, call or text 988 for the Suicide & Crisis Lifeline; call 911 for immediate danger.</p>
+<h3>8. Intellectual property</h3><p>Do not upload or distribute copyrighted work unless you have the rights or permission to do so. By posting content, you give the site permission to host and display it as needed to operate the community. You retain ownership of content you create.</p>
+<h3>9. Changes and contact</h3><p>These terms may be updated as the community develops. Continued use after an updated version is published means you accept the updated terms. For account or moderation concerns, contact a site administrator through the community.</p>
+<h3>10. Agreement</h3><p>By creating an account or continuing to use the website, you confirm that you have read and agree to these Terms of Service and Community Guidelines.</p>
+<div class="terms-version">Gospel Community · Created by PiLLTae · Terms version 1.0</div></div></section>
+<section class="page" id="admin"><div class="page-top"><div class="eyebrow">Community management</div><h1 class="page-title">Administration</h1><p class="page-intro">Manage member access and keep the community welcoming and safe.</p></div><div class="admin-grid"><div class="panel"><h3 class="side-title">Member moderation</h3><p class="count">Temporary timeouts prevent a member from signing in until the selected duration ends. Permanent bans remain until lifted.</p><div id="adminMembers"><div class="empty">Loading members...</div></div></div><div class="panel"><h3 class="side-title">Recent messages</h3><p class="count">Hide messages that violate the community guidelines. Hidden messages can be restored.</p><div id="adminMessages"><div class="empty">Loading messages...</div></div></div></div></section>
 </main>
-
-<footer>GOSPEL COMMUNITY<br><br>Built with faith and community.<br>Creator: <b style="color:var(--green)">PiLLTae</b></footer>
-
-<div id="join">
-<div class="joincard">
-<h2>Welcome.</h2>
-<p class="sub">Choose a username to enter. No email or password required.</p>
-<input id="usernameInput" maxlength="20" placeholder="Username">
-<button style="width:100%;margin-top:12px" onclick="joinCommunity()">Enter Community</button>
-<p class="time">3–20 characters: letters, numbers, underscores.</p>
-</div>
-</div>
-
-<div id="status"></div>
-
+<footer><div class="foot-inner"><div><b style="color:var(--text);letter-spacing:1px">GOSPEL COMMUNITY</b><br><span>Built around faith, friendship and kindness. · Creator: PiLLTae</span></div><div class="foot-links"><a href="#" onclick="showPage('terms');return false">Terms of Service</a><a href="https://988lifeline.org/" target="_blank" rel="noopener">988 Lifeline</a><a href="#" onclick="showPage('home');return false">Back to top ↑</a></div></div></footer>
+<div id="authOverlay"><div class="auth-card"><div class="eyebrow">Welcome to Gospel Community</div><h2 id="authTitle">Good to have you here.</h2><p id="authSubtitle">Sign in to continue your conversations and connect with the community.</p><div class="tabs"><button id="loginTab" class="active" onclick="setAuthMode('login')">Sign in</button><button id="signupTab" onclick="setAuthMode('signup')">Create account</button></div><form id="authForm" onsubmit="submitAuth(event)"><div class="formrow"><label for="authUsername">Username</label><input class="field" id="authUsername" minlength="3" maxlength="24" autocomplete="username" placeholder="Your username" required></div><div class="formrow"><label for="authPassword">Password</label><input class="field" id="authPassword" type="password" minlength="8" maxlength="72" autocomplete="current-password" placeholder="At least 8 characters" required></div><label class="checkline"><input type="checkbox" id="termsCheck"><span>I have read and agree to the <a href="#" onclick="showPage('terms');return false">Terms of Service and Community Guidelines</a>.</span></label><p class="auth-error" id="authError"></p><button class="btn btn-primary auth-submit" id="authSubmit" type="submit">Sign in</button></form><p class="auth-foot">Your password is stored and verified securely by Supabase. Never share it with anyone.</p><button class="btn btn-secondary btn-small" style="width:100%;margin-top:8px" onclick="closeAuth()">Return to website</button></div></div>
+<div id="termsGate" class="hidden"><div class="dialog-card"><div class="eyebrow">One more thing</div><h2>Our community standards</h2><p>Please review and accept the current Terms of Service before continuing.</p><div class="dialog-scroll terms"><p>Be kind and respectful. No harassment, hate, threats, explicit content, scams, illegal material, malicious uploads or sharing private information without permission. You are responsible for your account and uploads. Administrators may remove content, issue timeouts or ban accounts to protect the community. This is not an emergency or professional support service. In the U.S., call or text 988 for mental-health crisis support; call 911 for immediate danger.</p><p>Read the complete <a href="#" onclick="closeTermsGate();showPage('terms');return false">Terms of Service and Community Guidelines</a>.</p></div><label class="checkline"><input id="gateTermsCheck" type="checkbox"><span>I have read and agree to the Terms of Service.</span></label><button class="btn btn-primary" style="width:100%" onclick="acceptGateTerms()">Accept and continue</button></div></div>
+<div id="toast" class="toast"></div>
 <script>
-const SUPABASE_URL = "https://crkrzwckqnkbkeljyouv.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_lEJ2m_fOAUsN4pAqBg-FTw_TPRXNVPj";
-const BUCKET = "gospel-community-files";
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-
-let deviceId=localStorage.getItem("gospel_device_id")||crypto.randomUUID();
-let username=localStorage.getItem("gospel_username")||"";
-let messages=[],members=[],isAdmin=false,adminCode="";
-localStorage.setItem("gospel_device_id",deviceId);
-
-function note(t){
-let s=document.getElementById("status");
-s.textContent=t;s.style.display="block";
-clearTimeout(window.noteTimer);
-window.noteTimer=setTimeout(()=>s.style.display="none",4000);
-}
-
-function showPage(p){
-document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
-document.getElementById(p).classList.add("active");
-document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===p));
-if(p==="members")loadMembers();
-if(p==="files")renderFiles();
-if(p==="admin"&&isAdmin)renderAdmin();
-}
-
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-
-function el(tag,cls,txt){
-let n=document.createElement(tag);
-if(cls)n.className=cls;
-if(txt!==undefined)n.textContent=txt;
-return n;
-}
-
-function fileUrl(path){
-return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
-}
-
-function messageNode(m,admin=false){
-let a=el("article","message"+(m.pinned?" pinned":""));
-let h=el("div","msghead");
-h.append(el("span","uname",m.username),el("span","time",new Date(m.created_at).toLocaleString()));
-a.append(h);
-
-if(m.pinned)a.append(el("div","time","PINNED ANNOUNCEMENT"));
-if(m.body)a.append(el("div","body",m.body));
-
-if(m.file_path){
-let url=fileUrl(m.file_path),type=m.file_type||"";
-if(type.startsWith("image/")){
-let im=el("img");im.src=url;im.alt=m.file_name||"Shared image";a.append(im);
-}else if(type.startsWith("video/")){
-let v=el("video");v.src=url;v.controls=true;a.append(v);
-}else if(type.startsWith("audio/")){
-let au=el("audio");au.src=url;au.controls=true;a.append(au);
-}
-let wrap=el("div");wrap.style.marginTop="9px";
-let link=el("a","","Open "+(m.file_name||"file"));
-link.href=url;link.target="_blank";link.rel="noopener noreferrer";
-wrap.append(link);a.append(wrap);
-}
-
-if(admin){
-let row=el("div","admin-actions");
-function act(label,action,cls="secondary"){
-let b=el("button",cls,label);
-b.onclick=()=>adminAction(action,m.id);
-row.append(b);
-}
-act(m.pinned?"Unpin":"Pin",m.pinned?"unpin":"pin");
-act(m.hidden?"Unhide":"Hide",m.hidden?"unhide":"hide");
-act("Delete","delete","danger");
-if(m.file_path)act("Remove file","remove_file","danger");
-a.append(row);
-}
-return a;
-}
-
-function renderMessages(){
-let box=document.getElementById("messages");
-let q=(document.getElementById("messageSearch").value||"").toLowerCase();
-box.replaceChildren();
-let list=messages.filter(m=>!m.hidden&&(m.body+" "+m.username+" "+(m.file_name||"")).toLowerCase().includes(q));
-if(!list.length){box.append(el("p","sub","No messages found."));return;}
-list.forEach(m=>box.append(messageNode(m)));
-box.scrollTop=box.scrollHeight;
-}
-
-function renderFiles(){
-let box=document.getElementById("fileList");
-if(!box)return;
-let q=(document.getElementById("fileSearch").value||"").toLowerCase();
-box.replaceChildren();
-let list=messages.filter(m=>m.file_path&&!m.hidden&&(m.file_name||"").toLowerCase().includes(q));
-if(!list.length){box.textContent="No shared files found.";return;}
-list.forEach(m=>{
-let d=el("div","file");
-d.append(el("b","",m.file_name||"Shared file"));
-d.append(el("p","time","Shared by "+m.username+" · "+new Date(m.created_at).toLocaleString()));
-let a=el("a","","Open or download");
-a.href=fileUrl(m.file_path);a.target="_blank";a.rel="noopener noreferrer";
-d.append(a);box.append(d);
-});
-}
-
-async function loadMessages(){
-let {data,error}=await db.from("gospel_messages")
-.select("id,username,body,file_path,file_name,file_type,pinned,hidden,created_at")
-.order("created_at",{ascending:true}).limit(300);
-if(error){note("Messages: "+error.message);return;}
-messages=data||[];
-renderMessages();renderFiles();
-if(isAdmin)renderAdmin();
-}
-
-async function loadMembers(){
-let {data,error}=await db.rpc("gospel_get_members");
-if(error){note("Members: "+error.message);return;}
-members=data||[];
-let a=document.getElementById("memberList"),b=document.getElementById("chatMembers");
-a.replaceChildren();b.replaceChildren();
-if(!members.length){a.textContent=b.textContent="No members yet.";return;}
-members.forEach(m=>{
-a.append(el("div","member","●  "+m.username));
-b.append(el("div","member","●  "+m.username));
-});
-}
-
-async function joinCommunity(){
-let n=document.getElementById("usernameInput").value.trim();
-let {data,error}=await db.rpc("gospel_join",{p_device_id:deviceId,p_username:n});
-if(error){note(error.message);return;}
-if(data?.error){note(data.error);return;}
-username=data.username;
-localStorage.setItem("gospel_username",username);
-document.getElementById("join").style.display="none";
-note("Welcome, "+username);
-await loadMessages();await loadMembers();subscribe();
-}
-
-async function sendMessage(){
-if(!username){note("Join the community first.");return;}
-let box=document.getElementById("messageInput"),body=box.value.trim();
-if(!body)return;
-let {data,error}=await db.rpc("gospel_post_message",{
-p_device_id:deviceId,p_body:body,p_file_path:null,p_file_name:null,p_file_type:null
-});
-if(error||data?.error){note(data?.error||error.message);return;}
-box.value="";await loadMessages();
-}
-
-async function sendFile(){
-let input=document.getElementById("fileInput"),f=input.files[0];
-if(!f)return;
-if(f.size>25*1024*1024){note("File must be 25 MB or smaller.");input.value="";return;}
-let path=deviceId+"/"+crypto.randomUUID()+"_"+f.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-note("Uploading...");
-let {error:up}=await db.storage.from(BUCKET).upload(path,f,{contentType:f.type||"application/octet-stream"});
-if(up){note("Upload failed: "+up.message);input.value="";return;}
-let {data,error}=await db.rpc("gospel_post_message",{
-p_device_id:deviceId,p_body:"",p_file_path:path,p_file_name:f.name,p_file_type:f.type||""
-});
-input.value="";
-if(error||data?.error){note(data?.error||error.message);return;}
-note("File shared.");await loadMessages();
-}
-
-async function adminLogin(){
-let c=document.getElementById("adminCode").value;
-if(!c){note("Enter your admin code.");return;}
-let {data,error}=await db.rpc("gospel_admin_action",{p_admin_code:c,p_action:"check",p_target:""});
-if(error||data?.error){note(data?.error||error.message||"Admin login failed.");return;}
-adminCode=c;isAdmin=true;
-sessionStorage.setItem("gospel_admin_code",c);
-document.getElementById("adminLogin").style.display="none";
-document.getElementById("adminPanel").style.display="block";
-renderAdmin();note("Admin unlocked");
-}
-
-function adminLogout(){
-isAdmin=false;adminCode="";
-sessionStorage.removeItem("gospel_admin_code");
-document.getElementById("adminLogin").style.display="block";
-document.getElementById("adminPanel").style.display="none";
-document.getElementById("adminCode").value="";
-}
-
-async function adminAction(action,target){
-if(!isAdmin||!confirm("Confirm "+action+"?"))return;
-let {data,error}=await db.rpc("gospel_admin_action",{p_admin_code:adminCode,p_action:action,p_target:target});
-if(error||data?.error){note(data?.error||error.message);return;}
-note("Done.");await loadMessages();
-}
-
-async function memberAction(action){
-let target=document.getElementById("memberTarget").value.trim();
-if(!target){note("Enter a username.");return;}
-if(!confirm(action+" "+target+"?"))return;
-let {data,error}=await db.rpc("gospel_admin_action",{p_admin_code:adminCode,p_action:action,p_target:target});
-if(error||data?.error){note(data?.error||error.message);return;}
-note("Member updated.");await loadMembers();
-}
-
-function renderAdmin(){
-let box=document.getElementById("adminMessages");
-box.replaceChildren();
-messages.slice().reverse().forEach(m=>box.append(messageNode(m,true)));
-}
-
-function subscribe(){
-db.channel("gospel-chat-live")
-.on("postgres_changes",{event:"*",schema:"public",table:"gospel_messages"},loadMessages)
-.subscribe();
-}
-
-async function start(){
-let saved=sessionStorage.getItem("gospel_admin_code");
-if(saved){
-let {data,error}=await db.rpc("gospel_admin_action",{p_admin_code:saved,p_action:"check",p_target:""});
-if(!error&&!data?.error){
-adminCode=saved;isAdmin=true;
-document.getElementById("adminLogin").style.display="none";
-document.getElementById("adminPanel").style.display="block";
-}else sessionStorage.removeItem("gospel_admin_code");
-}
-if(username){
-let {data,error}=await db.rpc("gospel_join",{p_device_id:deviceId,p_username:username});
-if(!error&&!data?.error){
-username=data.username;
-document.getElementById("join").style.display="none";
-await loadMessages();await loadMembers();subscribe();
-}else{
-username="";localStorage.removeItem("gospel_username");
-}
-}
-}
-
-document.getElementById("messageInput").addEventListener("keydown",e=>{
-if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();}
-});
-start();
+const SUPABASE_URL="https://crkrzwckqnkbkeljyouv.supabase.co";
+const SUPABASE_KEY="sb_publishable_lEJ2m_fOAUsN4pAqBg-FTw_TPRXNVPj";
+const BUCKET="gospel-community-files",TERMS_VERSION="1.0";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null,profile=null,isAdmin=false,isMuted=false,authMode="login",messages=[],members=[],adminMessages=[],toastTimer=null,chatChannel=null;
+function toast(message,error=false){const t=document.getElementById("toast");t.textContent=message;t.classList.toggle("error",error);t.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display="none",4200)}
+function safeText(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function showPage(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll(".nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="chat")loadMessages();if(page==="files")renderFiles();if(page==="members")loadMembers();if(page==="admin"&&isAdmin)loadAdmin();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav [data-page]").forEach(b=>b.addEventListener("click",()=>{if(["chat","files","members"].includes(b.dataset.page)&&!currentUser){openAuth();return}if(b.dataset.page==="admin"&&!isAdmin){toast("Admin access is restricted.",true);return}showPage(b.dataset.page)}));
+function enterCommunity(){enterPage("chat")}function enterPage(p){if(["chat","files","members"].includes(p)&&!currentUser){openAuth();return}showPage(p)}
+function openAuth(){document.getElementById("authOverlay").classList.remove("hidden")}function closeAuth(){if(currentUser)document.getElementById("authOverlay").classList.add("hidden");else toast("Sign in or create an account to join the community.")}
+function setAuthMode(mode){authMode=mode;document.getElementById("loginTab").classList.toggle("active",mode==="login");document.getElementById("signupTab").classList.toggle("active",mode==="signup");document.getElementById("authTitle").textContent=mode==="login"?"Good to have you here.":"Create your community account.";document.getElementById("authSubtitle").textContent=mode==="login"?"Sign in to continue your conversations and connect with the community.":"Choose a username and password. Your username will belong to your account.";document.getElementById("authSubmit").textContent=mode==="login"?"Sign in":"Create account";document.getElementById("authPassword").autocomplete=mode==="login"?"current-password":"new-password";document.getElementById("authError").textContent="";document.getElementById("termsCheck").checked=false}
+async function callApi(payload){const {data,error}=await db.functions.invoke("community-api",{body:payload});if(error){let msg=error.message;try{const details=await error.context.json();if(details.error)msg=details.error}catch{}throw new Error(msg)}if(data?.error)throw new Error(data.error);return data}
+async function submitAuth(event){event.preventDefault();const username=document.getElementById("authUsername").value.trim(),password=document.getElementById("authPassword").value,accepted=document.getElementById("termsCheck").checked,err=document.getElementById("authError"),btn=document.getElementById("authSubmit");err.textContent="";if(!/^[a-zA-Z0-9_.-]{3,24}$/.test(username)){err.textContent="Use 3–24 letters, numbers, dots, dashes or underscores.";return}if(password.length<8||password.length>72){err.textContent="Your password must be 8–72 characters.";return}if(!accepted){err.textContent="Please agree to the Terms of Service to continue.";return}btn.disabled=true;btn.textContent=authMode==="login"?"Signing in...":"Creating account...";try{const result=await callApi({action:authMode==="signup"?"username-signup":"username-login",username,password});const {error}=await db.auth.setSession({access_token:result.session.access_token,refresh_token:result.session.refresh_token});if(error)throw error;currentUser=result.user;await db.from("terms_acceptances").upsert({user_id:currentUser.id,terms_version:TERMS_VERSION},{onConflict:"user_id,terms_version"});await afterLogin();toast(authMode==="signup"?"Your account is ready. Welcome!":"Welcome back, "+username+".")}catch(e){err.textContent=e.message||"Could not sign in. Please try again."}finally{btn.disabled=false;btn.textContent=authMode==="login"?"Sign in":"Create account"}}
+async function afterLogin(){const {data:{user}}=await db.auth.getUser();if(user)currentUser=user;const {data,error}=await db.from("member_profiles").select("user_id,gamertag,is_muted,created_at").eq("user_id",currentUser.id).maybeSingle();if(error)throw error;profile=data;isMuted=!!data?.is_muted;isAdmin=currentUser.app_metadata?.role==="admin";document.getElementById("authOverlay").classList.add("hidden");document.getElementById("loginBtn").classList.add("hidden");document.getElementById("logoutBtn").classList.remove("hidden");document.getElementById("accountName").textContent=data?.gamertag||currentUser.user_metadata?.username||"Member";document.getElementById("adminNav").classList.toggle("hidden",!isAdmin);await loadMessages();await loadMembers();subscribe();if(isAdmin)await loadAdmin();showPage("home")}
+async function logout(){if(chatChannel){await db.removeChannel(chatChannel);chatChannel=null}await db.auth.signOut();currentUser=null;profile=null;isAdmin=false;isMuted=false;messages=[];members=[];document.getElementById("loginBtn").classList.remove("hidden");document.getElementById("logoutBtn").classList.add("hidden");document.getElementById("accountName").textContent="";document.getElementById("adminNav").classList.add("hidden");document.getElementById("messages").replaceChildren(safeText("div","empty","Sign in to view the conversation."));document.getElementById("memberList").replaceChildren(safeText("div","empty","Sign in to view members."));showPage("home");toast("You have signed out.")}
+function publicFileUrl(path){return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}
+function renderMessage(m,admin=false){const article=safeText("article","message"+(m.is_hidden?" hidden":""));const head=safeText("div","msghead");head.append(safeText("span","uname",m.username||"Member"),safeText("span","time",new Date(m.created_at).toLocaleString()));article.append(head);if(m.body)article.append(safeText("div","body",m.body));if(m.file_path){const url=publicFileUrl(m.file_path),type=m.file_type||"";if(type.startsWith("image/")){const im=safeText("img");im.src=url;im.alt=m.file_name||"Shared image";article.append(im)}else if(type.startsWith("video/")){const v=safeText("video");v.src=url;v.controls=true;article.append(v)}else if(type.startsWith("audio/")){const a=safeText("audio");a.src=url;a.controls=true;article.append(a)}const link=safeText("a","filelink","Open "+(m.file_name||"shared file"));link.href=url;link.target="_blank";link.rel="noopener noreferrer";article.append(link)}if(admin){const actions=safeText("div","admin-actions");const b=safeText("button","btn btn-secondary btn-small",m.is_hidden?"Restore":"Hide");b.onclick=()=>moderateMessage(m.id,m.is_hidden?"unhide-message":"hide-message");actions.append(b);article.append(actions)}return article}
+function renderMessages(){const box=document.getElementById("messages"),q=(document.getElementById("messageSearch").value||"").toLowerCase();box.replaceChildren();const list=messages.filter(m=>(m.body+" "+(m.username||"")+" "+(m.file_name||"")).toLowerCase().includes(q));document.getElementById("chatCount").textContent=list.length+" messages";if(!list.length){box.append(safeText("div","empty","No messages yet. Start with something kind."));return}list.forEach(m=>box.append(renderMessage(m)));box.scrollTop=box.scrollHeight}
+async function loadMessages(){if(!currentUser)return;const {data,error}=await db.from("chat_messages").select("id,user_id,room,body,created_at,is_hidden,file_path,file_name,file_type").eq("room","community").eq("is_hidden",false).order("created_at",{ascending:true}).limit(300);if(error){toast("Messages: "+error.message,true);return}const ids=[...new Set((data||[]).map(m=>m.user_id))];let names={};if(ids.length){const {data:rows}=await db.from("member_profiles").select("user_id,gamertag").in("user_id",ids);(rows||[]).forEach(p=>names[p.user_id]=p.gamertag)}messages=(data||[]).map(m=>({...m,username:names[m.user_id]||"Member"}));renderMessages();renderFiles()}
+async function loadMembers(){if(!currentUser)return;const {data,error}=await db.from("member_profiles").select("user_id,gamertag,created_at").order("created_at",{ascending:true}).limit(500);if(error){toast("Members: "+error.message,true);return}members=data||[];const render=(target)=>{target.replaceChildren();if(!members.length){target.append(safeText("div","empty","No members yet."));return}members.forEach(m=>{const row=safeText("div","member"),avatar=safeText("span","avatar",(m.gamertag||"M").slice(0,1).toUpperCase());row.append(avatar,safeText("span","",m.gamertag));target.append(row)})};render(document.getElementById("memberList"));render(document.getElementById("chatMembers"))}
+function renderFiles(){const box=document.getElementById("fileList");if(!box)return;const q=(document.getElementById("fileSearch").value||"").toLowerCase();box.replaceChildren();const files=messages.filter(m=>m.file_path&&(m.file_name||"").toLowerCase().includes(q));if(!files.length){box.append(safeText("div","empty","No shared files found."));return}files.slice().reverse().forEach(m=>{const row=safeText("div","file-row"),left=safeText("div","");left.append(safeText("strong","",m.file_name||"Shared file"),safeText("small","", "Shared by "+m.username+" · "+new Date(m.created_at).toLocaleString()));const link=safeText("a","btn btn-secondary btn-small","Open file ↗");link.href=publicFileUrl(m.file_path);link.target="_blank";link.rel="noopener noreferrer";row.append(left,link);box.append(row)})}
+async function sendMessage(){if(!currentUser){openAuth();return}const input=document.getElementById("messageInput"),body=input.value.trim();if(!body)return;try{await callApi({action:"send-message",room:"community",body});input.value="";await loadMessages()}catch(e){toast(e.message,true)}}
+async function sendFile(){const input=document.getElementById("fileInput"),file=input.files?.[0];if(!file)return;if(!currentUser){openAuth();input.value="";return}if(file.size>25*1024*1024){toast("Files must be 25 MB or smaller.",true);input.value="";return}const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(0,100),path=currentUser.id+"/"+crypto.randomUUID()+"_"+safeName;toast("Uploading file...");try{const {error}=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type||"application/octet-stream",upsert:false});if(error)throw error;await callApi({action:"send-message",room:"community",body:"",filePath:path,fileName:file.name,fileType:file.type||""});toast("Your file has been shared.");await loadMessages()}catch(e){toast("Upload failed: "+e.message,true)}finally{input.value=""}}
+function subscribe(){if(chatChannel)db.removeChannel(chatChannel);chatChannel=db.channel("gospel-community-live").on("postgres_changes",{event:"*",schema:"public",table:"chat_messages"},()=>loadMessages()).subscribe()}
+async function loadAdmin(){if(!isAdmin)return;try{const [m,u]=await Promise.all([callApi({action:"admin-messages"}),callApi({action:"admin-members"})]);adminMessages=m.messages||[];renderAdminMessages();renderAdminMembers(u.members||[])}catch(e){toast("Admin panel: "+e.message,true)}}
+function renderAdminMessages(){const box=document.getElementById("adminMessages");box.replaceChildren();if(!adminMessages.length){box.append(safeText("div","empty","No recent messages."));return}adminMessages.forEach(m=>{const item=safeText("div","message"+(m.is_hidden?" pinned":""));const h=safeText("div","msghead");h.append(safeText("span","uname",m.gamertag||m.username||"Member"),safeText("span","time",new Date(m.created_at).toLocaleString()));item.append(h,safeText("div","body",(m.body||"").slice(0,250)));const b=safeText("button","btn btn-secondary btn-small",m.is_hidden?"Restore":"Hide");b.onclick=()=>moderateMessage(m.id,m.is_hidden?"unhide-message":"hide-message");item.append(b);box.append(item)})}
+function renderAdminMembers(list){const box=document.getElementById("adminMembers");box.replaceChildren();if(!list.length){box.append(safeText("div","empty","No members found."));return}list.forEach(m=>{const item=safeText("div","admin-member"),left=safeText("div","");left.append(safeText("b","",m.gamertag||"Member"));const status=m.is_admin?"Administrator":m.banned_until&&new Date(m.banned_until)>new Date()?"Timed out / banned":m.is_muted?"Muted":"Member";left.append(safeText("div","status-pill"+(m.is_admin?"":"") ,status));if(m.banned_until&&new Date(m.banned_until)>new Date())left.append(safeText("div","time","Until "+new Date(m.banned_until).toLocaleString()));const right=safeText("div","");if(!m.is_admin){const select=safeText("select","field");select.style.marginBottom="7px";[["1m","1 minute"],["1h","1 hour"],["1d","1 day"],["1w","1 week"]].forEach(([v,l])=>{const o=safeText("option","",l);o.value=v;select.append(o)});const timeout=safeText("button","btn btn-secondary btn-small","Timeout");timeout.onclick=()=>moderateUser(m.user_id,"timeout",select.value);const ban=safeText("button","btn btn-danger btn-small",m.banned_until?"Unban":"Ban");ban.style.marginLeft="5px";ban.onclick=()=>moderateUser(m.user_id,m.banned_until?"unban":"ban");right.append(select,timeout,ban)}item.append(left,right);box.append(item)})}
+async function moderateUser(userId,action,duration){let text=action==="timeout"?"Apply a "+duration+" timeout?":action==="ban"?"Permanently ban this member?":"Remove this member's ban?";if(!confirm(text))return;try{await callApi({action:"moderate",targetUserId:userId,moderationAction:action,timeoutDuration:duration});toast("Moderation action completed.");await loadAdmin()}catch(e){toast(e.message,true)}}
+async function moderateMessage(messageId,moderationAction){if(!confirm(moderationAction==="hide-message"?"Hide this message?":"Restore this message?"))return;try{await callApi({action:"moderate",messageId,moderationAction});toast("Message updated.");await loadMessages();await loadAdmin()}catch(e){toast(e.message,true)}}
+function closeTermsGate(){document.getElementById("termsGate").classList.add("hidden")}
+async function acceptGateTerms(){if(!document.getElementById("gateTermsCheck").checked){toast("Please check the box to agree.",true);return}const {error}=await db.from("terms_acceptances").upsert({user_id:currentUser.id,terms_version:TERMS_VERSION},{onConflict:"user_id,terms_version"});if(error){toast(error.message,true);return}closeTermsGate();await afterLogin()}
+async function boot(){const {data:{session}}=await db.auth.getSession();if(!session)return;currentUser=session.user;try{const {data:accepted,error}=await db.from("terms_acceptances").select("id").eq("user_id",currentUser.id).eq("terms_version",TERMS_VERSION).maybeSingle();if(error)throw error;if(!accepted){document.getElementById("termsGate").classList.remove("hidden");return}await afterLogin()}catch(e){toast("Could not load your account: "+e.message,true)}}
+db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){currentUser=null;isAdmin=false}if(event==="TOKEN_REFRESHED"&&session)currentUser=session.user});
+document.getElementById("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
+boot();
 </script>
 </body>
 </html>
