@@ -106,8 +106,8 @@ a{color:#d9878c}.eyebrow,.attach{color:#a5c2aa}
  <div class="tag-game-head"><div><div class="eyebrow">Live multiplayer · 2–12 players</div><h2>Tag</h2><p>One red tagger. Everyone else runs, dodges and boosts to escape.</p></div><div class="tag-online"><strong id="tagOnlineCount">0</strong><span>online</span></div></div>
  <div class="tag-statusbar"><span id="tagRole" class="tag-role">Not in a round</span><span id="tagStatus">Join to enter the arena.</span><span id="tagBoostStatus">Boost ready</span></div>
  <div class="tag-arena-wrap"><canvas id="tagCanvas" width="900" height="520" aria-label="Tag game arena"></canvas><div id="tagCanvasHint" class="tag-canvas-hint">Join Tag to enter the arena</div></div>
- <div class="tag-controls"><button class="btn btn-primary" id="tagJoinBtn" onclick="joinTag()">Join Tag</button><button class="btn btn-secondary hidden" id="tagLeaveBtn" onclick="leaveTag()">Leave round</button><div class="tag-key"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move</span></div><div class="tag-key"><kbd>SPACE</kbd><span>Runner boost</span></div><div class="tag-key"><kbd>Q</kbd><span>Runner shield</span></div><div class="tag-key"><kbd>E</kbd><span>Tagger sprint</span></div></div>
- <div class="tag-info-grid"><div class="tag-info-card"><b>How to play</b><p>Stay away from the red tagger. If the tagger catches you, you become the new tagger and the old tagger becomes a runner.</p></div><div class="tag-info-card"><b>Runner abilities</b><p>Space gives a quick speed burst. Press Q for a brief protective shield that blocks one tag attempt. Both recharge over time.</p></div><div class="tag-info-card"><b>Tagger ability</b><p>Press E for a short sprint to close the gap. Use the extra walls and corners to cut off runners.</p></div></div>
+ <div class="tag-controls"><button class="btn btn-primary" id="tagJoinBtn" onclick="joinTag()">Join Tag</button><button class="btn btn-secondary hidden" id="tagLeaveBtn" onclick="leaveTag()">Leave round</button><div class="tag-key"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move</span></div><div class="tag-key"><kbd>SPACE</kbd><span>Runner boost</span></div><div class="tag-key"><kbd>Q</kbd><span>Runner shield</span></div><div class="tag-key"><kbd>E</kbd><span>Tagger sprint</span></div><div class="tag-key"><kbd>R</kbd><span>Tagger shockwave</span></div><div class="tag-key"><kbd>X</kbd><span>Runner cloak</span></div></div>
+ <div class="tag-info-grid"><div class="tag-info-card"><b>How to play</b><p>Stay away from the red tagger. If the tagger catches you, you become the new tagger and the old tagger becomes a runner.</p></div><div class="tag-info-card"><b>Runner abilities</b><p>Space boosts, Q shields you from one tag, and X makes you briefly invisible to the tagger. Each ability has its own cooldown.</p></div><div class="tag-info-card"><b>Tagger abilities</b><p>E gives you a sprint. Press R for a close-range shockwave that briefly freezes nearby runners. Time it carefully!</p></div></div>
  <div class="tag-players-panel"><div class="tag-players-title"><b>Players in this round</b><span id="tagPlayerCount">0 players</span></div><div id="tagPlayersList" class="tag-players-list"><div class="empty">No players yet.</div></div></div>
 </div>
 </section>
@@ -290,7 +290,7 @@ function switchArcade(game){
  document.getElementById("tagTab").classList.toggle("active",game==="tag");
  if(game==="tag")drawTagArena();else if(tagJoined)leaveTag();
 }
-let tagChannel=null,tagJoined=false,tagFrame=0,tagLastFrame=0,tagSendTimer=null,tagPlayers={},tagTaggerId=null,tagKeys={},tagX=450,tagY=260,tagBoostUntil=0,tagBoostReadyAt=0,tagLastTagAt=0,tagUsername="Member",tagLastUiAt=0,tagShieldUntil=0,tagShieldReadyAt=0,tagSprintUntil=0,tagSprintReadyAt=0,tagFrozenUntil=0,tagFreezeKeyDown=false;
+let tagChannel=null,tagJoined=false,tagFrame=0,tagLastFrame=0,tagSendTimer=null,tagPlayers={},tagTaggerId=null,tagKeys={},tagX=450,tagY=260,tagBoostUntil=0,tagBoostReadyAt=0,tagLastTagAt=0,tagUsername="Member",tagLastUiAt=0,tagShieldUntil=0,tagShieldReadyAt=0,tagSprintUntil=0,tagSprintReadyAt=0,tagFrozenUntil=0,tagFreezeKeyDown=false,tagCloakUntil=0,tagCloakReadyAt=0,tagPulseReadyAt=0;
 const TAG_W=900,TAG_H=520,TAG_RADIUS=12;
 const TAG_WALLS=[{x:155,y:95,w:155,h:26},{x:555,y:82,w:30,h:130},{x:350,y:185,w:170,h:28},{x:95,y:300,w:32,h:125},{x:255,y:390,w:155,h:25},{x:505,y:350,w:145,h:28},{x:740,y:270,w:32,h:130},{x:685,y:115,w:120,h:25},{x:425,y:455,w:120,h:24},{x:35,y:205,w:85,h:24},{x:790,y:445,w:75,h:25}];
 function tagWalls(){return TAG_WALLS}
@@ -351,9 +351,10 @@ async function joinTag(){
  const channel=db.channel("common-ground-tag-arena",{config:{broadcast:{self:false},presence:{key:currentUser.id}}});
  tagChannel=channel;
  channel.on("presence",{event:"sync"},syncTagPresence)
-  .on("broadcast",{event:"position"},({payload})=>{if(!payload?.id||payload.id===currentUser.id)return;const p=tagPlayers[payload.id];if(p){p.tx=Number(payload.x);p.ty=Number(payload.y);p.name=tagSafeName(payload.name);p.shieldUntil=Number(payload.shieldUntil)||0}})
+  .on("broadcast",{event:"position"},({payload})=>{if(!payload?.id||payload.id===currentUser.id)return;const p=tagPlayers[payload.id];if(p){p.tx=Number(payload.x);p.ty=Number(payload.y);p.name=tagSafeName(payload.name);p.shieldUntil=Number(payload.shieldUntil)||0;p.cloakUntil=Number(payload.cloakUntil)||0}})
   .on("broadcast",{event:"tagged"},({payload})=>{if(payload?.from!==tagTaggerId||!payload?.to)return;tagTaggerId=payload.to;tagLastTagAt=Date.now();updateTagUI()})
-  .on("broadcast",{event:"freeze"},({payload})=>{if(payload?.to===currentUser.id)tagFrozenUntil=Math.max(tagFrozenUntil,Date.now()+500)});
+  .on("broadcast",{event:"freeze"},({payload})=>{if(payload?.to===currentUser.id)tagFrozenUntil=Math.max(tagFrozenUntil,Date.now()+500)})
+  .on("broadcast",{event:"tagger-pulse"},({payload})=>{if(payload?.from===tagTaggerId&&payload?.to===currentUser.id)tagFrozenUntil=Math.max(tagFrozenUntil,Number(payload.until)||Date.now()+450)});
  channel.subscribe(async status=>{
   if(status!=="SUBSCRIBED"){document.getElementById("tagStatus").textContent="Connecting to the arena...";return}
   tagJoined=true;
@@ -369,14 +370,14 @@ function leaveTag(){
 }
 function tagKeyDown(e){
  if(!tagJoined||document.getElementById("tagGamePanel").classList.contains("hidden"))return;
- const k=e.key.toLowerCase();if(["w","a","s","d"," ","q","e"].includes(k)){e.preventDefault();tagKeys[k]=true}if(k==="f"&&isAdmin&&!tagFreezeKeyDown){e.preventDefault();tagFreezeKeyDown=true;ownerFreezeTarget()}
+ const k=e.key.toLowerCase();if(["w","a","s","d"," ","q","e","r","x"].includes(k)){e.preventDefault();tagKeys[k]=true}if(k==="f"&&isAdmin&&!tagFreezeKeyDown){e.preventDefault();tagFreezeKeyDown=true;ownerFreezeTarget()}
 }
 function tagKeyUp(e){const k=e.key.toLowerCase();if(["w","a","s","d"," ","q","e"].includes(k))tagKeys[k]=false;if(k==="f")tagFreezeKeyDown=false}
 window.addEventListener("keydown",tagKeyDown);window.addEventListener("keyup",tagKeyUp);window.addEventListener("blur",()=>{tagKeys={}});
 function startTagLoop(){if(tagFrame)cancelAnimationFrame(tagFrame);tagLastFrame=performance.now();if(tagSendTimer)clearInterval(tagSendTimer);tagSendTimer=setInterval(sendTagPosition,75);tagFrame=requestAnimationFrame(tagTick)}
 function sendTagPosition(){
  if(!tagJoined||!tagChannel)return;
- tagChannel.send({type:"broadcast",event:"position",payload:{id:currentUser.id,name:tagUsername,x:Math.round(tagX*10)/10,y:Math.round(tagY*10)/10,shieldUntil:tagShieldUntil}});
+ tagChannel.send({type:"broadcast",event:"position",payload:{id:currentUser.id,name:tagUsername,x:Math.round(tagX*10)/10,y:Math.round(tagY*10)/10,shieldUntil:tagShieldUntil,cloakUntil:tagCloakUntil}});
 }
 function ownerFreezeTarget(){
  if(!tagJoined||!isAdmin||!tagChannel)return;
@@ -389,6 +390,9 @@ function tagTick(now){
  const dt=Math.min(.04,Math.max(0,(now-tagLastFrame)/1000));tagLastFrame=now;
  const isTagger=tagTaggerId===currentUser.id;
  const frozen=Date.now()<tagFrozenUntil;
+ if(!isTagger&&tagKeys.x&&Date.now()>=tagCloakReadyAt&&tagCloakUntil===0){tagCloakUntil=Date.now()+1200;tagCloakReadyAt=Date.now()+10000;tagKeys.x=false}
+ if(isTagger&&tagKeys.r&&Date.now()>=tagPulseReadyAt){tagPulseReadyAt=Date.now()+9000;tagKeys.r=false;tagPlayerList().filter(p=>p.id!==currentUser.id&&Math.hypot((p.tx??p.x)-tagX,(p.ty??p.y)-tagY)<105&&!tagWallBlocksLine(tagX,tagY,p.tx??p.x,p.ty??p.y)).forEach(p=>tagChannel?.send({type:"broadcast",event:"tagger-pulse",payload:{from:currentUser.id,to:p.id,until:Date.now()+450}}))}
+ if(Date.now()>=tagCloakUntil)tagCloakUntil=0;
  if(!isTagger&&tagKeys.q&&Date.now()>=tagShieldReadyAt&&tagShieldUntil===0){tagShieldUntil=Date.now()+1100;tagShieldReadyAt=Date.now()+8500;tagKeys.q=false}
  if(isTagger&&tagKeys.e&&Date.now()>=tagSprintReadyAt&&tagSprintUntil===0){tagSprintUntil=Date.now()+850;tagSprintReadyAt=Date.now()+6500;tagKeys.e=false}
  let dx=(tagKeys.d?1:0)-(tagKeys.a?1:0),dy=(tagKeys.s?1:0)-(tagKeys.w?1:0);
@@ -403,7 +407,7 @@ function tagTick(now){
  const me=tagPlayers[currentUser.id];if(me){me.x=tagX;me.y=tagY;me.tx=tagX;me.ty=tagY}
  if(!boostActive&&Date.now()>=tagBoostUntil)tagBoostUntil=0;
  if(isTagger&&Date.now()-tagLastTagAt>700){
-  const caught=tagPlayerList().find(p=>p.id!==currentUser.id&&Date.now()>=(Number(p.shieldUntil)||0)&&Math.hypot((p.tx??p.x)-tagX,(p.ty??p.y)-tagY)<27&&!tagWallBlocksLine(tagX,tagY,p.tx??p.x,p.ty??p.y));
+  const caught=tagPlayerList().find(p=>p.id!==currentUser.id&&Date.now()>=(Number(p.shieldUntil)||0)&&Date.now()>=(Number(p.cloakUntil)||0)&&Math.hypot((p.tx??p.x)-tagX,(p.ty??p.y)-tagY)<27&&!tagWallBlocksLine(tagX,tagY,p.tx??p.x,p.ty??p.y));
   if(caught){tagLastTagAt=Date.now();tagTaggerId=caught.id;tagChannel?.send({type:"broadcast",event:"tagged",payload:{from:currentUser.id,to:caught.id,at:Date.now()}});updateTagUI()}
  }
  Object.values(tagPlayers).forEach(p=>{if(p.id!==currentUser.id){p.x+=(p.tx-p.x)*Math.min(1,dt*13);p.y+=(p.ty-p.y)*Math.min(1,dt*13)}});
@@ -421,11 +425,11 @@ function drawTagArena(){
  tagWalls().forEach(w=>{ctx.fillStyle="#394b3d";ctx.strokeStyle="#6a806d";ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(w.x,w.y,w.w,w.h,7);ctx.fill();ctx.stroke();ctx.fillStyle="#526958";ctx.fillRect(w.x+7,w.y+6,Math.max(4,w.w-14),3)});
  if(tagJoined){
   tagPlayerList().forEach(p=>{
-   const isTagger=p.id===tagTaggerId,isMe=p.id===currentUser.id,isShielded=Date.now()<(Number(p.shieldUntil)||0);
-   ctx.save();
+   const isTagger=p.id===tagTaggerId,isMe=p.id===currentUser.id,isShielded=Date.now()<(Number(p.shieldUntil)||0),isCloaked=Date.now()<(Number(p.cloakUntil)||0);
+   ctx.save();if(isCloaked&&!isMe)ctx.globalAlpha=.13;
    if(isShielded){ctx.strokeStyle="#6bc9ff";ctx.lineWidth=4;ctx.beginPath();ctx.arc(p.x,p.y,21,0,Math.PI*2);ctx.stroke()}if(isMe&&Date.now()<tagBoostUntil&&!isTagger){ctx.globalAlpha=.25;ctx.fillStyle="#6fd88e";ctx.beginPath();ctx.arc(p.x,p.y,22,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}
    ctx.shadowColor=isTagger?"#ff394b":"#6bd68c";ctx.shadowBlur=isTagger?18:10;ctx.fillStyle=isTagger?"#f04450":isMe?"#8be0a2":"#65c987";ctx.beginPath();ctx.arc(p.x,p.y,TAG_RADIUS,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=2;ctx.strokeStyle="#e8f3e9";ctx.stroke();
-   ctx.font="bold 12px Arial";ctx.textAlign="center";ctx.fillStyle="#e5eee6";ctx.shadowColor="#000";ctx.shadowBlur=4;ctx.fillText(p.name+(isMe?" (you)":""),p.x,p.y-22);if(isTagger){ctx.fillStyle="#ff9da2";ctx.fillText("TAGGER",p.x,p.y+30)}if(isShielded){ctx.fillStyle="#8bd8ff";ctx.fillText("SHIELD",p.x,p.y+43)}if(isMe&&Date.now()<tagFrozenUntil){ctx.fillStyle="#f5d78a";ctx.fillText("FROZEN",p.x,p.y+56)}ctx.restore();
+   ctx.font="bold 12px Arial";ctx.textAlign="center";ctx.fillStyle="#e5eee6";ctx.shadowColor="#000";ctx.shadowBlur=4;ctx.fillText(p.name+(isMe?" (you)":""),p.x,p.y-22);if(isTagger){ctx.fillStyle="#ff9da2";ctx.fillText("TAGGER",p.x,p.y+30)}if(isShielded){ctx.fillStyle="#8bd8ff";ctx.fillText("SHIELD",p.x,p.y+43)}if(isCloaked&&isMe){ctx.fillStyle="#b8c9ff";ctx.fillText("CLOAK",p.x,p.y+43)}if(isMe&&Date.now()<tagFrozenUntil){ctx.fillStyle="#f5d78a";ctx.fillText("FROZEN",p.x,p.y+56)}ctx.restore();
   });
  }else{ctx.fillStyle="#d6e2d8";ctx.font="bold 20px Arial";ctx.textAlign="center";ctx.fillText("Join Tag to enter the arena",TAG_W/2,TAG_H/2)}
 }
