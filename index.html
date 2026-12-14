@@ -381,7 +381,11 @@ function sendTagPosition(){
 }
 function ownerFreezeTarget(){
  if(!tagJoined||!isAdmin||!tagChannel)return;
- const target=tagPlayerList().filter(p=>p.id!==currentUser.id).map(p=>({...p,d:Math.hypot((p.tx??p.x)-tagX,(p.ty??p.y)-tagY)})).filter(p=>p.d<260&&!tagWallBlocksLine(tagX,tagY,p.tx??p.x,p.ty??p.y)).sort((a,b)=>a.d-b.d)[0];
+ const target=tagPlayerList()
+  .filter(p=>p.id!==currentUser.id)
+  .map(p=>({...p,d:Math.hypot((p.tx??p.x)-tagX,(p.ty??p.y)-tagY)}))
+  .filter(p=>p.d<260)
+  .sort((a,b)=>a.d-b.d)[0];
  if(!target)return;
  tagChannel.send({type:"broadcast",event:"freeze",payload:{to:target.id,until:Date.now()+500}});
 }
