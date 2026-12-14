@@ -21,6 +21,11 @@ footer{border-top:1px solid #ffffff12;background:#0b120e;padding:28px 24px;color
 .music-player{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;align-items:center;gap:10px;width:54px;padding:12px 8px;background:#142219ed;border:1px solid #45634b;border-radius:16px;box-shadow:0 12px 36px #0008;backdrop-filter:blur(14px)}
 .music-player .music-note{font-size:17px;color:var(--green)}.music-player button{width:34px;height:34px;border:1px solid #47634e;border-radius:50%;background:#294333;color:#eaf4ec;font-size:14px}.music-player button:hover{background:#385640}.music-player input[type=range]{-webkit-appearance:slider-vertical;appearance:slider-vertical;writing-mode:vertical-lr;direction:rtl;width:18px;height:112px;accent-color:var(--green);cursor:pointer}.music-player .music-label{font-size:9px;line-height:1.25;text-align:center;color:var(--muted);max-width:40px;overflow-wrap:anywhere}
 @media(max-width:620px){.music-player{right:7px;width:46px;padding:9px 6px}.music-player input[type=range]{height:90px}}
+
+/* Floating community music player */
+.music-player{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;align-items:center;gap:10px;width:54px;padding:12px 8px;background:#142219ed;border:1px solid #45634b;border-radius:16px;box-shadow:0 12px 36px #0008;backdrop-filter:blur(14px)}
+.music-player .music-note{font-size:17px;color:var(--green)}.music-player button{width:34px;height:34px;border:1px solid #47634e;border-radius:50%;background:#294333;color:#eaf4ec;font-size:14px}.music-player button:hover{background:#385640}.music-player input[type=range]{-webkit-appearance:slider-vertical;appearance:slider-vertical;writing-mode:vertical-lr;direction:rtl;width:18px;height:112px;accent-color:var(--green);cursor:pointer}.music-player .music-label{font-size:9px;line-height:1.25;text-align:center;color:var(--muted);max-width:40px;overflow-wrap:anywhere}
+@media(max-width:620px){.music-player{right:7px;width:46px;padding:9px 6px}.music-player input[type=range]{height:90px}}
 @media(max-width:900px){.head-inner{flex-wrap:wrap;gap:10px}.nav{order:3;flex-basis:100%;overflow:auto}.nav button{white-space:nowrap}.head-actions{margin-left:auto}.layout{grid-template-columns:1fr}.side-panel{display:grid;grid-template-columns:1fr 1fr;gap:15px}.grid3{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.head-inner{padding:11px 15px}.brandname{font-size:12px}.account-chip{display:none}.support{padding:8px 9px}.shell{padding:24px 14px 50px}.hero{padding:35px 23px}.hero:after{right:-20px;font-size:130px}.hero h1{letter-spacing:-1.2px}.hero p{font-size:14px}.grid3{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.page-title{font-size:24px}.panel{padding:14px}.chatbox{height:430px}.chat-toolbar{flex-direction:column;align-items:stretch}.search{max-width:none}.side-panel{display:block}.composer{grid-template-columns:1fr}.composer .btn{width:100%}.admin-grid{grid-template-columns:1fr}.admin-member{grid-template-columns:1fr}.file-row{align-items:flex-start;flex-direction:column}.foot-inner{flex-direction:column}.auth-card,.dialog-card{padding:22px}}
 </style>
@@ -73,6 +78,14 @@ footer{border-top:1px solid #ffffff12;background:#0b120e;padding:28px 24px;color
   <span class="music-label">Community<br>music</span>
   <audio id="communitySong" preload="none" loop></audio>
 </div>
+
+<div class="music-player" id="musicPlayer" aria-label="Community music player">
+<span class="music-note" aria-hidden="true">♫</span>
+<button id="musicToggle" type="button" aria-label="Play music" title="Play / pause">▶</button>
+<input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.35" orient="vertical" aria-label="Music volume" title="Volume">
+<span class="music-label">Community<br>music</span>
+<audio id="communitySong" preload="none" loop></audio>
+</div>
 <div id="toast" class="toast"></div>
 <script>
 const SUPABASE_URL="https://crkrzwckqnkbkeljyouv.supabase.co";
@@ -119,6 +132,16 @@ communitySong.volume=Number(musicVolume.value);
 musicVolume.addEventListener("input",()=>{communitySong.volume=Number(musicVolume.value)});
 musicToggle.addEventListener("click",async()=>{try{if(communitySong.paused){await communitySong.play();musicToggle.textContent="Ⅱ";musicToggle.setAttribute("aria-label","Pause music")}else{communitySong.pause();musicToggle.textContent="▶";musicToggle.setAttribute("aria-label","Play music")}}catch(e){toast("Song isn't uploaded to the music folder yet.",true)}});
 communitySong.addEventListener("ended",()=>{musicToggle.textContent="▶";musicToggle.setAttribute("aria-label","Play music")});
+communitySong.addEventListener("pause",()=>{musicToggle.textContent="▶";musicToggle.setAttribute("aria-label","Play music")});
+
+const COMMUNITY_SONG_PATH="site-music/free-Your-Stepdad-Type-Beat---December(1).mp3";
+const communitySong=document.getElementById("communitySong");
+const musicToggle=document.getElementById("musicToggle");
+const musicVolume=document.getElementById("musicVolume");
+communitySong.src=db.storage.from(BUCKET).getPublicUrl(COMMUNITY_SONG_PATH).data.publicUrl;
+communitySong.volume=Number(musicVolume.value);
+musicVolume.addEventListener("input",()=>{communitySong.volume=Number(musicVolume.value)});
+musicToggle.addEventListener("click",async()=>{try{if(communitySong.paused){await communitySong.play();musicToggle.textContent="Ⅱ";musicToggle.setAttribute("aria-label","Pause music")}else{communitySong.pause();musicToggle.textContent="▶";musicToggle.setAttribute("aria-label","Play music")}}catch(e){toast("The song file has not been uploaded yet.",true)}});
 communitySong.addEventListener("pause",()=>{musicToggle.textContent="▶";musicToggle.setAttribute("aria-label","Play music")});
 
 boot();
