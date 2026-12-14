@@ -308,8 +308,8 @@ function syncTagPresence(){
  const state=tagChannel.presenceState(),seen={};
  Object.values(state).flat().forEach(p=>{
   if(!p?.userId)return;seen[p.userId]=true;
-  if(!tagPlayers[p.userId])tagPlayers[p.userId]={id:p.userId,name:tagSafeName(p.username),x:450,y:260,tx:450,ty:260,joinedAt:Number(p.joinedAt)||Date.now()};
-  else tagPlayers[p.userId].name=tagSafeName(p.username);
+  if(!tagPlayers[p.userId])tagPlayers[p.userId]={id:p.userId,name:tagSafeName(p.username),x:450,y:260,tx:450,ty:260,joinedAt:Number(p.joinedAt)||Date.now(),color:p.dotColor||"#65c987"};
+  else {tagPlayers[p.userId].name=tagSafeName(p.username);tagPlayers[p.userId].color=p.dotColor||tagPlayers[p.userId].color||"#65c987";}
  });
  Object.keys(tagPlayers).forEach(id=>{if(!seen[id])delete tagPlayers[id]});
  const players=tagPlayerList();
@@ -334,7 +334,7 @@ function updateTagUI(){
  document.getElementById("tagCanvasHint").classList.toggle("hidden",tagJoined);
  const list=document.getElementById("tagPlayersList");list.replaceChildren();
  if(!players.length){list.append(safeText("div","empty","No players yet."));return}
- players.forEach(p=>{const chip=safeText("div","tag-player-chip"+(p.id===tagTaggerId?" is-tagger":""));chip.append(safeText("span","dot"),safeText("span","",p.name+(p.id===currentUser?.id?" (you)":"")+(p.id===tagTaggerId?" · Tagger":"")));list.append(chip)});
+ players.forEach(p=>{const chip=safeText("div","tag-player-chip"+(p.id===tagTaggerId?" is-tagger":""));const dot=safeText("span","dot");dot.style.background=p.id===tagTaggerId?"#f04450":(p.color||"#65c987");chip.append(dot,safeText("span","",p.name+(p.id===currentUser?.id?" (you)":"")+(p.id===tagTaggerId?" · Tagger":"")));list.append(chip)});
 }
 function tagIsBlocked(x,y){
  return x<TAG_RADIUS+5||x>TAG_W-TAG_RADIUS-5||y<TAG_RADIUS+5||y>TAG_H-TAG_RADIUS-5||tagWalls().some(w=>x+TAG_RADIUS>w.x&&x-TAG_RADIUS<w.x+w.w&&y+TAG_RADIUS>w.y&&y-TAG_RADIUS<w.y+w.h);
@@ -354,19 +354,20 @@ function tagSpawn(){
 async function joinTag(){
  if(!currentUser){openAuth();return}if(tagJoined)return;
  tagUsername=tagSafeName(profile?.gamertag||currentUser.user_metadata?.username||"Member");
+ if(!tagWalletLoaded)await loadTagWallet();
  const spawn=tagSpawn();tagX=spawn[0];tagY=spawn[1];tagBoostUntil=0;tagBoostReadyAt=0;tagTaggerId=null;tagPlayers={};
  const channel=db.channel("common-ground-tag-arena",{config:{broadcast:{self:false},presence:{key:currentUser.id}}});
  tagChannel=channel;
  channel.on("presence",{event:"sync"},syncTagPresence)
-  .on("broadcast",{event:"position"},({payload})=>{if(!payload?.id||payload.id===currentUser.id)return;const p=tagPlayers[payload.id];if(p){p.tx=Number(payload.x);p.ty=Number(payload.y);p.name=tagSafeName(payload.name);p.shieldUntil=Number(payload.shieldUntil)||0;p.cloakUntil=Number(payload.cloakUntil)||0}})
+  .on("broadcast",{event:"position"},({payload})=>{if(!payload?.id||payload.id===currentUser.id)return;const p=tagPlayers[payload.id];if(p){p.tx=Number(payload.x);p.ty=Number(payload.y);p.name=tagSafeName(payload.name);p.color=payload.color||p.color||"#65c987"}})
   .on("broadcast",{event:"tagged"},({payload})=>{if(payload?.from!==tagTaggerId||!payload?.to)return;tagTaggerId=payload.to;tagLastTagAt=Date.now();updateTagUI()})
   .on("broadcast",{event:"freeze"},({payload})=>{if(payload?.to===currentUser.id)tagFrozenUntil=Math.max(tagFrozenUntil,Date.now()+500)})
   .on("broadcast",{event:"tagger-pulse"},({payload})=>{if(payload?.from===tagTaggerId&&payload?.to===currentUser.id)tagFrozenUntil=Math.max(tagFrozenUntil,Number(payload.until)||Date.now()+450)});
  channel.subscribe(async status=>{
   if(status!=="SUBSCRIBED"){document.getElementById("tagStatus").textContent="Connecting to the arena...";return}
   tagJoined=true;
-  await channel.track({userId:currentUser.id,username:tagUsername,joinedAt:Date.now()});
-  tagPlayers[currentUser.id]={id:currentUser.id,name:tagUsername,x:tagX,y:tagY,tx:tagX,ty:tagY,joinedAt:Date.now()};
+  await channel.track({userId:currentUser.id,username:tagUsername,joinedAt:Date.now(),dotColor:tagWallet.equipped_color});
+  tagPlayers[currentUser.id]={id:currentUser.id,name:tagUsername,x:tagX,y:tagY,tx:tagX,ty:tagY,joinedAt:Date.now(),color:tagWallet.equipped_color};
   syncTagPresence();updateTagUI();startTagLoop();
  });
 }
@@ -377,14 +378,14 @@ function leaveTag(){
 }
 function tagKeyDown(e){
  if(!tagJoined||document.getElementById("tagGamePanel").classList.contains("hidden"))return;
- const k=e.key.toLowerCase();if(["w","a","s","d"," ","q","e","r","x"].includes(k)){e.preventDefault();tagKeys[k]=true}if(k==="f"&&isAdmin&&!tagFreezeKeyDown){e.preventDefault();tagFreezeKeyDown=true;ownerFreezeTarget()}
+ const k=e.key.toLowerCase();if(["w","a","s","d"," "].includes(k)){e.preventDefault();tagKeys[k]=true}if(k==="f"&&isAdmin&&!tagFreezeKeyDown){e.preventDefault();tagFreezeKeyDown=true;ownerFreezeTarget()}
 }
-function tagKeyUp(e){const k=e.key.toLowerCase();if(["w","a","s","d"," ","q","e"].includes(k))tagKeys[k]=false;if(k==="f")tagFreezeKeyDown=false}
+function tagKeyUp(e){const k=e.key.toLowerCase();if(["w","a","s","d"," "].includes(k))tagKeys[k]=false;if(k==="f")tagFreezeKeyDown=false}
 window.addEventListener("keydown",tagKeyDown);window.addEventListener("keyup",tagKeyUp);window.addEventListener("blur",()=>{tagKeys={}});
 function startTagLoop(){if(tagFrame)cancelAnimationFrame(tagFrame);tagLastFrame=performance.now();if(tagSendTimer)clearInterval(tagSendTimer);tagSendTimer=setInterval(sendTagPosition,75);tagFrame=requestAnimationFrame(tagTick)}
 function sendTagPosition(){
  if(!tagJoined||!tagChannel)return;
- tagChannel.send({type:"broadcast",event:"position",payload:{id:currentUser.id,name:tagUsername,x:Math.round(tagX*10)/10,y:Math.round(tagY*10)/10,shieldUntil:tagShieldUntil,cloakUntil:tagCloakUntil}});
+ tagChannel.send({type:"broadcast",event:"position",payload:{id:currentUser.id,name:tagUsername,x:Math.round(tagX*10)/10,y:Math.round(tagY*10)/10,color:tagWallet.equipped_color}});
 }
 function ownerFreezeTarget(){
  if(!tagJoined||!isAdmin||!tagChannel)return;
@@ -399,30 +400,24 @@ function ownerFreezeTarget(){
 function tagTick(now){
  if(!tagJoined)return;
  const dt=Math.min(.04,Math.max(0,(now-tagLastFrame)/1000));tagLastFrame=now;
- const isTagger=tagTaggerId===currentUser.id;
- const frozen=Date.now()<tagFrozenUntil;
- if(!isTagger&&tagKeys.x&&Date.now()>=tagCloakReadyAt&&tagCloakUntil===0){tagCloakUntil=Date.now()+1200;tagCloakReadyAt=Date.now()+10000;tagKeys.x=false}
- if(isTagger&&tagKeys.r&&Date.now()>=tagPulseReadyAt){tagPulseReadyAt=Date.now()+9000;tagKeys.r=false;tagPlayerList().filter(p=>p.id!==currentUser.id&&Math.hypot((p.tx??p.x)-tagX,(p.ty??p.y)-tagY)<105&&!tagWallBlocksLine(tagX,tagY,p.tx??p.x,p.ty??p.y)).forEach(p=>tagChannel?.send({type:"broadcast",event:"tagger-pulse",payload:{from:currentUser.id,to:p.id,until:Date.now()+450}}))}
- if(Date.now()>=tagCloakUntil)tagCloakUntil=0;
- if(!isTagger&&tagKeys.q&&Date.now()>=tagShieldReadyAt&&tagShieldUntil===0){tagShieldUntil=Date.now()+1100;tagShieldReadyAt=Date.now()+8500;tagKeys.q=false}
- if(isTagger&&tagKeys.e&&Date.now()>=tagSprintReadyAt&&tagSprintUntil===0){tagSprintUntil=Date.now()+850;tagSprintReadyAt=Date.now()+6500;tagKeys.e=false}
+ const isTagger=tagTaggerId===currentUser.id,frozen=Date.now()<tagFrozenUntil,event=tagEventState();
  let dx=(tagKeys.d?1:0)-(tagKeys.a?1:0),dy=(tagKeys.s?1:0)-(tagKeys.w?1:0);
+ if(event.active&&event.i===1&&!isTagger)dx+=.42;
  if(dx||dy){const len=Math.hypot(dx,dy);dx/=len;dy/=len}
- const boosting=!isTagger&&tagKeys[" "]&&Date.now()>=tagBoostReadyAt;
+ const boosting=!isTagger&&tagKeys[' ']&&Date.now()>=tagBoostReadyAt;
  if(boosting&&tagBoostUntil===0){tagBoostUntil=Date.now()+700;tagBoostReadyAt=Date.now()+4300}
- const boostActive=!isTagger&&Date.now()<tagBoostUntil;
- const sprintActive=isTagger&&Date.now()<tagSprintUntil;
- const speed=(isTagger?158:150)*(boostActive?2.05:1)*(sprintActive?1.8:1);
+ const boostActive=!isTagger&&Date.now()<tagBoostUntil;let speed=(isTagger?158:150)*(boostActive?2.05:1);
+ if(event.active&&event.i===2)speed*=isTagger?1.38:1.18;
+ if(event.active&&event.i===3&&Math.abs(tagX-tagHazardX())<78)speed*=.42;
  if(!frozen)[tagX,tagY]=tagMoveAxis(tagX,tagY,dx*speed*dt,dy*speed*dt);
- if(Date.now()>=tagShieldUntil)tagShieldUntil=0;if(Date.now()>=tagSprintUntil)tagSprintUntil=0;
  const me=tagPlayers[currentUser.id];if(me){me.x=tagX;me.y=tagY;me.tx=tagX;me.ty=tagY}
  if(!boostActive&&Date.now()>=tagBoostUntil)tagBoostUntil=0;
  if(isTagger&&Date.now()-tagLastTagAt>700){
-  const caught=tagPlayerList().find(p=>p.id!==currentUser.id&&Date.now()>=(Number(p.shieldUntil)||0)&&Date.now()>=(Number(p.cloakUntil)||0)&&Math.hypot((p.tx??p.x)-tagX,(p.ty??p.y)-tagY)<27&&!tagWallBlocksLine(tagX,tagY,p.tx??p.x,p.ty??p.y));
-  if(caught){tagLastTagAt=Date.now();tagTaggerId=caught.id;tagChannel?.send({type:"broadcast",event:"tagged",payload:{from:currentUser.id,to:caught.id,at:Date.now()}});updateTagUI()}
+  const caught=tagPlayerList().find(p=>p.id!==currentUser.id&&Math.hypot((p.tx??p.x)-tagX,(p.ty??p.y)-tagY)<27&&!tagWallBlocksLine(tagX,tagY,p.tx??p.x,p.ty??p.y));
+  if(caught){tagLastTagAt=Date.now();tagTaggerId=caught.id;tagChannel?.send({type:'broadcast',event:'tagged',payload:{from:currentUser.id,to:caught.id,at:Date.now()}});db.rpc('tag_award_money',{p_event_id:crypto.randomUUID(),p_caught_id:caught.id}).then(({data,error})=>{if(error){console.warn('Tag reward:',error.message);return}tagWallet.money=Number(data)||tagWallet.money+100;renderTagShop()});updateTagUI()}
  }
  Object.values(tagPlayers).forEach(p=>{if(p.id!==currentUser.id){p.x+=(p.tx-p.x)*Math.min(1,dt*13);p.y+=(p.ty-p.y)*Math.min(1,dt*13)}});
- if(now-tagLastUiAt>450){tagLastUiAt=now;updateTagUI()}
+ if(now-tagLastUiAt>450){tagLastUiAt=now;updateTagUI();const ev=tagEventState(),el=document.getElementById('tagEventStatus');if(el)el.textContent=ev.active?['Fog','Crosswind','Speed surge','Moving danger zone'][ev.i]+' · '+ev.seconds+'s left':'Next arena event in '+ev.seconds+'s'}
  drawTagArena();tagFrame=requestAnimationFrame(tagTick);
 }
 function drawTagArena(){
