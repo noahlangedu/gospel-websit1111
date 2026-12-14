@@ -146,7 +146,7 @@ const ROOM_INFO={community:{title:"General Chat",description:"Everyday conversat
 function toast(message,error=false){const t=document.getElementById("toast");t.textContent=message;t.classList.toggle("error",error);t.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display="none",4200)}
 function safeText(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function switchRoom(room){if(!ROOM_INFO[room])return;currentRoom=room;document.querySelectorAll(".room-tab").forEach(b=>b.classList.toggle("active",b.dataset.room===room));document.getElementById("chatCount").textContent=ROOM_INFO[room].title;document.getElementById("roomDescription").textContent=ROOM_INFO[room].description;document.getElementById("messageInput").placeholder=ROOM_INFO[room].placeholder;document.getElementById("messageSearch").value="";loadMessages()}
-function showPage(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll(".nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="chat")loadMessages();if(page==="files")renderFiles();if(page==="members")loadMembers();if(page==="admin"&&isAdmin)loadAdmin();if(page==="games")loadChessLeaderboard();window.scrollTo({top:0,behavior:"smooth"})}
+function showPage(page){if(page!=="games"&&tagJoined)leaveTag();document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll(".nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="chat")loadMessages();if(page==="files")renderFiles();if(page==="members")loadMembers();if(page==="admin"&&isAdmin)loadAdmin();if(page==="games")loadChessLeaderboard();window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll(".nav [data-page]").forEach(b=>b.addEventListener("click",()=>{if(["chat","files","members","games"].includes(b.dataset.page)&&!currentUser){openAuth();return}if(b.dataset.page==="admin"&&!isAdmin){toast("Admin access is restricted.",true);return}showPage(b.dataset.page)}));
 function enterCommunity(){enterPage("chat")}function enterPage(p){if(["chat","files","members","games"].includes(p)&&!currentUser){openAuth();return}showPage(p)}
 function openAuth(){document.getElementById("authOverlay").classList.remove("hidden")}function closeAuth(){document.getElementById("authOverlay").classList.add("hidden")}
@@ -240,10 +240,20 @@ function renderChessBoard(){
   btn.type="button";btn.dataset.square=square;btn.setAttribute("aria-label",square+(piece?" "+piece.color+" "+piece.type:""));
   if(chessSelected===square)btn.classList.add("sq-selected");if(legal.includes(square))btn.classList.add(piece?"sq-capture":"sq-legal");
   if(piece){const glyph=CHESS_GLYPHS[piece.color][piece.type];btn.append(safeText("span","piece "+(piece.color==="w"?"white-piece":"black-piece"),glyph))}
+  const lm=chessGame.moves?.[chessGame.moves.length-1];if(lm&&(lm.from===square||lm.to===square))btn.classList.add("chess-last-square");
   if(displayCol===0)btn.append(safeText("span","coord coord-rank",String(8-row)));
   if(displayRow===7)btn.append(safeText("span","coord coord-file",String.fromCharCode(97+col)));
   btn.disabled=chessGame.status!=="active";btn.onclick=()=>clickChessSquare(square);box.append(btn)
  }
+ renderChessHistory();
+}
+function renderChessHistory(){
+ const box=document.getElementById("chessMoveHistory");if(!box||!chessGame)return;box.replaceChildren();
+ const moves=chessGame.moves||[];
+ if(!moves.length)box.append(safeText("div","empty","No moves yet — White moves first."));
+ for(let i=0;i<moves.length;i+=2){const pair=safeText("div","chess-move-pair"),num=safeText("span","",String(Math.floor(i/2)+1)+"."),white=safeText("b","",moves[i].san||""),black=safeText("b","",moves[i+1]?.san||"…");pair.append(num,white,black);box.append(pair)}
+ const n=document.getElementById("chessMoveCount");if(n)n.textContent=moves.length+" move"+(moves.length===1?"":"s")+" played";
+ const turn=document.getElementById("chessTurnDetail");if(turn)turn.textContent=chessGame.status==="finished"?(chessGame.result==="draw"?"Draw":chessGame.winner_id===currentUser.id?"You won":"Opponent won"):(new Chess(chessGame.fen).turn()==="w"?"White to move":"Black to move");
 }
 async function clickChessSquare(square){
  if(!chessGame||chessGame.status!=="active")return;
@@ -269,6 +279,140 @@ function updateChessClocks(){
 async function resignChessGame(){
  if(!chessGame||chessGame.status!=="active"||!confirm("Resign this rated game? Your opponent will win and your rating will change."))return;
  try{const result=await chessCall("chess-resign",{gameId:chessGame.id});chessGame=result.game;await refreshChessGame()}catch(e){toast(e.message,true)}
+}
+
+
+function switchArcade(game){
+ const chess=document.getElementById("chessGamePanel"),tag=document.getElementById("tagGamePanel");
+ chess.classList.toggle("hidden",game!=="chess");tag.classList.toggle("hidden",game!=="tag");
+ document.getElementById("chessTab").classList.toggle("active",game==="chess");
+ document.getElementById("tagTab").classList.toggle("active",game==="tag");
+ if(game==="tag")drawTagArena();else if(tagJoined)leaveTag();
+}
+let tagChannel=null,tagJoined=false,tagFrame=0,tagLastFrame=0,tagSendTimer=null,tagPlayers={},tagTaggerId=null,tagKeys={},tagX=450,tagY=260,tagBoostUntil=0,tagBoostReadyAt=0,tagLastTagAt=0,tagUsername="Member",tagLastUiAt=0;
+const TAG_W=900,TAG_H=520,TAG_RADIUS=12;
+const TAG_WALLS=[{x:245,y:145,w:155,h:28},{x:590,y:325,w:34,h:125}];
+function tagWalls(){return TAG_WALLS}
+function tagSafeName(s){return String(s||"Member").replace(/[<>]/g,"").slice(0,24)}
+function tagPlayerList(){return Object.values(tagPlayers).sort((a,b)=>String(a.id).localeCompare(String(b.id)))}
+function syncTagPresence(){
+ if(!tagChannel)return;
+ const state=tagChannel.presenceState(),seen={};
+ Object.values(state).flat().forEach(p=>{
+  if(!p?.userId)return;seen[p.userId]=true;
+  if(!tagPlayers[p.userId])tagPlayers[p.userId]={id:p.userId,name:tagSafeName(p.username),x:450,y:260,tx:450,ty:260,joinedAt:Number(p.joinedAt)||Date.now()};
+  else tagPlayers[p.userId].name=tagSafeName(p.username);
+ });
+ Object.keys(tagPlayers).forEach(id=>{if(!seen[id])delete tagPlayers[id]});
+ const players=tagPlayerList();
+ if(!players.some(p=>p.id===tagTaggerId))tagTaggerId=players.slice().sort((a,b)=>a.joinedAt-b.joinedAt||a.id.localeCompare(b.id))[0]?.id||null;
+ if(!tagTaggerId&&players.length)tagTaggerId=players[0].id;
+ updateTagUI();drawTagArena();
+}
+function updateTagUI(){
+ const players=tagPlayerList(),isTagger=tagTaggerId===currentUser?.id;
+ document.getElementById("tagOnlineCount").textContent=players.length;
+ document.getElementById("tagPlayerCount").textContent=players.length+" player"+(players.length===1?"":"s");
+ document.getElementById("tagRole").textContent=!tagJoined?"Not in a round":isTagger?"● YOU ARE THE TAGGER":"● YOU ARE A RUNNER";
+ document.getElementById("tagRole").classList.toggle("is-tagger",!!isTagger&&tagJoined);
+ document.getElementById("tagStatus").textContent=players.length<2?"Waiting for more players...":isTagger?"Catch a runner!":"Dodge the red tagger and stay moving.";
+ const boost=document.getElementById("tagBoostStatus");
+ if(isTagger)boost.textContent="Boost unavailable to tagger";
+ else if(Date.now()<tagBoostUntil)boost.textContent="BOOST ACTIVE";
+ else if(Date.now()<tagBoostReadyAt)boost.textContent="Boost recharging";
+ else boost.textContent="Boost ready";
+ document.getElementById("tagJoinBtn").classList.toggle("hidden",tagJoined);
+ document.getElementById("tagLeaveBtn").classList.toggle("hidden",!tagJoined);
+ document.getElementById("tagCanvasHint").classList.toggle("hidden",tagJoined);
+ const list=document.getElementById("tagPlayersList");list.replaceChildren();
+ if(!players.length){list.append(safeText("div","empty","No players yet."));return}
+ players.forEach(p=>{const chip=safeText("div","tag-player-chip"+(p.id===tagTaggerId?" is-tagger":""));chip.append(safeText("span","dot"),safeText("span","",p.name+(p.id===currentUser?.id?" (you)":"")+(p.id===tagTaggerId?" · Tagger":"")));list.append(chip)});
+}
+function tagIsBlocked(x,y){
+ return x<TAG_RADIUS+5||x>TAG_W-TAG_RADIUS-5||y<TAG_RADIUS+5||y>TAG_H-TAG_RADIUS-5||tagWalls().some(w=>x+TAG_RADIUS>w.x&&x-TAG_RADIUS<w.x+w.w&&y+TAG_RADIUS>w.y&&y-TAG_RADIUS<w.y+w.h);
+}
+function tagMoveAxis(x,y,dx,dy){
+ let nx=Math.max(TAG_RADIUS+5,Math.min(TAG_W-TAG_RADIUS-5,x+dx)),ny=Math.max(TAG_RADIUS+5,Math.min(TAG_H-TAG_RADIUS-5,y+dy));
+ if(tagWalls().some(w=>nx+TAG_RADIUS>w.x&&nx-TAG_RADIUS<w.x+w.w&&y+TAG_RADIUS>w.y&&y-TAG_RADIUS<w.y+w.h))nx=x;
+ if(tagWalls().some(w=>x+TAG_RADIUS>w.x&&x-TAG_RADIUS<w.x+w.w&&ny+TAG_RADIUS>w.y&&ny-TAG_RADIUS<w.y+w.h))ny=y;
+ return [nx,ny];
+}
+function tagSpawn(){
+ const spots=[[90,90],[810,90],[90,430],[810,430],[450,80],[450,440],[150,260],[750,260]];
+ for(let i=0;i<spots.length;i++){const p=spots[(Math.random()*spots.length)|0];if(!tagIsBlocked(p[0],p[1]))return p}
+ return [100,100];
+}
+async function joinTag(){
+ if(!currentUser){openAuth();return}if(tagJoined)return;
+ tagUsername=tagSafeName(profile?.gamertag||currentUser.user_metadata?.username||"Member");
+ const spawn=tagSpawn();tagX=spawn[0];tagY=spawn[1];tagBoostUntil=0;tagBoostReadyAt=0;tagTaggerId=null;tagPlayers={};
+ const channel=db.channel("common-ground-tag-arena",{config:{broadcast:{self:false},presence:{key:currentUser.id}}});
+ tagChannel=channel;
+ channel.on("presence",{event:"sync"},syncTagPresence)
+  .on("broadcast",{event:"position"},({payload})=>{if(!payload?.id||payload.id===currentUser.id)return;const p=tagPlayers[payload.id];if(p){p.tx=Number(payload.x);p.ty=Number(payload.y);p.name=tagSafeName(payload.name)}})
+  .on("broadcast",{event:"tagged"},({payload})=>{if(payload?.from!==tagTaggerId||!payload?.to)return;tagTaggerId=payload.to;tagLastTagAt=Date.now();updateTagUI()});
+ channel.subscribe(async status=>{
+  if(status!=="SUBSCRIBED"){document.getElementById("tagStatus").textContent="Connecting to the arena...";return}
+  tagJoined=true;
+  await channel.track({userId:currentUser.id,username:tagUsername,joinedAt:Date.now()});
+  tagPlayers[currentUser.id]={id:currentUser.id,name:tagUsername,x:tagX,y:tagY,tx:tagX,ty:tagY,joinedAt:Date.now()};
+  syncTagPresence();updateTagUI();startTagLoop();
+ });
+}
+function leaveTag(){
+ tagJoined=false;tagKeys={};if(tagFrame)cancelAnimationFrame(tagFrame);tagFrame=0;if(tagSendTimer)clearInterval(tagSendTimer);tagSendTimer=null;
+ if(tagChannel){const old=tagChannel;tagChannel=null;old.untrack().catch(()=>{});db.removeChannel(old)}
+ tagPlayers={};tagTaggerId=null;updateTagUI();drawTagArena();
+}
+function tagKeyDown(e){
+ if(!tagJoined||document.getElementById("tagGamePanel").classList.contains("hidden"))return;
+ const k=e.key.toLowerCase();if(["w","a","s","d"," "].includes(k)){e.preventDefault();tagKeys[k]=true}
+}
+function tagKeyUp(e){const k=e.key.toLowerCase();if(["w","a","s","d"," "].includes(k))tagKeys[k]=false}
+window.addEventListener("keydown",tagKeyDown);window.addEventListener("keyup",tagKeyUp);window.addEventListener("blur",()=>{tagKeys={}});
+function startTagLoop(){if(tagFrame)cancelAnimationFrame(tagFrame);tagLastFrame=performance.now();if(tagSendTimer)clearInterval(tagSendTimer);tagSendTimer=setInterval(sendTagPosition,75);tagFrame=requestAnimationFrame(tagTick)}
+function sendTagPosition(){
+ if(!tagJoined||!tagChannel)return;
+ tagChannel.send({type:"broadcast",event:"position",payload:{id:currentUser.id,name:tagUsername,x:Math.round(tagX*10)/10,y:Math.round(tagY*10)/10}});
+}
+function tagTick(now){
+ if(!tagJoined)return;
+ const dt=Math.min(.04,Math.max(0,(now-tagLastFrame)/1000));tagLastFrame=now;
+ const isTagger=tagTaggerId===currentUser.id;
+ let dx=(tagKeys.d?1:0)-(tagKeys.a?1:0),dy=(tagKeys.s?1:0)-(tagKeys.w?1:0);
+ if(dx||dy){const len=Math.hypot(dx,dy);dx/=len;dy/=len}
+ const boosting=!isTagger&&tagKeys[" "]&&Date.now()>=tagBoostReadyAt;
+ if(boosting&&tagBoostUntil===0){tagBoostUntil=Date.now()+700;tagBoostReadyAt=Date.now()+4300}
+ const boostActive=!isTagger&&Date.now()<tagBoostUntil;
+ const speed=(isTagger?158:150)*(boostActive?2.05:1);
+ [tagX,tagY]=tagMoveAxis(tagX,tagY,dx*speed*dt,dy*speed*dt);
+ const me=tagPlayers[currentUser.id];if(me){me.x=tagX;me.y=tagY;me.tx=tagX;me.ty=tagY}
+ if(!boostActive&&Date.now()>=tagBoostUntil)tagBoostUntil=0;
+ if(isTagger&&Date.now()-tagLastTagAt>700){
+  const caught=tagPlayerList().find(p=>p.id!==currentUser.id&&Math.hypot((p.tx??p.x)-tagX,(p.ty??p.y)-tagY)<27);
+  if(caught){tagLastTagAt=Date.now();tagTaggerId=caught.id;tagChannel?.send({type:"broadcast",event:"tagged",payload:{from:currentUser.id,to:caught.id,at:Date.now()}});updateTagUI()}
+ }
+ Object.values(tagPlayers).forEach(p=>{if(p.id!==currentUser.id){p.x+=(p.tx-p.x)*Math.min(1,dt*13);p.y+=(p.ty-p.y)*Math.min(1,dt*13)}});
+ if(now-tagLastUiAt>450){tagLastUiAt=now;updateTagUI()}
+ drawTagArena();tagFrame=requestAnimationFrame(tagTick);
+}
+function drawTagArena(){
+ const canvas=document.getElementById("tagCanvas");if(!canvas)return;const ctx=canvas.getContext("2d");if(!ctx)return;
+ ctx.clearRect(0,0,TAG_W,TAG_H);
+ const bg=ctx.createLinearGradient(0,0,TAG_W,TAG_H);bg.addColorStop(0,"#122219");bg.addColorStop(1,"#0b1510");ctx.fillStyle=bg;ctx.fillRect(0,0,TAG_W,TAG_H);
+ ctx.strokeStyle="#243c2b";ctx.lineWidth=1;
+ for(let x=30;x<TAG_W;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,TAG_H);ctx.stroke()}
+ for(let y=30;y<TAG_H;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(TAG_W,y);ctx.stroke()}
+ ctx.strokeStyle="#5b775f";ctx.lineWidth=5;ctx.strokeRect(3,3,TAG_W-6,TAG_H-6);
+ tagWalls().forEach(w=>{ctx.fillStyle="#394b3d";ctx.strokeStyle="#6a806d";ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(w.x,w.y,w.w,w.h,7);ctx.fill();ctx.stroke();ctx.fillStyle="#526958";ctx.fillRect(w.x+7,w.y+6,Math.max(4,w.w-14),3)});
+ if(tagJoined){
+  tagPlayerList().forEach(p=>{
+   const isTagger=p.id===tagTaggerId,isMe=p.id===currentUser.id;
+   ctx.save();if(isMe&&Date.now()<tagBoostUntil&&!isTagger){ctx.globalAlpha=.25;ctx.fillStyle="#6fd88e";ctx.beginPath();ctx.arc(p.x,p.y,22,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}
+   ctx.shadowColor=isTagger?"#ff394b":"#6bd68c";ctx.shadowBlur=isTagger?18:10;ctx.fillStyle=isTagger?"#f04450":isMe?"#8be0a2":"#65c987";ctx.beginPath();ctx.arc(p.x,p.y,TAG_RADIUS,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=2;ctx.strokeStyle="#e8f3e9";ctx.stroke();
+   ctx.font="bold 12px Arial";ctx.textAlign="center";ctx.fillStyle="#e5eee6";ctx.shadowColor="#000";ctx.shadowBlur=4;ctx.fillText(p.name+(isMe?" (you)":""),p.x,p.y-22);if(isTagger){ctx.fillStyle="#ff9da2";ctx.fillText("TAGGER",p.x,p.y+30)}ctx.restore();
+  });
+ }else{ctx.fillStyle="#d6e2d8";ctx.font="bold 20px Arial";ctx.textAlign="center";ctx.fillText("Join Tag to enter the arena",TAG_W/2,TAG_H/2)}
 }
 
 function closeTermsGate(){document.getElementById("termsGate").classList.add("hidden")}
