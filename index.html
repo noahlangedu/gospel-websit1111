@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#0d1511;--surface:#131e18;--surface2:#18251e;--surface3:#202f26;--line:#2a3b30;--text:#edf4ee;--muted:#a0b0a4;--green:#a6d5ad;--green2:#76b985;--gold:#d9c18a;--red:#e58b8b;--shadow:0 22px 70px #0005}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% -15%,#243b2b 0,transparent 36%),var(--bg);color:var(--text);font:15px 'DM Sans',sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:var(--green)}.hidden{display:none!important}
@@ -34,6 +35,29 @@ footer{border-top:1px solid #ffffff12;background:#0b120e;padding:28px 24px;color
 .hero{background:linear-gradient(115deg,#1a3023 0%,#17241c 55%,#171e1a 100%);border-color:#344d3b}.hero:after{content:""}.brandmark{color:#d9e6dc;background:#26382d;border-color:#526a58}.btn-primary{background:#527b5e;color:#f6faf6}.btn-primary:hover{background:#628e6e}.eyebrow,.attach{color:#a9c9b0}.feature:nth-child(1) .feature-icon{background:#253c31;color:#9bc7a8}.feature:nth-child(2) .feature-icon{background:#302c43;color:#b7a6e8}.feature:nth-child(3) .feature-icon{background:#432b38;color:#e2a3bf}.support{border-color:#684d60;background:#352432;color:#f1d8e8}.support:hover{background:#493044}
 .room-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.room-tab{min-width:0;text-align:left;padding:11px 12px;border:1px solid #344139;border-radius:10px;background:#111b15;color:#e5ebe6;transition:.15s}.room-tab span{display:block;font-size:12px;font-weight:800}.room-tab small{display:block;margin-top:4px;color:#9ba9a0;font-size:10px}.room-tab:hover{background:#1a2920;border-color:#65766a}.room-tab.active{background:#26392d;border-color:#78927d;box-shadow:inset 0 0 0 1px #78927d33}.room-tab[data-room="tough-times"] span{color:#e4a7c1}.room-tab[data-room="gaming"] span{color:#9bb6ef}.room-tab[data-room="music"] span{color:#c4a9ed}.room-tab[data-room="off-topic"] span{color:#e2bd8c}.room-tab[data-room="faith"] span{color:#9fc9d5}.room-description{padding:10px 12px;margin-bottom:12px;background:#151f19;border-left:3px solid #6e9277;border-radius:7px;color:#b6c1b9;font-size:12px;line-height:1.6}.room-tab[data-room="tough-times"].active{background:#30222b;border-color:#80566b}.room-tab[data-room="gaming"].active{background:#202a3d;border-color:#627ba9}.room-tab[data-room="music"].active{background:#2a2338;border-color:#756194}.room-tab[data-room="off-topic"].active{background:#342c21;border-color:#8e744e}.room-tab[data-room="faith"].active{background:#1e3036;border-color:#5f8793}
 @media(max-width:620px){.room-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.room-tab{padding:10px}}
+
+/* Deep forest green + oxblood red theme */
+:root{--bg:#080d0b;--surface:#101914;--surface2:#16211a;--surface3:#1d2a21;--line:#2b3a30;--text:#edf1ed;--muted:#9ba69e;--green:#91b49a;--green2:#547a5e;--red:#df6268;--gold:#c9ad8c;--shadow:0 22px 70px #0009}
+body{background:radial-gradient(ellipse at 15% -15%,#183023 0,transparent 36%),var(--bg)}
+.topline{background:linear-gradient(90deg,#244a32,#8f3039,#315c3d)}
+header{background:#080d0bed}
+.brandmark{background:#18281e;border-color:#774047;color:#e6b2b2}
+.nav button:hover,.nav button.active{background:#302023;color:#f0a2a5}
+.btn-primary{background:#9e3d45;color:#fff}.btn-primary:hover{background:#b44b54}
+.btn-danger{background:#4b2025;border-color:#80343c;color:#ffdfe0}
+a{color:#d9878c}.eyebrow,.attach{color:#a5c2aa}
+.hero{background:linear-gradient(115deg,#13281b 0%,#101d15 58%,#241619 100%);border-color:#49343a}
+.hero h1 em{color:#d8898d}.hero:after{color:#df62680c}
+.feature,.panel{background:linear-gradient(145deg,#142019,#0f1712);border-color:#293a2e}
+.field{background:#0a120d;border-color:#293a2e}.field:focus{border-color:#9d5159;box-shadow:0 0 0 3px #9d51591c}
+.chatbox{background:#0a110c;border-color:#293a2e}.uname{color:#d98b91}
+.filelink{background:#2a1c20;border-color:#63343a}.support-card{border-color:#713d43;background:#211518}
+.music-player{background:#111d15;border-color:#5c3439}.music-player button{background:#a6424a;color:#fff}.music-player input[type=range]{accent-color:#b64c55}
+.chess-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}.chess-main{padding:18px}.chess-match-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}.chess-match-head h2{font:800 20px Manrope;margin:6px 0}.chess-match-head p{font-size:12px;color:var(--muted);margin:0}.rating-chip{padding:8px 10px;border:1px solid #674047;border-radius:9px;background:#2b1b20;color:#e7a2a5;font-size:12px;font-weight:800;white-space:nowrap}
+.chess-player{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #29382e;border-radius:10px;background:#0d1710;margin:10px 0}.chess-player.turn-active{border-color:#8e4149;background:#201519}.chess-avatar{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#1b2b20;font-size:21px}.chess-player b{display:block;font-size:13px}.chess-player small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.chess-clock{margin-left:auto;padding:7px 10px;border-radius:7px;background:#1d2b21;font:800 17px Manrope;font-variant-numeric:tabular-nums}.chess-clock.clock-low{background:#4a2026;color:#ffb5b8}
+.chess-board{width:min(100%,560px);aspect-ratio:1;margin:12px auto;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:5px solid #26392c;border-radius:6px;overflow:hidden;box-shadow:0 12px 35px #0006}.chess-square{position:relative;display:grid;place-items:center;border:0;border-radius:0;padding:0;min-width:0;min-height:0}.sq-light{background:#c7c9b8}.sq-dark{background:#57765d}.chess-square:hover{filter:brightness(1.12)}.piece{font-family:"DejaVu Sans",serif;font-size:clamp(22px,5.3vw,47px);line-height:1;z-index:1;user-select:none}.white-piece{color:#fff;text-shadow:0 1px 2px #1a211c,1px 1px 1px #1a211c,-1px -1px 1px #1a211c}.black-piece{color:#1b211c;text-shadow:0 1px 1px #fff5}.sq-selected{box-shadow:inset 0 0 0 4px #e0b15e}.sq-legal:after{content:"";position:absolute;width:23%;height:23%;border-radius:50%;background:#18291e88}.sq-capture:after{content:"";position:absolute;inset:3px;border:4px solid #a63742;border-radius:50%}.coord{position:absolute;font:700 9px Manrope;opacity:.8}.coord-rank{top:2px;left:3px}.coord-file{right:3px;bottom:1px}.sq-light .coord{color:#47634b}.sq-dark .coord{color:#e4e8d9}
+.chess-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px}.chess-footnote{font-size:10px;color:#849187;text-align:center;line-height:1.6;margin-top:13px}.chess-side{padding:18px}.chess-side-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.chess-side-head h3{font:800 17px Manrope;margin:5px 0 14px}.chess-rank{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #29382e}.rank-num{width:23px;color:#a0ada3;font:700 12px Manrope}.rank-detail{display:grid;gap:3px;min-width:0;flex:1}.rank-detail b{font-size:12px;overflow:hidden;text-overflow:ellipsis}.rank-detail small{font-size:10px;color:var(--muted)}.chess-rank>strong{font:800 13px Manrope;color:#e69a9e}.self-rank{background:#24191c;border-radius:8px;padding-left:7px;padding-right:7px}.chess-rules{margin-top:18px;padding:13px;border:1px solid #5c3439;background:#201619;border-radius:10px}.chess-rules b{font-size:12px;color:#e4a1a5}.chess-rules p{font-size:11px;color:#b9a5a7;line-height:1.7;margin:7px 0 0}
+@media(max-width:850px){.chess-layout{grid-template-columns:1fr}.chess-side{order:2}}@media(max-width:620px){.chess-main,.chess-side{padding:12px}.chess-board{border-width:3px}.chess-match-head h2{font-size:17px}.rating-chip{font-size:10px}.chess-player{padding:8px}.chess-clock{font-size:15px}}
 </style>
 </head>
 <body>
@@ -41,7 +65,7 @@ footer{border-top:1px solid #ffffff12;background:#0b120e;padding:28px 24px;color
 <header><div class="head-inner">
 <a class="brand" href="#" onclick="showPage('home');return false"><div class="brandmark">CG</div><div class="brandname">COMMON GROUND<span>CHAT · FRIENDSHIP · COMMUNITY</span></div></a>
 <nav class="nav" id="mainNav">
-<button class="active" data-page="home">Home</button><button data-page="chat">Chat rooms</button><button data-page="files">Shared files</button><button data-page="members">Members</button><button data-page="terms">Terms</button><button data-page="admin" id="adminNav" class="hidden">Admin</button>
+<button class="active" data-page="home">Home</button><button data-page="games">Chess</button><button data-page="chat">Chat rooms</button><button data-page="files">Shared files</button><button data-page="members">Members</button><button data-page="terms">Terms</button><button data-page="admin" id="adminNav" class="hidden">Admin</button>
 </nav>
 <div class="head-actions"><a class="discord-link" href="https://discord.gg/w4m3zRajN" target="_blank" rel="noopener">Discord ↗</a><a class="support" href="https://988lifeline.org/" target="_blank" rel="noopener">988 · Get help</a><span class="account-chip" id="accountName"></span><button class="btn btn-secondary btn-small hidden" id="logoutBtn" onclick="logout()">Sign out</button><button class="btn btn-primary btn-small" id="loginBtn" onclick="openAuth()">Sign in</button></div>
 </div></header>
@@ -53,6 +77,20 @@ footer{border-top:1px solid #ffffff12;background:#0b120e;padding:28px 24px;color
 <div class="section-head"><div><h2>Find your people</h2><p>Talk about what you enjoy, meet new people, or find a little support when life gets heavy.</p></div></div>
 <div class="grid3"><article class="feature"><div class="feature-icon">✦</div><h3>Community conversation</h3><p>Share thoughts, ask questions, encourage one another and have good conversations in a respectful space.</p><a href="#" onclick="enterCommunity();return false">Join the conversation →</a></article><article class="feature"><div class="feature-icon">▧</div><h3>Shared files</h3><p>Share photos, videos, audio and useful documents with other members of the community.</p><a href="#" onclick="enterPage('files');return false">Browse shared files →</a></article><article class="feature"><div class="feature-icon">♡</div><h3>Support and kindness</h3><p>Everyone has hard days. Treat people with care, listen without judgment and reach out for support when you need it.</p><a href="https://988lifeline.org/" target="_blank" rel="noopener">Find support resources →</a></article></div>
 <div class="support-card"><h3>Need someone to talk to right now?</h3><p>If you're in emotional distress or having thoughts of suicide, call or text 988 in the United States to reach the Suicide & Crisis Lifeline. You do not need to be suicidal to contact them. If you are in immediate danger, call 911.</p><div class="support-actions"><a href="tel:988">Call 988</a><a href="sms:988">Text 988</a><a href="https://988lifeline.org/" target="_blank" rel="noopener">Visit 988lifeline.org</a></div></div>
+</section>
+<section class="page" id="games">
+<div class="page-top"><div class="eyebrow">Play · improve · compete</div><h1 class="page-title">Rated Chess</h1><p class="page-intro">Find someone online for a 10-minute game. Every completed match updates your rating. New players start at 1200.</p></div>
+<div class="chess-layout">
+ <div class="panel chess-main">
+  <div class="chess-match-head"><div><div class="eyebrow">10-minute rapid</div><h2 id="chessStatus">Ready when you are</h2><p id="chessHint">Find an opponent to start a rated match.</p></div><span class="rating-chip" id="myChessRating">1200 rating</span></div>
+  <div class="chess-player" id="topPlayer"><span class="chess-avatar">♟</span><div><b id="topPlayerName">Opponent</b><small id="topPlayerRating">Waiting for opponent</small></div><strong class="chess-clock" id="topClock">10:00</strong></div>
+  <div class="chess-board" id="chessBoard" aria-label="Chess board"><div class="empty">Find an opponent to load the board.</div></div>
+  <div class="chess-player" id="bottomPlayer"><span class="chess-avatar">♙</span><div><b id="bottomPlayerName">You</b><small id="bottomPlayerRating">1200 rating</small></div><strong class="chess-clock" id="bottomClock">10:00</strong></div>
+  <div class="chess-actions"><button class="btn btn-primary" id="findChessBtn" onclick="startChessQueue()">Find opponent</button><button class="btn btn-secondary hidden" id="cancelChessBtn" onclick="cancelChessQueue()">Cancel search</button><button class="btn btn-danger hidden" id="resignChessBtn" onclick="resignChessGame()">Resign</button></div>
+  <div class="chess-footnote">Fair play: moves and clocks are checked by the server. Disconnecting does not pause your clock.</div>
+ </div>
+ <aside class="panel chess-side"><div class="chess-side-head"><div><div class="eyebrow">Community rankings</div><h3>Chess leaderboard</h3></div><button class="btn btn-secondary btn-small" onclick="loadChessLeaderboard()">Refresh</button></div><div id="chessLeaderboard"><div class="empty">Loading ratings...</div></div><div class="chess-rules"><b>How ratings work</b><p>Everyone starts at 1200. Wins, losses and draws change your rating based on the opponent's rating. Only completed games count.</p></div></aside>
+</div>
 </section>
 <section class="page" id="chat"><div class="page-top"><div class="eyebrow">Find a conversation</div><h1 class="page-title">Chat rooms</h1><p class="page-intro">Different rooms for different interests and moods. Join the conversations that feel right for you.</p></div>
 <div class="layout"><div class="panel chat-panel"><div class="chat-toolbar"><input id="messageSearch" class="field search" placeholder="Search this room..." oninput="renderMessages()"><span class="count" id="chatCount">General Chat</span></div><div class="room-tabs" role="tablist" aria-label="Choose a chat room"><button class="room-tab active" data-room="community" onclick="switchRoom('community')"><span>General Chat</span><small>Everyday talk</small></button><button class="room-tab" data-room="tough-times" onclick="switchRoom('tough-times')"><span>Support &amp; Venting</span><small>Talk and be heard</small></button><button class="room-tab" data-room="gaming" onclick="switchRoom('gaming')"><span>Gaming</span><small>Find teammates</small></button><button class="room-tab" data-room="music" onclick="switchRoom('music')"><span>Music &amp; Media</span><small>Songs and videos</small></button><button class="room-tab" data-room="off-topic" onclick="switchRoom('off-topic')"><span>Random &amp; Off-topic</span><small>Anything goes</small></button><button class="room-tab" data-room="faith" onclick="switchRoom('faith')"><span>Faith &amp; Gospel</span><small>Optional faith chat</small></button></div><div class="room-description" id="roomDescription">Everyday conversations, making friends, and anything on your mind.</div><div id="messages" class="chatbox"><div class="empty">Sign in to view the conversation.</div></div><div class="composer"><textarea id="messageInput" class="field" maxlength="1200" placeholder="Say hello or start a conversation..."></textarea><button class="btn btn-primary" onclick="sendMessage()">Send</button></div><div class="composer-tools"><label class="attach">＋ Attach a file <input id="fileInput" type="file" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,audio/mpeg,audio/mp4,audio/ogg,application/pdf,text/plain,.doc,.docx" hidden onchange="sendFile()"></label><span class="time">25 MB maximum per file · Supabase enforces the limit too.</span></div></div><aside class="panel side-panel"><div><h3 class="side-title">Community members</h3><div id="chatMembers"><div class="empty">Loading members...</div></div></div><div><h3 class="side-title">Keep it welcoming</h3><p class="count" style="line-height:1.8">Speak to others the way you would want someone to speak to you. No harassment, threats, hate or explicit content.</p><button class="btn btn-secondary btn-small" onclick="showPage('terms')">Community guidelines</button></div></aside></div>
@@ -90,9 +128,9 @@ const ROOM_INFO={community:{title:"General Chat",description:"Everyday conversat
 function toast(message,error=false){const t=document.getElementById("toast");t.textContent=message;t.classList.toggle("error",error);t.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display="none",4200)}
 function safeText(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function switchRoom(room){if(!ROOM_INFO[room])return;currentRoom=room;document.querySelectorAll(".room-tab").forEach(b=>b.classList.toggle("active",b.dataset.room===room));document.getElementById("chatCount").textContent=ROOM_INFO[room].title;document.getElementById("roomDescription").textContent=ROOM_INFO[room].description;document.getElementById("messageInput").placeholder=ROOM_INFO[room].placeholder;document.getElementById("messageSearch").value="";loadMessages()}
-function showPage(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll(".nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="chat")loadMessages();if(page==="files")renderFiles();if(page==="members")loadMembers();if(page==="admin"&&isAdmin)loadAdmin();window.scrollTo({top:0,behavior:"smooth"})}
-document.querySelectorAll(".nav [data-page]").forEach(b=>b.addEventListener("click",()=>{if(["chat","files","members"].includes(b.dataset.page)&&!currentUser){openAuth();return}if(b.dataset.page==="admin"&&!isAdmin){toast("Admin access is restricted.",true);return}showPage(b.dataset.page)}));
-function enterCommunity(){enterPage("chat")}function enterPage(p){if(["chat","files","members"].includes(p)&&!currentUser){openAuth();return}showPage(p)}
+function showPage(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll(".nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="chat")loadMessages();if(page==="files")renderFiles();if(page==="members")loadMembers();if(page==="admin"&&isAdmin)loadAdmin();if(page==="games")loadChessLeaderboard();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav [data-page]").forEach(b=>b.addEventListener("click",()=>{if(["chat","files","members","games"].includes(b.dataset.page)&&!currentUser){openAuth();return}if(b.dataset.page==="admin"&&!isAdmin){toast("Admin access is restricted.",true);return}showPage(b.dataset.page)}));
+function enterCommunity(){enterPage("chat")}function enterPage(p){if(["chat","files","members","games"].includes(p)&&!currentUser){openAuth();return}showPage(p)}
 function openAuth(){document.getElementById("authOverlay").classList.remove("hidden")}function closeAuth(){document.getElementById("authOverlay").classList.add("hidden")}
 function setAuthMode(mode){authMode=mode;document.getElementById("loginTab").classList.toggle("active",mode==="login");document.getElementById("signupTab").classList.toggle("active",mode==="signup");document.getElementById("authTitle").textContent=mode==="login"?"Good to have you here.":"Create your community account.";document.getElementById("authSubtitle").textContent=mode==="login"?"Sign in to continue your conversations and connect with the community.":"Choose a username and password. Your username will belong to your account.";document.getElementById("authSubmit").textContent=mode==="login"?"Sign in":"Create account";document.getElementById("authPassword").autocomplete=mode==="login"?"current-password":"new-password";document.getElementById("authError").textContent="";document.getElementById("termsCheck").checked=false;document.getElementById("termsCheck").closest(".checkline").style.display=mode==="signup"?"flex":"none"}
 async function callApi(payload){const {data,error}=await db.functions.invoke("community-api",{body:payload});if(error){let msg=error.message;try{const details=await error.context.json();if(details.error)msg=details.error}catch{}throw new Error(msg)}if(data?.error)throw new Error(data.error);return data}
@@ -113,6 +151,107 @@ function renderAdminMessages(){const box=document.getElementById("adminMessages"
 function renderAdminMembers(list){const box=document.getElementById("adminMembers");box.replaceChildren();if(!list.length){box.append(safeText("div","empty","No members found."));return}list.forEach(m=>{const item=safeText("div","admin-member"),left=safeText("div","");left.append(safeText("b","",m.gamertag||"Member"));const status=m.is_admin?"Administrator":m.banned_until&&new Date(m.banned_until)>new Date()?"Timed out / banned":m.is_muted?"Muted":"Member";left.append(safeText("div","status-pill"+(m.is_admin?"":"") ,status));if(m.banned_until&&new Date(m.banned_until)>new Date())left.append(safeText("div","time","Until "+new Date(m.banned_until).toLocaleString()));const right=safeText("div","");if(!m.is_admin){const select=safeText("select","field");select.style.marginBottom="7px";[["1m","1 minute"],["1h","1 hour"],["1d","1 day"],["1w","1 week"]].forEach(([v,l])=>{const o=safeText("option","",l);o.value=v;select.append(o)});const timeout=safeText("button","btn btn-secondary btn-small","Timeout");timeout.onclick=()=>moderateUser(m.user_id,"timeout",select.value);const ban=safeText("button","btn btn-danger btn-small",m.banned_until?"Unban":"Ban");ban.style.marginLeft="5px";ban.onclick=()=>moderateUser(m.user_id,m.banned_until?"unban":"ban");right.append(select,timeout,ban)}item.append(left,right);box.append(item)})}
 async function moderateUser(userId,action,duration){let text=action==="timeout"?"Apply a "+duration+" timeout?":action==="ban"?"Permanently ban this member?":"Remove this member's ban?";if(!confirm(text))return;try{await callApi({action:"moderate",targetUserId:userId,moderationAction:action,timeoutDuration:duration});toast("Moderation action completed.");await loadAdmin()}catch(e){toast(e.message,true)}}
 async function moderateMessage(messageId,moderationAction,legacy=false){if(!confirm("Confirm "+moderationAction.replaceAll("-"," ")+"?"))return;try{await callApi({action:"moderate",messageId,moderationAction,legacy});toast("Message updated.");await loadMessages();await loadAdmin()}catch(e){toast(e.message,true)}}
+
+let chessGame=null,chessPlayerNames={},chessRatings={},chessSelected=null,chessChannel=null,chessClockTimer=null,chessQueueTimer=null,chessBusy=false;
+const CHESS_GLYPHS={w:{k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"},b:{k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"}};
+function chessCall(action,extra={}){return callApi({action,...extra})}
+async function loadChessLeaderboard(){
+ if(!currentUser)return;
+ const box=document.getElementById("chessLeaderboard");if(!box)return;
+ try{const data=await chessCall("chess-leaderboard");box.replaceChildren();if(!data.leaderboard?.length){box.append(safeText("div","empty","No rated games yet. Be the first to play."));return}
+ data.leaderboard.forEach((r,i)=>{const row=safeText("div","chess-rank"),rank=safeText("span","rank-num",String(i+1)),name=safeText("b","",r.gamertag),rating=safeText("strong","",String(r.rating));const meta=safeText("small","",r.games_played+" games · "+r.wins+"W "+r.losses+"L "+r.draws+"D");const detail=safeText("div","rank-detail");detail.append(name,meta);row.append(rank,detail,rating);if(r.user_id===currentUser.id){row.classList.add("self-rank");document.getElementById("myChessRating").textContent=r.rating+" rating"}box.append(row)})
+ }catch(e){box.replaceChildren(safeText("div","empty","Leaderboard unavailable: "+e.message))}
+}
+async function startChessQueue(){
+ if(!currentUser){openAuth();return}if(chessBusy)return;chessBusy=true;
+ const find=document.getElementById("findChessBtn");find.disabled=true;find.textContent="Searching...";
+ try{
+  const result=await chessCall("chess-queue");
+  if(result.game){await setChessGame(result.game);return}
+  document.getElementById("chessStatus").textContent="Looking for an opponent...";
+  document.getElementById("chessHint").textContent="You're in the 10-minute rated queue. Keep this page open.";
+  document.getElementById("cancelChessBtn").classList.remove("hidden");
+  find.classList.add("hidden");
+  if(chessQueueTimer)clearInterval(chessQueueTimer);
+  chessQueueTimer=setInterval(async()=>{try{const next=await chessCall("chess-queue");if(next.game){clearInterval(chessQueueTimer);chessQueueTimer=null;await setChessGame(next.game)}}catch(e){toast(e.message,true)}},2500);
+ }catch(e){toast(e.message,true);find.disabled=false;find.textContent="Find opponent"}finally{chessBusy=false}
+}
+async function cancelChessQueue(){
+ if(chessQueueTimer)clearInterval(chessQueueTimer);chessQueueTimer=null;
+ try{await chessCall("chess-cancel-queue")}catch(e){toast(e.message,true)}
+ document.getElementById("cancelChessBtn").classList.add("hidden");const b=document.getElementById("findChessBtn");b.classList.remove("hidden");b.disabled=false;b.textContent="Find opponent";
+ document.getElementById("chessStatus").textContent="Search cancelled";document.getElementById("chessHint").textContent="Find an opponent whenever you're ready.";
+}
+async function setChessGame(game){
+ chessGame=game;chessSelected=null;
+ if(chessQueueTimer)clearInterval(chessQueueTimer);chessQueueTimer=null;
+ document.getElementById("findChessBtn").classList.add("hidden");document.getElementById("cancelChessBtn").classList.add("hidden");
+ const {data:profiles}=await db.from("member_profiles").select("user_id,gamertag").in("user_id",[game.white_id,game.black_id]);
+ const {data:ratings}=await db.from("chess_ratings").select("user_id,rating").in("user_id",[game.white_id,game.black_id]);
+ chessPlayerNames=Object.fromEntries((profiles||[]).map(p=>[p.user_id,p.gamertag]));chessRatings=Object.fromEntries((ratings||[]).map(r=>[r.user_id,r.rating]));
+ document.getElementById("resignChessBtn").classList.toggle("hidden",game.status!=="active");
+ document.getElementById("chessStatus").textContent=game.status==="active"?"Game in progress":game.result==="draw"?"Draw":game.winner_id===currentUser.id?"You won!":"Game finished";
+ document.getElementById("chessHint").textContent=game.status==="active"?(game.white_id===currentUser.id?"You are White.":"You are Black.")+" Make your move before your clock runs out.":(game.result==="draw"?"The match ended in a draw.":(game.winner_id===currentUser.id?"Congratulations on the win.":"Good game. Play another round."));
+ const topId=game.white_id===currentUser.id?game.black_id:game.white_id;
+ const bottomId=currentUser.id;
+ document.getElementById("topPlayerName").textContent=chessPlayerNames[topId]||"Opponent";
+ document.getElementById("bottomPlayerName").textContent=chessPlayerNames[bottomId]||"You";
+ document.getElementById("topPlayerRating").textContent=(chessRatings[topId]??1200)+" rating";
+ document.getElementById("bottomPlayerRating").textContent=(chessRatings[bottomId]??1200)+" rating";
+ document.getElementById("topPlayer").classList.toggle("turn-active",game.status==="active"&&((game.fen.split(" ")[1]==="w")=== (game.white_id!==currentUser.id)));
+ document.getElementById("bottomPlayer").classList.toggle("turn-active",game.status==="active"&&((game.fen.split(" ")[1]==="w")=== (game.white_id===currentUser.id)));
+ renderChessBoard();updateChessClocks();
+ if(chessChannel)await db.removeChannel(chessChannel);
+ chessChannel=db.channel("chess-game-"+game.id).on("postgres_changes",{event:"UPDATE",schema:"public",table:"chess_games",filter:"id=eq."+game.id},async()=>{await refreshChessGame()}).subscribe();
+ if(chessClockTimer)clearInterval(chessClockTimer);
+ chessClockTimer=setInterval(updateChessClocks,250);
+ if(game.status==="finished"){document.getElementById("resignChessBtn").classList.add("hidden");document.getElementById("findChessBtn").classList.remove("hidden");document.getElementById("findChessBtn").disabled=false;document.getElementById("findChessBtn").textContent="Play again";loadChessLeaderboard()}
+}
+async function refreshChessGame(){
+ if(!chessGame)return;
+ try{const result=await chessCall("chess-state",{gameId:chessGame.id});if(result.game){const oldStatus=chessGame.status;chessGame=result.game;if(oldStatus==="active"&&chessGame.status==="finished"){document.getElementById("chessStatus").textContent=chessGame.result==="draw"?"Draw":chessGame.winner_id===currentUser.id?"You won!":"Game over";document.getElementById("chessHint").textContent=chessGame.result==="draw"?"The game ended in a draw.":chessGame.winner_id===currentUser.id?"Nice game — your rating has been updated.":"Your rating has been updated. Try another game.";document.getElementById("resignChessBtn").classList.add("hidden");document.getElementById("findChessBtn").classList.remove("hidden");document.getElementById("findChessBtn").disabled=false;document.getElementById("findChessBtn").textContent="Play again";loadChessLeaderboard()}renderChessBoard();updateChessClocks()}}catch(e){toast(e.message,true)}
+}
+function renderChessBoard(){
+ const box=document.getElementById("chessBoard");box.replaceChildren();if(!chessGame)return;
+ const chess=new Chess(chessGame.fen),isWhite=chessGame.white_id===currentUser.id;
+ const legal=chessSelected?chess.moves({square:chessSelected,verbose:true}).map(m=>m.to):[];
+ const board=chess.board();
+ for(let displayRow=0;displayRow<8;displayRow++)for(let displayCol=0;displayCol<8;displayCol++){
+  const row=isWhite?displayRow:7-displayRow,col=isWhite?displayCol:7-displayCol,square=String.fromCharCode(97+col)+(8-row),piece=board[row][col];
+  const btn=safeText("button","chess-square "+((row+col)%2===0?"sq-light":"sq-dark"));
+  btn.type="button";btn.dataset.square=square;btn.setAttribute("aria-label",square+(piece?" "+piece.color+" "+piece.type:""));
+  if(chessSelected===square)btn.classList.add("sq-selected");if(legal.includes(square))btn.classList.add(piece?"sq-capture":"sq-legal");
+  if(piece){const glyph=CHESS_GLYPHS[piece.color][piece.type];btn.append(safeText("span","piece "+(piece.color==="w"?"white-piece":"black-piece"),glyph))}
+  if(displayCol===0)btn.append(safeText("span","coord coord-rank",String(8-row)));
+  if(displayRow===7)btn.append(safeText("span","coord coord-file",String.fromCharCode(97+col)));
+  btn.disabled=chessGame.status!=="active";btn.onclick=()=>clickChessSquare(square);box.append(btn)
+ }
+}
+async function clickChessSquare(square){
+ if(!chessGame||chessGame.status!=="active")return;
+ const chess=new Chess(chessGame.fen),myColor=chessGame.white_id===currentUser.id?"w":"b";
+ if(chess.turn()!==myColor)return;
+ if(chessSelected){
+  const moves=chess.moves({square:chessSelected,verbose:true}),move=moves.find(m=>m.to===square);
+  if(move){let promotion=move.flags.includes("p")?"q":undefined;try{const result=await chessCall("chess-move",{gameId:chessGame.id,from:chessSelected,to:square,promotion});chessGame=result.game;chessSelected=null;await refreshChessGame();return}catch(e){toast(e.message,true);return}}
+ }
+ const piece=chess.get(square);chessSelected=piece&&piece.color===myColor?square:null;renderChessBoard();
+}
+function updateChessClocks(){
+ if(!chessGame)return;
+ const white=Number(chessGame.white_time_ms),black=Number(chessGame.black_time_ms);
+ let w=white,b=black;
+ if(chessGame.status==="active"){const elapsed=Math.max(0,Date.now()-Date.parse(chessGame.turn_started_at));if(chessGame.fen.split(" ")[1]==="w")w=Math.max(0,w-elapsed);else b=Math.max(0,b-elapsed)}
+ const fmt=n=>{const s=Math.ceil(n/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+ const meWhite=chessGame.white_id===currentUser.id;
+ document.getElementById("bottomClock").textContent=fmt(meWhite?w:b);document.getElementById("topClock").textContent=fmt(meWhite?b:w);
+ document.getElementById("bottomClock").classList.toggle("clock-low",(meWhite?w:b)<60000);document.getElementById("topClock").classList.toggle("clock-low",(meWhite?b:w)<60000);
+}
+async function resignChessGame(){
+ if(!chessGame||chessGame.status!=="active"||!confirm("Resign this rated game? Your opponent will win and your rating will change."))return;
+ try{const result=await chessCall("chess-resign",{gameId:chessGame.id});chessGame=result.game;await refreshChessGame()}catch(e){toast(e.message,true)}
+}
+
 function closeTermsGate(){document.getElementById("termsGate").classList.add("hidden")}
 async function acceptGateTerms(){if(!document.getElementById("gateTermsCheck").checked){toast("Please check the box to agree.",true);return}const {error}=await db.from("terms_acceptances").upsert({user_id:currentUser.id,terms_version:TERMS_VERSION},{onConflict:"user_id,terms_version"});if(error){toast(error.message,true);return}closeTermsGate();await afterLogin()}
 async function boot(){const {data:{session}}=await db.auth.getSession();if(!session)return;currentUser=session.user;try{const {data:accepted,error}=await db.from("terms_acceptances").select("id").eq("user_id",currentUser.id).eq("terms_version",TERMS_VERSION).maybeSingle();if(error)throw error;if(!accepted){document.getElementById("termsGate").classList.remove("hidden");return}await afterLogin()}catch(e){toast("Could not load your account: "+e.message,true)}}
