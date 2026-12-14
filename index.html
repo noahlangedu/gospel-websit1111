@@ -429,13 +429,13 @@ function drawTagArena(){
  for(let y=30;y<TAG_H;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(TAG_W,y);ctx.stroke()}
  ctx.strokeStyle="#5b775f";ctx.lineWidth=5;ctx.strokeRect(3,3,TAG_W-6,TAG_H-6);
  tagWalls().forEach(w=>{ctx.fillStyle="#394b3d";ctx.strokeStyle="#6a806d";ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(w.x,w.y,w.w,w.h,7);ctx.fill();ctx.stroke();ctx.fillStyle="#526958";ctx.fillRect(w.x+7,w.y+6,Math.max(4,w.w-14),3)});
+ const arenaEvent=tagEventState();if(arenaEvent.active&&arenaEvent.i===3){const hx=tagHazardX();ctx.fillStyle="#ef9b3b33";ctx.fillRect(hx-78,0,156,TAG_H);ctx.strokeStyle="#efad58aa";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(hx-78,0);ctx.lineTo(hx-78,TAG_H);ctx.moveTo(hx+78,0);ctx.lineTo(hx+78,TAG_H);ctx.stroke()}
  if(tagJoined){
   tagPlayerList().forEach(p=>{
-   const isTagger=p.id===tagTaggerId,isMe=p.id===currentUser.id,isShielded=Date.now()<(Number(p.shieldUntil)||0),isCloaked=Date.now()<(Number(p.cloakUntil)||0);
-   ctx.save();if(isCloaked&&!isMe)ctx.globalAlpha=.13;
-   if(isShielded){ctx.strokeStyle="#6bc9ff";ctx.lineWidth=4;ctx.beginPath();ctx.arc(p.x,p.y,21,0,Math.PI*2);ctx.stroke()}if(isMe&&Date.now()<tagBoostUntil&&!isTagger){ctx.globalAlpha=.25;ctx.fillStyle="#6fd88e";ctx.beginPath();ctx.arc(p.x,p.y,22,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}
-   ctx.shadowColor=isTagger?"#ff394b":"#6bd68c";ctx.shadowBlur=isTagger?18:10;ctx.fillStyle=isTagger?"#f04450":isMe?"#8be0a2":"#65c987";ctx.beginPath();ctx.arc(p.x,p.y,TAG_RADIUS,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=2;ctx.strokeStyle="#e8f3e9";ctx.stroke();
-   ctx.font="bold 12px Arial";ctx.textAlign="center";ctx.fillStyle="#e5eee6";ctx.shadowColor="#000";ctx.shadowBlur=4;ctx.fillText(p.name+(isMe?" (you)":""),p.x,p.y-22);if(isTagger){ctx.fillStyle="#ff9da2";ctx.fillText("TAGGER",p.x,p.y+30)}if(isShielded){ctx.fillStyle="#8bd8ff";ctx.fillText("SHIELD",p.x,p.y+43)}if(isCloaked&&isMe){ctx.fillStyle="#b8c9ff";ctx.fillText("CLOAK",p.x,p.y+43)}ctx.restore();
+   const isTagger=p.id===tagTaggerId,isMe=p.id===currentUser.id;ctx.save();
+   if(isMe&&Date.now()<tagBoostUntil&&!isTagger){ctx.globalAlpha=.25;ctx.fillStyle="#6fd88e";ctx.beginPath();ctx.arc(p.x,p.y,22,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}
+   ctx.shadowColor=isTagger?"#ff394b":(p.color||"#65c987");ctx.shadowBlur=isTagger?18:10;ctx.fillStyle=isTagger?"#f04450":(p.color||"#65c987");ctx.beginPath();ctx.arc(p.x,p.y,TAG_RADIUS,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=2;ctx.strokeStyle="#e8f3e9";ctx.stroke();
+   ctx.font="bold 12px Arial";ctx.textAlign="center";ctx.fillStyle="#e5eee6";ctx.shadowColor="#000";ctx.shadowBlur=4;ctx.fillText(p.name+(isMe?" (you)":""),p.x,p.y-22);if(isTagger){ctx.fillStyle="#ff9da2";ctx.fillText("TAGGER",p.x,p.y+30)}ctx.restore();
   });
  }else{ctx.fillStyle="#d6e2d8";ctx.font="bold 20px Arial";ctx.textAlign="center";ctx.fillText("Join Tag to enter the arena",TAG_W/2,TAG_H/2)}
 }
