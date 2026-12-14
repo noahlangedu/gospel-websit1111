@@ -438,6 +438,7 @@ function drawTagArena(){
    ctx.font="bold 12px Arial";ctx.textAlign="center";ctx.fillStyle="#e5eee6";ctx.shadowColor="#000";ctx.shadowBlur=4;ctx.fillText(p.name+(isMe?" (you)":""),p.x,p.y-22);if(isTagger){ctx.fillStyle="#ff9da2";ctx.fillText("TAGGER",p.x,p.y+30)}ctx.restore();
   });
  }else{ctx.fillStyle="#d6e2d8";ctx.font="bold 20px Arial";ctx.textAlign="center";ctx.fillText("Join Tag to enter the arena",TAG_W/2,TAG_H/2)}
+ if(tagJoined&&arenaEvent.active&&arenaEvent.i===0){const fog=ctx.createRadialGradient(tagX,tagY,65,tagX,tagY,420);fog.addColorStop(0,"#02060400");fog.addColorStop(.5,"#02060455");fog.addColorStop(1,"#020604e8");ctx.fillStyle=fog;ctx.fillRect(0,0,TAG_W,TAG_H)}
 }
 
 function closeTermsGate(){document.getElementById("termsGate").classList.add("hidden")}
