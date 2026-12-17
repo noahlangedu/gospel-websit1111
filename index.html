@@ -118,6 +118,40 @@ a{color:#d9878c}.eyebrow,.attach{color:#a5c2aa}
 
 
 .file-library-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.file-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.file-row:last-child{border-bottom:0}.file-row-info{min-width:0;display:flex;flex-direction:column;gap:5px}.file-row-info strong{overflow-wrap:anywhere}.file-row-info small{color:var(--muted);font-size:11px}.attachment-preview{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-width:min(100%,680px)}.attachment-preview img{display:block;max-width:100%;max-height:390px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#0a110c}.attachment-preview video{display:block;width:min(100%,620px);max-height:390px;border:1px solid var(--line);border-radius:10px;background:#000}.attachment-preview audio{width:min(100%,480px);max-width:100%}.attachment-preview iframe{width:min(100%,680px);height:390px;border:1px solid var(--line);border-radius:10px;background:#fff}.attachment-preview.compact{max-width:260px;margin-top:10px}.attachment-preview.compact img,.attachment-preview.compact video{max-height:120px}.attachment-preview.compact iframe{height:130px}.attachment-open{width:max-content;max-width:100%;overflow-wrap:anywhere}@media(max-width:650px){.file-row{align-items:flex-start;flex-direction:column}.attachment-preview iframe{height:280px}}
+
+/* Polished motion system — lightweight, responsive, and reduced-motion aware */
+:root{scroll-padding-top:88px}
+body{isolation:isolate}
+body:before{content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 22%,#315d3b18,transparent 34%),radial-gradient(ellipse at 82% 70%,#8e30351a,transparent 32%);animation:ambientDrift 24s ease-in-out infinite alternate}
+@keyframes ambientDrift{0%{transform:translate3d(-1.5%,0,0) scale(1)}100%{transform:translate3d(1.5%,-1%,0) scale(1.04)}}
+@keyframes pageEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softRise{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes softPulse{0%,100%{box-shadow:0 0 0 0 #91b49a00}50%{box-shadow:0 0 0 5px #91b49a12}}
+@keyframes statusGlow{0%,100%{box-shadow:0 0 8px #8fc89b55}50%{box-shadow:0 0 16px #8fc89baa}}
+.page.active{animation:pageEnter .38s cubic-bezier(.2,.7,.2,1) both}
+.motion-in{opacity:0;transform:translateY(18px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.motion-in.is-visible{opacity:1;transform:translateY(0)}
+.hero{transition:border-color .25s,box-shadow .3s,transform .3s}
+.hero:hover{border-color:#76515a;box-shadow:0 26px 80px #0009,0 0 34px #9e3d4510}
+.feature,.panel,.file-row,.support-card{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.feature:hover{transform:translateY(-4px);border-color:#526b57;box-shadow:0 14px 34px #0004}
+.file-row:hover{transform:translateY(-2px);border-color:#76515a}
+button,.btn,.room-tab,.nav a,.nav button,.support-actions a{transition:transform .18s ease,background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease}
+button:active,.btn:active{transform:scale(.975)}
+.btn-primary:hover,.upload-file-btn:hover,.discord-link:hover{box-shadow:0 7px 22px #9e3d4528}
+.nav button.active{box-shadow:inset 0 -2px #d9878c}
+.field{transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+.dot{animation:statusGlow 2.8s ease-in-out infinite}
+.brandmark{transition:transform .25s ease,box-shadow .25s ease}
+.brand:hover .brandmark{transform:rotate(-5deg) scale(1.05);box-shadow:0 0 20px #9e3d4525}
+.chess-square,.memory-card,.reaction-pad{transition:filter .18s ease,transform .18s ease,box-shadow .18s ease}
+.chess-square:focus-visible,.memory-card:focus-visible,.reaction-pad:focus-visible{outline:3px solid #e3b4b6;outline-offset:-3px}
+:focus-visible{outline:2px solid #d9878c;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .motion-in{opacity:1;transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -568,6 +602,27 @@ function meteorKeyUp(e){meteorKeys[e.key.toLowerCase()]=false}
 window.addEventListener("keydown",meteorKeyDown);window.addEventListener("keyup",meteorKeyUp);window.addEventListener("blur",()=>{meteorKeys={}});
 function meteorTick(now){if(!meteorRunning)return;const dt=Math.min(.04,Math.max(0,(now-meteorLastFrame)/1000));meteorLastFrame=now;meteorScore=(now-meteorStartedAt)/1000;let dx=(meteorKeys.d||meteorKeys.arrowright?1:0)-(meteorKeys.a||meteorKeys.arrowleft?1:0),dy=(meteorKeys.s||meteorKeys.arrowdown?1:0)-(meteorKeys.w||meteorKeys.arrowup?1:0);if(dx||dy){const len=Math.hypot(dx,dy);dx/=len;dy/=len}meteorPlayer.x=Math.max(13,Math.min(547,meteorPlayer.x+dx*235*dt));meteorPlayer.y=Math.max(13,Math.min(307,meteorPlayer.y+dy*235*dt));if(now-meteorLastSpawn>Math.max(260,780-meteorScore*8)){meteorLastSpawn=now;const w=18+Math.random()*28;meteorRocks.push({x:20+Math.random()*520,y:-25,w,h:15+Math.random()*20,speed:115+Math.random()*65+meteorScore*2.8})}meteorRocks.forEach(r=>r.y+=r.speed*dt);meteorRocks=meteorRocks.filter(r=>r.y<355);const hit=meteorRocks.some(r=>Math.abs(r.x-meteorPlayer.x)<r.w/2+9&&Math.abs(r.y-meteorPlayer.y)<r.h/2+9);document.getElementById("meteorScore").textContent=meteorScore.toFixed(1)+"s";drawMeteorArena();if(hit){meteorRunning=false;meteorFrame=0;if(meteorScore>meteorBest){meteorBest=meteorScore;localStorage.setItem("pilltrak_meteor_best",String(meteorBest));document.getElementById("meteorBest").textContent=meteorBest.toFixed(1)+"s"}document.getElementById("meteorStatus").textContent="Meteor hit! You survived "+meteorScore.toFixed(1)+" seconds. Start another run to beat your best.";document.getElementById("meteorStart").textContent="Try again";return}meteorFrame=requestAnimationFrame(meteorTick)}
 function initMiniArcade(){document.getElementById("reactionPad").addEventListener("click",handleReactionTap);document.getElementById("reactionStart").addEventListener("click",startReactionRush);document.getElementById("memoryStart").addEventListener("click",startMemoryMatch);document.getElementById("meteorStart").addEventListener("click",startMeteorDodge);document.getElementById("reactionBest").textContent=reactionBest?reactionBest+" ms":"—";document.getElementById("memoryBest").textContent=memoryBest?memoryBest+" moves":"—";document.getElementById("meteorBest").textContent=meteorBest?meteorBest.toFixed(1)+"s":"—"}
+
+
+/* Progressive entrance effects. All core features remain usable without IntersectionObserver. */
+(function initMotionPolish(){
+  const targets = ".hero,.section-head,.feature,.panel,.page-top,.support-card,.chess-layout,.terms";
+  const nodes = document.querySelectorAll(targets);
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, {threshold:0.12, rootMargin:"0px 0px -28px 0px"});
+  nodes.forEach((node,index) => {
+    node.classList.add("motion-in");
+    node.style.transitionDelay = (Math.min(index % 4,3) * 65) + "ms";
+    observer.observe(node);
+  });
+})();
 
 initMiniArcade();
 boot();
