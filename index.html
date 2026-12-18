@@ -175,6 +175,31 @@ button:active,.btn:active{transform:scale(.975)}
  .motion-in{opacity:1;transform:none}
 }
 
+
+/* Simple, flat home redesign */
+.topline{display:none}
+body{background:#0d100e!important}
+header{background:#0d100e!important;backdrop-filter:none!important}
+.hero,.feature,.panel,.home-overview{background:#141916!important;box-shadow:none!important;border:1px solid #303832!important}
+.hero:after{display:none!important}
+.motion-in{opacity:1!important;transform:none!important;animation:none!important}
+.home-simple{display:grid;grid-template-columns:240px minmax(0,1fr);gap:44px;align-items:start;max-width:1000px;margin:28px auto;padding:22px 0}
+.credits-panel{padding:0 22px 0 0;border-right:1px solid #303832}
+.credits-panel h2{margin:0 0 20px;font:600 17px Manrope;color:#e8ece9}
+.credit-row{display:flex;flex-direction:column;gap:3px;padding:10px 0;border-bottom:1px solid #252d28}
+.credit-row span{font-size:11px;color:#929d95}
+.credit-row strong{font-size:13px;font-weight:600;color:#e3e8e4}
+.home-main{padding:40px 10px}
+.home-main h1{font:700 clamp(36px,5vw,54px) Manrope;letter-spacing:-1.5px;margin:12px 0}
+.home-main p{color:#aab4ad;font-size:15px;line-height:1.7;margin:0}
+.home-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.home-actions .btn{border-radius:6px;box-shadow:none!important;transform:none!important}
+.btn-primary{background:#42694d!important;color:#fff!important}
+.btn-primary:hover{background:#507b5c!important}
+.nav button:hover,.nav button.active{background:#202923!important;color:#e4e9e5!important;box-shadow:none!important}
+.feature,.panel{border-radius:8px!important}
+@media(max-width:650px){.home-simple{grid-template-columns:1fr;gap:25px;margin:10px auto;padding:12px 0}.credits-panel{border-right:0;border-bottom:1px solid #303832;padding:0 0 18px}.credits-panel h2{margin-bottom:8px}.credit-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.home-main{padding:8px 0 30px}}
+
 </style>
 </head>
 <body>
@@ -190,20 +215,28 @@ button:active,.btn:active{transform:scale(.975)}
 <div class="music-player" id="musicPlayer" aria-label="Community music player"><button id="musicToggle" type="button" aria-label="Play music">▶</button><span class="music-name">Community music</span><input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.35" aria-label="Music volume"><button id="musicUploadBtn" class="music-upload-btn hidden" type="button" title="Upload community music">＋ Add music</button><input id="musicUploadInput" type="file" accept="audio/mpeg,audio/mp3,audio/*" hidden><audio id="communitySong" preload="none" src="https://crkrzwckqnkbkeljyouv.supabase.co/storage/v1/object/public/gospel-community-files/site-music/community.mp3"></audio></div>
 <main class="shell">
 <section class="page active" id="home">
-<div class="hero"><div class="eyebrow">Your community arcade</div><h1>Play together.<br><em>Stay connected.</em></h1><p>Welcome to PILLTRAK Games. Jump into live multiplayer Tag, challenge someone to rated Chess, try the new arcade games, earn coins, unlock dot colors, and hang out in Community Chat. There is always something to play and someone to meet.</p><div class="hero-actions"><button class="btn btn-primary" onclick="enterPage('games')">Explore the games&nbsp; →</button><button class="btn btn-secondary" onclick="enterPage('chat')">Open Community Chat</button><button class="btn btn-secondary" onclick="enterPage('shop')">Browse the Shop</button></div><div class="hero-note"><span class="dot"></span> Multiplayer games, community features, and cosmetic rewards in one place.</div></div>
-
-<section class="home-overview panel">
- <div class="home-overview-head"><div><div class="eyebrow">COMMUNITY SNAPSHOT</div><h2>Your space, at a glance</h2><p>Everything happening across the PILLTRAK Games community.</p></div><span class="home-live"><span class="dot"></span> Community hub</span></div>
- <div class="home-stat-grid">
-  <div class="home-stat"><span>MEMBERS</span><strong id="homeMemberCount">—</strong><small>People in the community</small></div>
-  <div class="home-stat"><span>CHAT ROOMS</span><strong id="homeRoomCount">6</strong><small>Different topics to explore</small></div>
-  <div class="home-stat"><span>GAME MODES</span><strong id="homeGameCount">5</strong><small>Multiplayer and solo play</small></div>
- </div>
- <div class="home-quick-links"><button type="button" class="quick-link" onclick="enterPage('games')"><span>♟</span><b>Play a game</b><small>Chess, Tag and arcade</small><i>→</i></button><button type="button" class="quick-link" onclick="enterPage('chat')"><span>◌</span><b>Join the conversation</b><small>Six community rooms</small><i>→</i></button><button type="button" class="quick-link" onclick="enterPage('updates')"><span>✦</span><b>What's new</b><small>Read the latest updates</small><i>→</i></button></div>
-</section>
-<div class="section-head"><div><h2>Find your people</h2><p>Talk about what you enjoy, meet new people, or find a little support when life gets heavy.</p></div></div>
-<div class="grid3"><article class="feature"><div class="feature-icon">●</div><h3>Live multiplayer games</h3><p>Chase, dodge, boost, and compete in Tag, or find an opponent for a rated Chess match. New solo arcade challenges are ready whenever you are.</p><a href="#" onclick="enterPage('games');return false">Enter the arcade →</a></article><article class="feature"><div class="feature-icon">◈</div><h3>Earn and customize</h3><p>Earn 100 coins for every successful Tag. Spend them on colorful player dots, equip your favorites, and make your character stand out.</p><a href="#" onclick="enterPage('shop');return false">Visit the player shop →</a></article><article class="feature"><div class="feature-icon">▤</div><h3>Meet the community</h3><p>Talk in topic-based rooms, share clips and files, meet other players, and find people to join your next game.</p><a href="#" onclick="enterCommunity();return false">Join Community Chat →</a></article></div>
-<div class="support-card"><h3>Need someone to talk to right now?</h3><p>If you're in emotional distress or having thoughts of suicide, call or text 988 in the United States to reach the Suicide & Crisis Lifeline. You do not need to be suicidal to contact them. If you are in immediate danger, call 911.</p><div class="support-actions"><a href="tel:988">Call 988</a><a href="sms:988">Text 988</a><a href="https://988lifeline.org/" target="_blank" rel="noopener">Visit 988lifeline.org</a></div></div>
+<div class="home-simple">
+<aside class="credits-panel">
+<h2>Credits</h2>
+<div class="credit-row"><span>Director</span><strong>PiLLTae</strong></div>
+<div class="credit-row"><span>Developer</span><strong>PiLLTae</strong></div>
+<div class="credit-row"><span>Developer</span><strong>Pepsi</strong></div>
+<div class="credit-row"><span>Music designer</span><strong>KL4YZZ!</strong></div>
+<div class="credit-row"><span>Main Discord Manager</span><strong>Buck</strong></div>
+<div class="credit-row"><span>Main Editor</span><strong>TOGE</strong></div>
+<div class="credit-row"><span>Website Owner</span><strong>PiLLTae</strong></div>
+</aside>
+<div class="home-main">
+<div class="eyebrow">PILLTRAK GAMES</div>
+<h1>Welcome.</h1>
+<p>A place to play games, chat, and hang out.</p>
+<div class="home-actions">
+<button class="btn btn-primary" onclick="enterPage('games')">Games</button>
+<button class="btn btn-secondary" onclick="enterPage('chat')">Community Chat</button>
+<button class="btn btn-secondary" onclick="enterPage('shop')">Shop</button>
+</div>
+</div>
+</div>
 </section>
 <section class="page" id="games">
 <div class="page-top"><div class="eyebrow">Play · improve · compete</div><h1 class="page-title">Community Arcade</h1><p class="page-intro">Choose your style of play: rated multiplayer Chess, live Tag, or quick arcade challenges. Each game has its own controls, goals, and personal-best tracking.</p></div>
@@ -294,7 +327,7 @@ button:active,.btn:active{transform:scale(.975)}
 <div class="terms-version">PILLTRAK Games · Created by PiLLTae · Terms version 1.1</div></div></section>
 <section class="page" id="admin"><div class="page-top"><div class="eyebrow">Community management</div><h1 class="page-title">Administration</h1><p class="page-intro">Manage member access and keep the community welcoming and safe.</p></div><div class="admin-grid"><div class="panel"><h3 class="side-title">Member moderation</h3><p class="count">Temporary timeouts prevent a member from signing in until the selected duration ends. Permanent bans remain until lifted.</p><div id="adminMembers"><div class="empty">Loading members...</div></div></div><div class="panel"><h3 class="side-title">Recent messages</h3><p class="count">Hide messages that violate the community guidelines. Hidden messages can be restored.</p><div id="adminMessages"><div class="empty">Loading messages...</div></div></div></div></section>
 </main>
-<footer><div class="foot-inner"><div><b style="color:var(--text);letter-spacing:1px">COMMON GROUND</b><br><span>A place for friendship, conversation and support. · Creator: PiLLTae</span></div><div class="foot-links"><a href="#" onclick="showPage('terms');return false">Terms of Service</a><a href="https://988lifeline.org/" target="_blank" rel="noopener">988 Lifeline</a><a href="#" onclick="showPage('home');return false">Back to top ↑</a></div></div></footer>
+<footer><div class="foot-inner"><div><b style="color:var(--text);letter-spacing:1px">PILLTRAK GAMES</b><br><span>Games · Community · Chat</span></div><div class="foot-links"><a href="#" onclick="showPage('terms');return false">Terms of Service</a><a href="https://988lifeline.org/" target="_blank" rel="noopener">988 Lifeline</a><a href="#" onclick="showPage('home');return false">Back to top ↑</a></div></div></footer>
 <div id="authOverlay"><div class="auth-card"><div class="eyebrow">Welcome to PILLTRAK Games</div><h2 id="authTitle">Good to have you here.</h2><p id="authSubtitle">Sign in to continue your conversations and connect with the community.</p><div class="tabs"><button id="loginTab" class="active" onclick="setAuthMode('login')">Sign in</button><button id="signupTab" onclick="setAuthMode('signup')">Create account</button></div><form id="authForm" onsubmit="submitAuth(event)"><div class="formrow"><label for="authUsername">Username</label><input class="field" id="authUsername" minlength="3" maxlength="24" autocomplete="username" placeholder="Your username" required></div><div class="formrow"><label for="authPassword">Password</label><input class="field" id="authPassword" type="password" minlength="8" maxlength="72" autocomplete="current-password" placeholder="At least 8 characters" required></div><label class="checkline" style="display:none"><input type="checkbox" id="termsCheck"><span>I have read and agree to the <a href="#" onclick="showPage('terms');return false">Terms of Service and Community Guidelines</a>.</span></label><p class="auth-error" id="authError"></p><button class="btn btn-primary auth-submit" id="authSubmit" type="submit">Sign in</button></form><p class="auth-foot">Your password is stored and verified securely by Supabase. Never share it with anyone.</p><button class="btn btn-secondary btn-small" style="width:100%;margin-top:8px" onclick="closeAuth()">Return to website</button></div></div>
 <div id="termsGate" class="hidden"><div class="dialog-card"><div class="eyebrow">One more thing</div><h2>Our community standards</h2><p>Please review and accept the current Terms of Service before continuing.</p><div class="dialog-scroll terms"><p>Be kind and respectful. No harassment, hate, threats, explicit content, scams, illegal material, malicious uploads or sharing private information without permission. You are responsible for your account and uploads. Administrators may remove content, issue timeouts or ban accounts to protect the community. This is not an emergency or professional support service. In the U.S., call or text 988 for mental-health crisis support; call 911 for immediate danger.</p><p>Read the complete <a href="#" onclick="closeTermsGate();showPage('terms');return false">Terms of Service and Community Guidelines</a>.</p></div><label class="checkline"><input id="gateTermsCheck" type="checkbox"><span>I have read and agree to the Terms of Service.</span></label><button class="btn btn-primary" style="width:100%" onclick="acceptGateTerms()">Accept and continue</button></div></div>
 
