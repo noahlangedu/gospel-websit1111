@@ -261,6 +261,119 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   }
 }
 
+
+/* PILLTRAK — quiet midnight-blue refresh */
+:root{
+ --bg:#080f1c;--surface:#101b2c;--surface2:#15233a;--surface3:#1c2d47;
+ --line:#293d5b;--text:#e8eef8;--muted:#9eacc1;
+ --green:#91b8ec;--green2:#6e9bd8;--red:#d88991;--gold:#c6b58e;
+ --shadow:0 24px 70px #02081788;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(ellipse at 50% -22%,#172b49 0,transparent 43%),var(--bg)!important;color:var(--text)}
+.topline{height:2px;background:#45658f}
+header{background:#080f1cee!important;border-bottom-color:#263955}
+.brandmark{background:#172844!important;border-color:#45658b!important;color:#c4d9f5!important}
+.nav button:hover,.nav button.active{background:#1c2d47!important;color:#d7e7ff!important}
+a{color:#a9c9f4}
+.btn-primary{background:#426a9d!important;color:#f5f8ff!important}
+.btn-primary:hover{background:#527eB7!important}
+.btn-secondary{background:#17263c!important;border-color:#304765!important}
+.btn-secondary:hover{border-color:#6d91bf!important}
+.hero{background:linear-gradient(115deg,#172b47,#111e32 65%,#111a2a)!important;border-color:#304967!important}
+.hero h1 em,.eyebrow,.attach{color:#a9c9f4!important}
+.hero p{color:#b5c2d5}
+.feature,.panel{background:#101b2c!important;border-color:#293d5b!important}
+.feature-icon,.avatar{background:#1b304d!important;color:#b9d5fa!important}
+.field{background:#0a1424!important;border-color:#2b4161!important;color:#e8eef8}
+.field:focus{border-color:#79a8e5!important;box-shadow:0 0 0 3px #5794e52a!important}
+.field::placeholder{color:#778ba8}
+.chatbox{background:#091424!important;border-color:#263b59!important}
+.message{border-bottom-color:#1e3049}
+.message.pinned{background:#172943!important;border-color:#36577e!important}
+.uname{color:#a9c9f4!important}
+.room-tab{background:#0e1a2b!important;border-color:#293e5c!important;color:#e8eef8}
+.room-tab:hover{background:#172943!important;border-color:#5a7da9!important}
+.room-tab.active{background:#1b3150!important;border-color:#6b91c2!important;box-shadow:inset 0 0 0 1px #6b91c233}
+.room-description{background:#111f33!important;border-left-color:#6b91c2!important;color:#b8c7dc}
+.room-tab[data-room].active{background:#1b3150!important;border-color:#6b91c2!important}
+.file-row{background:#0e1a2b!important;border-color:#293e5c!important}
+.filelink{background:#172b46!important;border-color:#38577c!important}
+.support{background:#17263c!important;border-color:#344d70!important;color:#dce9fb!important}
+.support:hover{background:#203654!important}
+.support-card{background:#111c2d!important;border-color:#344b6c!important}
+.support-card h3,.support-card p{color:#dce6f5}
+.music-player{background:#101d30!important;border-color:#38577d!important}
+.music-player button{background:#426a9d!important;color:#fff!important}
+.music-player input[type=range]{accent-color:#82afe8}
+.music-player .music-upload-btn{background:#1c3453!important;color:#e4efff!important}
+.discord-link{background:#304f79!important;border-color:#5579a7!important}
+.auth-card,.dialog-card{background:#101d30!important;border-color:#344d70!important}
+#authOverlay,#termsGate{background:#050c18ed!important}
+.tabs{background:#0a1424!important;border-color:#293e5c!important}
+.tabs button.active{background:#1d3453!important;color:#c5dcfb!important}
+.toast{background:#172b46!important;border-color:#45658b!important}
+footer{background:#070e19!important;border-top-color:#263955}
+.foot-links a:hover{color:#c1d9fa}
+.status-pill{background:#1d3453!important;color:#c1d9fa!important}
+.chess-board{border-color:#314968!important}
+.chess-player.turn-active{border-color:#6b91c2!important;background:#172943!important}
+.rating-chip{background:#172943!important;border-color:#45658b!important;color:#c1d9fa!important}
+
+/* Chat gets a wider, roomier workspace */
+body:has(#chat.active) .shell{max-width:1600px!important;padding-left:clamp(16px,3vw,48px);padding-right:clamp(16px,3vw,48px)}
+#chat .page-top{margin-bottom:26px}
+#chat .page-title{font-size:clamp(29px,3vw,38px)}
+#chat .layout{grid-template-columns:minmax(0,1fr) 285px;gap:20px;align-items:stretch}
+#chat .chat-panel{position:relative;isolation:isolate;overflow:hidden;padding:20px!important;border-radius:16px!important;min-width:0}
+#chat .chat-panel:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:0;background:radial-gradient(430px circle at var(--chat-x,50%) var(--chat-y,50%),#5798ef30,transparent 72%);transition:opacity .35s ease}
+#chat .chat-panel.chat-aura-active:before{opacity:1}
+#chat .chat-panel.chat-aura-active{border-color:#42648e!important;box-shadow:0 0 0 1px #42648e33,0 18px 55px #02081766!important}
+#chat .chat-toolbar{margin-bottom:15px}
+#chat .room-tabs{gap:10px;margin-bottom:15px}
+#chat .room-tab{padding:13px 15px;min-height:58px}
+#chat .room-tab span{font-size:13px}
+#chat .room-tab small{font-size:11px}
+#chat .room-description{padding:12px 15px;margin-bottom:15px}
+#chat .chatbox{height:clamp(560px,70vh,820px)!important;min-height:560px;padding:14px 18px!important;border-radius:13px!important}
+#chat .message{padding:17px 7px}
+#chat .composer{margin-top:15px;gap:12px}
+#chat .composer textarea{min-height:58px}
+#chat .composer>.btn{min-width:100px}
+#chat .side-panel{padding:20px!important;border-radius:16px!important}
+#chat .side-panel>div+div{border-top:1px solid #263955;margin-top:18px;padding-top:18px}
+@media(max-width:900px){
+ body:has(#chat.active) .shell{padding-left:15px;padding-right:15px}
+ #chat .layout{grid-template-columns:1fr}
+ #chat .chatbox{height:62vh!important;min-height:430px}
+ #chat .side-panel{display:grid;grid-template-columns:1fr 1fr}
+ #chat .side-panel>div+div{border-top:0;border-left:1px solid #263955;margin:0;padding:0 0 0 16px}
+}
+@media(max-width:620px){
+ #chat .chat-panel{padding:12px!important}
+ #chat .chatbox{height:58vh!important;min-height:390px;padding:9px!important}
+ #chat .room-tabs{gap:7px}
+ #chat .room-tab{padding:10px;min-height:54px}
+ #chat .side-panel{display:block}
+ #chat .side-panel>div+div{border-left:0;border-top:1px solid #263955;margin-top:16px;padding:16px 0 0}
+}
+
+/* More motion, kept low-key and quick */
+@keyframes bluePageEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blueSoftPulse{0%,100%{box-shadow:0 0 0 0 #6ea5e900}50%{box-shadow:0 0 0 5px #6ea5e912}}
+.page.active{animation:bluePageEnter .32s ease-out both}
+.feature,.file-row,.room-tab,.member,.support-card,.credits-panel,.home-main,.panel{transition:background-color .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease}
+.feature:hover,.file-row:hover{transform:translateY(-3px);border-color:#45658b!important;box-shadow:0 12px 30px #02081755}
+.room-tab:hover{transform:translateY(-2px)}
+#chat .chat-panel{animation:blueSoftPulse 5s ease-in-out infinite}
+#chat .message{animation:bluePageEnter .22s ease-out both}
+.btn,.nav button,.discord-link,.support{transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+.btn:hover,.discord-link:hover,.support:hover{transform:translateY(-2px)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #8bb8ee!important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
@@ -751,6 +864,20 @@ function initMiniArcade(){document.getElementById("reactionPad").addEventListene
     node.style.transitionDelay = (Math.min(index % 4,3) * 65) + "ms";
     observer.observe(node);
   });
+})();
+
+
+/* Cursor-following aura for the enlarged community chat panel. */
+(function initChatAura(){
+ const panel=document.querySelector("#chat .chat-panel");
+ if(!panel)return;
+ panel.addEventListener("pointermove",event=>{
+  const rect=panel.getBoundingClientRect();
+  panel.style.setProperty("--chat-x",(event.clientX-rect.left)+"px");
+  panel.style.setProperty("--chat-y",(event.clientY-rect.top)+"px");
+  panel.classList.add("chat-aura-active");
+ });
+ panel.addEventListener("pointerleave",()=>panel.classList.remove("chat-aura-active"));
 })();
 
 initMiniArcade();
