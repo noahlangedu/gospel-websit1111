@@ -200,6 +200,67 @@ header{background:#0d100e!important;backdrop-filter:none!important}
 .feature,.panel{border-radius:8px!important}
 @media(max-width:650px){.home-simple{grid-template-columns:1fr;gap:25px;margin:10px auto;padding:12px 0}.credits-panel{border-right:0;border-bottom:1px solid #303832;padding:0 0 18px}.credits-panel h2{margin-bottom:8px}.credit-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.home-main{padding:8px 0 30px}}
 
+
+/* Restrained interaction polish */
+@keyframes quietFadeUp{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes quietLineIn{
+  from{transform:scaleX(.25);opacity:.25}
+  to{transform:scaleX(1);opacity:1}
+}
+@keyframes quietCreditIn{
+  from{opacity:0;transform:translateX(-7px)}
+  to{opacity:1;transform:translateX(0)}
+}
+.home-simple .credits-panel{animation:quietFadeUp .55s ease-out both}
+.home-simple .credits-panel h2{position:relative;width:max-content}
+.home-simple .credits-panel h2:after{
+  content:"";display:block;height:1px;width:100%;margin-top:9px;
+  background:#65836b;transform-origin:left;animation:quietLineIn .65s .18s ease-out both
+}
+.home-simple .credit-row{animation:quietCreditIn .42s ease-out both}
+.home-simple .credit-row:nth-of-type(2){animation-delay:.06s}
+.home-simple .credit-row:nth-of-type(3){animation-delay:.11s}
+.home-simple .credit-row:nth-of-type(4){animation-delay:.16s}
+.home-simple .credit-row:nth-of-type(5){animation-delay:.21s}
+.home-simple .credit-row:nth-of-type(6){animation-delay:.26s}
+.home-simple .credit-row:nth-of-type(7){animation-delay:.31s}
+.home-simple .credit-row:nth-of-type(8){animation-delay:.36s}
+.home-simple .home-main{animation:quietFadeUp .6s .08s ease-out both}
+.home-actions .btn{
+  transition:background-color .18s ease,border-color .18s ease,transform .18s ease,color .18s ease;
+  will-change:transform
+}
+.home-actions .btn:hover{transform:translateY(-2px)!important}
+.home-actions .btn:active{transform:translateY(0) scale(.985)!important}
+.nav button{position:relative;transition:color .18s ease,background-color .18s ease}
+.nav button:after{
+  content:"";position:absolute;left:12px;right:12px;bottom:4px;height:1px;
+  background:#78917b;transform:scaleX(0);transform-origin:center;transition:transform .2s ease
+}
+.nav button:hover:after,.nav button.active:after{transform:scaleX(1)}
+.brandmark{transition:transform .2s ease,border-color .2s ease}
+.brand:hover .brandmark{transform:translateY(-2px)}
+.page.active{animation:quietFadeUp .24s ease-out both}
+.feature,.panel,.file-row,.support-card{
+  transition:transform .2s ease,border-color .2s ease,background-color .2s ease
+}
+.feature:hover,.file-row:hover,.support-card:hover{
+  transform:translateY(-2px);border-color:#465b4a
+}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid #78917b;outline-offset:3px
+}
+@media(prefers-reduced-motion:reduce){
+  .home-simple .credits-panel,.home-simple .credit-row,.home-simple .home-main,
+  .home-simple .credits-panel h2:after{animation:none!important}
+  .home-actions .btn,.nav button,.brandmark,.feature,.panel,.file-row,.support-card{
+    transition:none!important;transform:none!important
+  }
+}
+
 </style>
 </head>
 <body>
