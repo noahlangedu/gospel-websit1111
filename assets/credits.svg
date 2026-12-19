@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="980" viewBox="0 0 720 980">
+<title>PILLCORE Credits</title>
+<defs><linearGradient id="w" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#aaa"/></linearGradient><linearGradient id="r"><stop stop-color="#9e3037"/><stop offset="1" stop-color="#271316"/></linearGradient></defs>
+<rect width="720" height="980" fill="#050505"/><rect x="12" y="12" width="696" height="956" fill="none" stroke="#292929" stroke-width="2"/>
+<path d="M0 70 92 162H0M720 70 628 162h92M0 810l100-100H0M720 810 620 710h100" fill="none" stroke="url(#r)" stroke-width="12"/>
+<text x="360" y="140" fill="url(#w)" font-family="Arial,sans-serif" font-size="66" font-weight="800" letter-spacing="7" text-anchor="middle">CREDITS</text>
+<path d="M110 168h500" stroke="#9e3037" stroke-width="3"/><path d="M320 168h80" stroke="#d33d45" stroke-width="6"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#b7b7b7" font-size="22" font-weight="700" letter-spacing="7">
+<text x="360" y="245">DIRECTOR</text><text x="360" y="335">DEVELOPER</text><text x="360" y="425">MUSIC DESIGNER</text><text x="360" y="515">MAIN DISCORD MANAGER</text><text x="360" y="605">MAIN EDITOR</text><text x="360" y="695">BETA TESTER</text><text x="360" y="785">WEBSITE OWNER</text></g>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#f1f1f1" font-size="36" font-style="italic" font-weight="700" letter-spacing="3">
+<text x="360" y="285">PiLLTae</text><text x="360" y="375">PiLLTae</text><text x="360" y="465">KL4YZZ!</text><text x="360" y="555">Buck</text><text x="360" y="645">TOGE</text><text x="360" y="735">Buck</text><text x="360" y="825">PiLLTae</text></g>
+<g stroke="#a53239" stroke-width="4"><path d="M205 270h25m265 0h25M205 360h25m265 0h25M205 450h25m265 0h25M235 540h25m225 0h25M235 630h25m225 0h25M235 720h25m225 0h25M225 810h25m245 0h25"/></g>
+<path d="M110 885h155M455 885h155" stroke="#777" stroke-width="2"/>
+<text x="360" y="900" fill="#8e3439" font-family="Arial,sans-serif" font-size="34" font-style="italic" letter-spacing="8" text-anchor="middle">fsociety</text>
+</svg>
