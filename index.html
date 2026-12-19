@@ -486,6 +486,32 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .home-actions .community-cta{transition:none!important;transform:none!important}
 }
+
+/* Direct player challenges */
+.chess-social{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:16px;margin:0 0 18px}
+.chess-social-card{padding:18px;min-width:0}
+.chess-social-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.chess-social-card h3{font:800 17px Manrope;margin:6px 0 12px}
+.chess-social-card p{font-size:12px;color:var(--muted);margin:6px 0 14px;line-height:1.5}
+.chess-social-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#182d49;color:#9fc7ff;font-size:25px}
+.chess-player-search{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0d1710;color:var(--text);outline:none;margin:4px 0 10px}
+.chess-player-search:focus{border-color:#639ce2;box-shadow:0 0 0 3px #3b82f622}
+.chess-player-list,.chess-challenge-list{display:grid;gap:8px;max-height:300px;overflow:auto}
+.chess-directory-row,.chess-invite-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#101b14;min-width:0}
+.chess-directory-avatar{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:9px;background:#203b5d;color:#b8d6ff;font-weight:800}
+.chess-directory-info{min-width:0;flex:1}
+.chess-directory-info b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chess-directory-info small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.chess-directory-row .btn,.chess-invite-row .btn{white-space:nowrap}
+.chess-count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#203b5d;color:#b8d6ff;font:700 11px 'DM Sans',sans-serif;vertical-align:2px}
+.chess-social-divider{height:1px;background:var(--line);margin:16px 0}
+.chess-invite-actions{display:flex;gap:6px;margin-left:auto}
+.chess-invite-actions .btn{padding:7px 10px;font-size:11px}
+.chess-invite-meta{min-width:0;flex:1}
+.chess-invite-meta b{display:block;font-size:12px}
+.chess-invite-meta small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+@media(max-width:850px){.chess-social{grid-template-columns:1fr}}
+@media(max-width:520px){.chess-social-card{padding:13px}.chess-directory-row,.chess-invite-row{gap:7px;padding:8px}.chess-directory-row .btn{padding:7px 9px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -534,6 +560,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <section class="page" id="games">
 <div class="page-top"><div class="eyebrow">Play · improve · compete</div><h1 class="page-title">Community Chess</h1><p class="page-intro">Play rated ten-minute matches against other members. Your rating, match history, and move list help you follow your progress over time.</p></div>
 <div class="chess-intro-strip"><div><span class="detail-kicker">10 MINUTE RAPID</span><strong>One board. One opponent.</strong><p>Find a match when you're ready. Your clock starts with the game, and completed matches update your rating.</p></div><div class="chess-intro-facts"><span><b>1200</b><small>Starting rating</small></span><span><b>10:00</b><small>Each player</small></span><span><b>1v1</b><small>Live matches</small></span></div></div>
+<div class="chess-social" id="chessSocialHub">
+ <section class="panel chess-social-card">
+  <div class="chess-social-head"><div><div class="eyebrow">Play someone you know</div><h3>Challenge a player</h3><p>Find a community member and send them a direct 10-minute match invite.</p></div><span class="chess-social-icon">♞</span></div>
+  <input id="chessPlayerSearch" class="chess-player-search" type="search" placeholder="Search players by username..." autocomplete="off" aria-label="Search chess players">
+  <div id="chessPlayerList" class="chess-player-list"><div class="empty">Loading players...</div></div>
+ </section>
+ <section class="panel chess-social-card">
+  <div class="eyebrow">Your invitations</div><h3>Incoming challenges <span id="chessIncomingCount" class="chess-count">0</span></h3>
+  <div id="chessIncomingList" class="chess-challenge-list"><div class="empty">No incoming challenges.</div></div>
+  <div class="chess-social-divider"></div>
+  <div class="eyebrow">Waiting for a response</div><h3>Sent challenges</h3>
+  <div id="chessOutgoingList" class="chess-challenge-list"><div class="empty">No pending invites.</div></div>
+ </section>
+</div>
 <div id="chessGamePanel">
 <div class="chess-layout">
  <div class="panel chess-main">
@@ -589,7 +629,7 @@ const ROOM_INFO={community:{title:"General Chat",description:"Everyday conversat
 function toast(message,error=false){const t=document.getElementById("toast");t.textContent=message;t.classList.toggle("error",error);t.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display="none",4200)}
 function safeText(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function switchRoom(room){if(!ROOM_INFO[room])return;clearTypingHint();currentRoom=room;document.querySelectorAll(".room-tab").forEach(b=>b.classList.toggle("active",b.dataset.room===room));document.getElementById("chatCount").textContent=ROOM_INFO[room].title;document.getElementById("roomDescription").textContent=ROOM_INFO[room].description;document.getElementById("messageInput").placeholder=ROOM_INFO[room].placeholder;document.getElementById("messageSearch").value="";loadMessages()}
-function showPage(page){if(page!=="games"&&tagJoined)leaveTag();if(page!=="games"&&typeof stopMiniGames==="function")stopMiniGames();document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll(".nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="chat")loadMessages();if(page==="members")loadMembers();if(page==="admin"&&isAdmin)loadAdmin();if(page==="games")loadChessLeaderboard();window.scrollTo({top:0,behavior:"smooth"})}
+function showPage(page){if(page!=="games"&&tagJoined)leaveTag();if(page!=="games"&&typeof stopMiniGames==="function")stopMiniGames();document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll(".nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="chat")loadMessages();if(page==="members")loadMembers();if(page==="admin"&&isAdmin)loadAdmin();if(page==="games"){loadChessLeaderboard();loadChessChallengeHub();if(!chessHubTimer)chessHubTimer=setInterval(loadChessChallengeHub,5000)}else if(chessHubTimer){clearInterval(chessHubTimer);chessHubTimer=null}window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll(".nav [data-page]").forEach(b=>b.addEventListener("click",()=>{if(["chat","members","games"].includes(b.dataset.page)&&!currentUser){openAuth();return}if(b.dataset.page==="admin"&&!isAdmin){toast("Admin access is restricted.",true);return}showPage(b.dataset.page)}));
 function enterCommunity(){enterPage("chat")}function enterPage(p){if(["chat","files","members","games"].includes(p)&&!currentUser){openAuth();return}showPage(p)}
 function openAuth(){document.getElementById("authOverlay").classList.remove("hidden")}function closeAuth(){document.getElementById("authOverlay").classList.add("hidden")}
@@ -628,8 +668,82 @@ async function moderateUser(userId,action,duration){let text=action==="timeout"?
 async function moderateMessage(messageId,moderationAction,legacy=false){if(!confirm("Confirm "+moderationAction.replaceAll("-"," ")+"?"))return;try{await callApi({action:"moderate",messageId,moderationAction,legacy});toast("Message updated.");await loadMessages();await loadAdmin()}catch(e){toast(e.message,true)}}
 
 let chessGame=null,chessPlayerNames={},chessRatings={},chessSelected=null,chessChannel=null,chessClockTimer=null,chessQueueTimer=null,chessBusy=false,chessTimeoutRequested=false;
+let chessHubTimer=null,chessSearchTimer=null;
 const CHESS_GLYPHS={w:{k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"},b:{k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"}};
 function chessCall(action,extra={}){return callApi({action,...extra})}
+document.addEventListener("input",event=>{if(event.target?.id==="chessPlayerSearch"){if(chessSearchTimer)clearTimeout(chessSearchTimer);chessSearchTimer=setTimeout(loadChessChallengeHub,250)}});
+async function loadChessChallengeHub(){
+ if(!currentUser||document.getElementById("games")?.classList.contains("active")!==true)return;
+ try{
+  const {data:active,error:activeError}=await db.from("chess_games").select("*").eq("status","active").or("white_id.eq."+currentUser.id+",black_id.eq."+currentUser.id).order("created_at",{ascending:false}).limit(1).maybeSingle();
+  if(activeError)throw activeError;
+  if(active&&(!chessGame||chessGame.id!==active.id||chessGame.status!=="active"))await setChessGame(active);
+  const term=(document.getElementById("chessPlayerSearch")?.value||"").trim();
+  let playersQuery=db.from("member_profiles").select("user_id,gamertag").neq("user_id",currentUser.id).order("gamertag").limit(100);
+  if(term)playersQuery=playersQuery.ilike("gamertag","%"+term.replace(/[%,]/g,"")+"%");
+  const [playersResult,incomingResult,outgoingResult]=await Promise.all([
+   playersQuery,
+   db.from("chess_challenges").select("id,challenger_id,challenged_id,created_at").eq("challenged_id",currentUser.id).eq("status","pending").order("created_at",{ascending:false}).limit(30),
+   db.from("chess_challenges").select("id,challenger_id,challenged_id,created_at").eq("challenger_id",currentUser.id).eq("status","pending").order("created_at",{ascending:false}).limit(30)
+  ]);
+  if(playersResult.error)throw playersResult.error;
+  if(incomingResult.error)throw incomingResult.error;
+  if(outgoingResult.error)throw outgoingResult.error;
+  const ids=[...(playersResult.data||[]).map(p=>p.user_id),...(incomingResult.data||[]).map(c=>c.challenger_id),...(outgoingResult.data||[]).map(c=>c.challenged_id)];
+  const unique=[...new Set(ids)];
+  const {data:ratings,error:ratingError}=unique.length?await db.from("chess_ratings").select("user_id,rating,games_played").in("user_id",unique):{data:[],error:null};
+  if(ratingError)throw ratingError;
+  const ratingMap=new Map((ratings||[]).map(r=>[r.user_id,r]));
+  const playerBox=document.getElementById("chessPlayerList");playerBox.replaceChildren();
+  if(!playersResult.data?.length)playerBox.append(safeText("div","empty",term?"No players match that search.":"No other members yet."));
+  (playersResult.data||[]).forEach(p=>{
+   const row=safeText("div","chess-directory-row"),avatar=safeText("span","chess-directory-avatar",(p.gamertag||"M").slice(0,1).toUpperCase()),info=safeText("div","chess-directory-info"),rating=ratingMap.get(p.user_id);
+   info.append(safeText("b","",p.gamertag||"Member"),safeText("small","",(rating?.rating??1200)+" rating · "+(rating?.games_played??0)+" games"));
+   const button=safeText("button","btn btn-primary btn-small","Challenge");button.type="button";button.onclick=()=>sendChessChallenge(p.user_id,p.gamertag||"Member");
+   row.append(avatar,info,button);playerBox.append(row);
+  });
+  const incomingBox=document.getElementById("chessIncomingList");incomingBox.replaceChildren();
+  document.getElementById("chessIncomingCount").textContent=String(incomingResult.data?.length||0);
+  if(!incomingResult.data?.length)incomingBox.append(safeText("div","empty","No incoming challenges."));
+  (incomingResult.data||[]).forEach(c=>{
+   const row=safeText("div","chess-invite-row"),info=safeText("div","chess-invite-meta"),name=(playersResult.data||[]).find(p=>p.user_id===c.challenger_id)?.gamertag;
+   info.append(safeText("b","",name||"Community member"),safeText("small","",(ratingMap.get(c.challenger_id)?.rating??1200)+" rating · 10-minute match"));
+   const actions=safeText("div","chess-invite-actions"),accept=safeText("button","btn btn-primary","Accept"),decline=safeText("button","btn btn-secondary","Decline");
+   accept.onclick=()=>acceptChessChallenge(c.id);decline.onclick=()=>respondChessChallenge(c.id,"declined");actions.append(accept,decline);row.append(info,actions);incomingBox.append(row);
+  });
+  const outgoingBox=document.getElementById("chessOutgoingList");outgoingBox.replaceChildren();
+  if(!outgoingResult.data?.length)outgoingBox.append(safeText("div","empty","No pending invites."));
+  (outgoingResult.data||[]).forEach(c=>{
+   const row=safeText("div","chess-invite-row"),info=safeText("div","chess-invite-meta"),name=(playersResult.data||[]).find(p=>p.user_id===c.challenged_id)?.gamertag;
+   info.append(safeText("b","",name||"Community member"),safeText("small","", "Waiting for response · 10-minute match"));
+   const cancel=safeText("button","btn btn-secondary","Cancel");cancel.onclick=()=>respondChessChallenge(c.id,"cancelled");row.append(info,cancel);outgoingBox.append(row);
+  });
+ }catch(e){toast("Chess challenges: "+e.message,true)}
+}
+async function sendChessChallenge(targetUserId,name){
+ try{
+  if(chessGame?.status==="active")throw new Error("Finish your current game before sending a challenge.");
+  const {data:active,error:activeError}=await db.from("chess_games").select("id").eq("status","active").or("white_id.eq."+targetUserId+",black_id.eq."+targetUserId).limit(1);
+  if(activeError)throw activeError;if(active?.length)throw new Error(name+" is already in an active game.");
+  const {error}=await db.from("chess_challenges").insert({challenger_id:currentUser.id,challenged_id:targetUserId,status:"pending"});
+  if(error)throw error;
+  toast("Challenge sent to "+name+".");await loadChessChallengeHub();
+ }catch(e){toast(e.message,true)}
+}
+async function acceptChessChallenge(challengeId){
+ try{
+  const {data:games,error}=await db.rpc("accept_chess_challenge",{p_challenge_id:challengeId});
+  if(error)throw error;const game=Array.isArray(games)?games[0]:games;
+  if(!game)throw new Error("The match could not be started.");
+  toast("Challenge accepted — game started.");await setChessGame(game);await loadChessChallengeHub();
+ }catch(e){toast(e.message,true);await loadChessChallengeHub()}
+}
+async function respondChessChallenge(challengeId,status){
+ try{
+  const {error}=await db.from("chess_challenges").update({status,responded_at:new Date().toISOString()}).eq("id",challengeId).eq("status","pending");
+  if(error)throw error;toast(status==="declined"?"Challenge declined.":"Challenge cancelled.");await loadChessChallengeHub();
+ }catch(e){toast(e.message,true)}
+}
 async function loadChessLeaderboard(){
  if(!currentUser)return;
  const box=document.getElementById("chessLeaderboard");if(!box)return;
