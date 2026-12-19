@@ -374,6 +374,46 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 
+
+/* Clear, understated home and chess information */
+.home-simple{max-width:1080px;grid-template-columns:225px minmax(0,1fr);gap:42px;margin:18px auto 28px}
+.home-main{max-width:690px}
+.home-main p{max-width:640px}
+.home-details{max-width:1080px;margin:12px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.home-detail,.home-note,.chess-intro-strip,.chess-extra>div{background:#101b2c;border:1px solid #293d5b;border-radius:10px;padding:19px}
+.detail-kicker{display:block;color:#91b8ec;font-size:10px;font-weight:800;letter-spacing:1.6px}
+.home-detail h3,.chess-extra h3{font:700 15px Manrope;margin:12px 0 7px;color:#e8eef8}
+.home-detail p,.chess-extra p{font-size:12px;line-height:1.75;color:#9eacc1;margin:0}
+.text-link{margin-top:15px;padding:0;border:0;background:none;color:#a9c9f4;font-size:12px;font-weight:700}
+.text-link:hover{color:#d7e7ff;text-decoration:underline}
+.home-note{max-width:1080px;margin:12px auto 0;display:flex;justify-content:space-between;gap:12px;align-items:center;background:#0d1828}
+.home-note strong{font-size:12px;color:#dce8f8}
+.home-note span{font-size:11px;color:#9eacc1}
+.chess-intro-strip{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 16px}
+.chess-intro-strip strong{display:block;font:700 16px Manrope;margin:8px 0 5px}
+.chess-intro-strip p{font-size:12px;line-height:1.7;color:#9eacc1;margin:0;max-width:520px}
+.chess-intro-facts{display:flex;gap:24px;flex-shrink:0}
+.chess-intro-facts span{display:grid;gap:4px}
+.chess-intro-facts b{font:800 17px Manrope;color:#dce8f8}
+.chess-intro-facts small{font-size:10px;color:#9eacc1}
+.chess-extra{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.chess-extra>div{padding:17px}
+.chess-extra h3{margin-top:0}
+#games .chess-layout{margin-top:0}
+@media(max-width:800px){
+ .home-simple{grid-template-columns:190px minmax(0,1fr);gap:25px}
+ .home-details{grid-template-columns:1fr 1fr}
+ .chess-intro-strip{align-items:flex-start;flex-direction:column}
+ .chess-intro-facts{width:100%;justify-content:space-between}
+}
+@media(max-width:620px){
+ .home-simple{grid-template-columns:1fr;gap:20px}
+ .home-details{grid-template-columns:1fr}
+ .home-note{align-items:flex-start;flex-direction:column}
+ .chess-extra{grid-template-columns:1fr}
+ .chess-intro-facts{gap:12px}
+}
+
 </style>
 </head>
 <body>
@@ -381,7 +421,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <header><div class="head-inner">
 <a class="brand" href="#" onclick="showPage('home');return false"><div class="brandmark">P</div><div class="brandname">PILLTRAK GAMES<span>PLAY · CHAT · COMPETE</span></div></a>
 <nav class="nav" id="mainNav">
-<button class="active" data-page="home">Home</button><button data-page="games">Games</button><button data-page="shop">Shop</button><button data-page="chat">Community Chat</button><button data-page="files">PiLLTae's Apps and Games ETC</button><button data-page="members">Members</button><button data-page="updates">Updates</button><button data-page="terms">Terms</button><button data-page="admin" id="adminNav" class="hidden">Admin</button>
+<button class="active" data-page="home">Home</button><button data-page="games">Chess</button><button data-page="chat">Community Chat</button><button data-page="files">PiLLTae's Apps and Games ETC</button><button data-page="members">Members</button><button data-page="updates">Updates</button><button data-page="terms">Terms</button><button data-page="admin" id="adminNav" class="hidden">Admin</button>
 </nav>
 <div class="head-actions"><a class="discord-link" href="https://discord.gg/w4m3zRajN" target="_blank" rel="noopener">Discord ↗</a><a class="support" href="https://988lifeline.org/" target="_blank" rel="noopener">988 · Get help</a><span class="account-chip" id="accountName"></span><button class="btn btn-secondary btn-small hidden" id="logoutBtn" onclick="logout()">Sign out</button><button class="btn btn-primary btn-small" id="loginBtn" onclick="openAuth()">Sign in</button></div>
 </div></header>
@@ -403,18 +443,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <div class="home-main">
 <div class="eyebrow">PILLTRAK GAMES</div>
 <h1>Welcome.</h1>
-<p>A place to play games, chat, and hang out.</p>
+<p>A community space to play chess, meet people, share projects, and have a conversation. Simple tools, familiar faces, and room to take part at your own pace.</p>
 <div class="home-actions">
 <button class="btn btn-primary" onclick="enterPage('games')">Games</button>
 <button class="btn btn-secondary" onclick="enterPage('chat')">Community Chat</button>
-<button class="btn btn-secondary" onclick="enterPage('shop')">Shop</button>
+
 </div>
 </div>
 </div>
+<div class="home-details">
+ <div class="home-detail"><span class="detail-kicker">01 · PLAY</span><h3>Rated community chess</h3><p>Find an opponent for a ten-minute match, keep track of your rating, and review the moves after each game.</p><button class="text-link" onclick="enterPage('games')">Open chess →</button></div>
+ <div class="home-detail"><span class="detail-kicker">02 · CONNECT</span><h3>Community conversations</h3><p>Join topic-based rooms for everyday chat, gaming, music, support, and more. Be respectful and make space for others.</p><button class="text-link" onclick="enterPage('chat')">Visit community chat →</button></div>
+ <div class="home-detail"><span class="detail-kicker">03 · SHARE</span><h3>Files and updates</h3><p>Browse shared apps and games, see who is part of the community, and keep up with changes to the site.</p><button class="text-link" onclick="enterPage('files')">Browse shared files →</button></div>
+</div>
+<div class="home-note"><strong>A small community, built together.</strong><span>Sign in to join conversations, play chess, and access member features.</span></div>
 </section>
 <section class="page" id="games">
-<div class="page-top"><div class="eyebrow">Play · improve · compete</div><h1 class="page-title">Community Arcade</h1><p class="page-intro">Choose your style of play: rated multiplayer Chess, live Tag, or quick arcade challenges. Each game has its own controls, goals, and personal-best tracking.</p></div>
-<div class="arcade-tabs"><button class="arcade-tab active" id="chessTab" onclick="switchArcade(&quot;chess&quot;)">♟ Chess <small>Rated 10-minute matches</small></button><button class="arcade-tab" id="tagTab" onclick="switchArcade(&quot;tag&quot;)">● Tag <small>Live multiplayer chase</small></button></div>
+<div class="page-top"><div class="eyebrow">Play · improve · compete</div><h1 class="page-title">Community Chess</h1><p class="page-intro">Play rated ten-minute matches against other members. Your rating, match history, and move list help you follow your progress over time.</p></div>
+<div class="chess-intro-strip"><div><span class="detail-kicker">10 MINUTE RAPID</span><strong>One board. One opponent.</strong><p>Find a match when you're ready. Your clock starts with the game, and completed matches update your rating.</p></div><div class="chess-intro-facts"><span><b>1200</b><small>Starting rating</small></span><span><b>10:00</b><small>Each player</small></span><span><b>1v1</b><small>Live matches</small></span></div></div>
 <div id="chessGamePanel">
 <div class="chess-layout">
  <div class="panel chess-main">
@@ -429,53 +475,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 </div>
 </div>
-<div id="tagGamePanel" class="tag-panel hidden">
- <div class="tag-game-head"><div><div class="eyebrow">Live multiplayer · 2–12 players</div><h2>Tag</h2><p>One red tagger. Everyone else runs, dodges and boosts to escape.</p></div><div class="tag-online"><strong id="tagOnlineCount">0</strong><span>online</span></div></div>
- <div class="tag-statusbar"><span id="tagRole" class="tag-role">Not in a round</span><span id="tagStatus">Join to enter the arena.</span><span id="tagBoostStatus">Boost ready</span></div><div class="tag-event" id="tagEventStatus">Arena events every 20 seconds</div>
- <div class="tag-arena-wrap"><canvas id="tagCanvas" width="900" height="520" aria-label="Tag game arena"></canvas><div id="tagCanvasHint" class="tag-canvas-hint">Join Tag to enter the arena</div></div>
- <div class="tag-controls"><button class="btn btn-primary" id="tagJoinBtn" onclick="joinTag()">Join Tag</button><button class="btn btn-secondary hidden" id="tagLeaveBtn" onclick="leaveTag()">Leave round</button><div class="tag-key"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move</span></div><div class="tag-key"><kbd>F</kbd><span>Boost</span></div></div><div class="tag-shop-shortcut"><div><b>Make your dot yours</b><p>Unlock new colors with coins earned in Tag. The red dot stays reserved for the current tagger.</p></div><button class="btn btn-secondary btn-small" onclick="showPage('shop')">Open Shop →</button></div>
- <div class="tag-info-grid"><div class="tag-info-card"><b>How to play</b><p>Stay away from the red tagger. If the tagger catches you, you become the new tagger and the old tagger becomes a runner.</p></div><div class="tag-info-card"><b>Boost only</b><p>Press F to boost. Boost lasts briefly and recharges in two seconds. The arena changes its rules every 20 seconds.</p></div><div class="tag-info-card"><b>Earn coins</b><p>Catch a runner as tagger to earn 100 coins. Spend them in the Shop to unlock and equip new dot colors.</p></div></div>
- <div class="tag-players-panel"><div class="tag-players-title"><b>Players in this round</b><span id="tagPlayerCount">0 players</span></div><div id="tagPlayersList" class="tag-players-list"><div class="empty">No players yet.</div></div></div>
-</div>
-
-<div class="section-head"><div><h2>More games</h2><p>Quick solo challenges for when you want to play without waiting for a lobby. Personal bests are saved on this device.</p></div><span class="status-pill">3 arcade games</span></div>
-<div class="mini-arcade-grid">
- <button class="mini-game-card" onclick="openMiniGame('reaction')"><span class="mini-game-art reaction-art">⚡</span><span class="mini-game-title">Reaction Rush</span><span class="mini-game-desc">Watch the signal, wait for green, and click as fast as you can. Early clicks count as a false start.</span><span class="mini-game-meta">1 player · Timing · Personal best</span><span class="mini-game-play">Play Reaction Rush →</span></button>
- <button class="mini-game-card" onclick="openMiniGame('memory')"><span class="mini-game-art memory-art">▦</span><span class="mini-game-title">Memory Match</span><span class="mini-game-desc">Flip the cards, remember what you saw, and find all eight matching pairs in as few moves as possible.</span><span class="mini-game-meta">1 player · Memory · 4 × 4 board</span><span class="mini-game-play">Play Memory Match →</span></button>
- <button class="mini-game-card" onclick="openMiniGame('meteor')"><span class="mini-game-art meteor-art">☄</span><span class="mini-game-title">Meteor Dodge</span><span class="mini-game-desc">Move through the arena, avoid incoming meteors, and survive as long as possible while the pace keeps increasing.</span><span class="mini-game-meta">1 player · Survival · WASD / arrows</span><span class="mini-game-play">Play Meteor Dodge →</span></button>
-</div>
-<div id="miniGamePanel" class="hidden">
- <div id="reactionPanel" class="panel mini-game-panel hidden">
-  <div class="mini-game-heading"><div><div class="eyebrow">Timing challenge · Solo</div><h2>Reaction Rush</h2><p>Press Start, wait through the red signal, then click the large button the instant it turns green. Clicking too early resets the round.</p></div><button class="btn btn-secondary btn-small" onclick="closeMiniGame()">Back to games</button></div>
-  <div class="mini-stats"><div><small>Last reaction</small><strong id="reactionLast">—</strong></div><div><small>Personal best</small><strong id="reactionBest">—</strong></div><div><small>Goal</small><strong>Under 250 ms</strong></div></div>
-  <button id="reactionPad" class="reaction-pad" type="button">Press Start to begin</button>
-  <div class="mini-game-footer"><span id="reactionStatus" class="muted">Stay ready. The green signal can appear at any moment.</span><button class="btn btn-primary" id="reactionStart">Start round</button></div>
- </div>
- <div id="memoryPanel" class="panel mini-game-panel hidden">
-  <div class="mini-game-heading"><div><div class="eyebrow">Memory challenge · Solo</div><h2>Memory Match</h2><p>Reveal two cards at a time. Matching pairs stay open; mismatched cards flip back after a short pause. Finish all eight pairs to win.</p></div><button class="btn btn-secondary btn-small" onclick="closeMiniGame()">Back to games</button></div>
-  <div class="mini-stats"><div><small>Moves</small><strong id="memoryMoves">0</strong></div><div><small>Time</small><strong id="memoryTime">0:00</strong></div><div><small>Best moves</small><strong id="memoryBest">—</strong></div></div>
-  <div id="memoryBoard" class="memory-board"><div class="empty">Press New Game to shuffle the cards.</div></div>
-  <div class="mini-game-footer"><span id="memoryStatus" class="muted">Find all eight matching pairs.</span><button class="btn btn-primary" id="memoryStart">New game</button></div>
- </div>
- <div id="meteorPanel" class="panel mini-game-panel hidden">
-  <div class="mini-game-heading"><div><div class="eyebrow">Survival challenge · Solo</div><h2>Meteor Dodge</h2><p>Move with WASD or the arrow keys. Avoid every falling meteor. The longer you survive, the faster the field becomes.</p></div><button class="btn btn-secondary btn-small" onclick="closeMiniGame()">Back to games</button></div>
-  <div class="mini-stats"><div><small>Survival time</small><strong id="meteorScore">0.0s</strong></div><div><small>Personal best</small><strong id="meteorBest">—</strong></div><div><small>Controls</small><strong>WASD / Arrows</strong></div></div>
-  <canvas id="meteorCanvas" class="meteor-canvas" width="560" height="320" aria-label="Meteor Dodge game arena"></canvas>
-  <div class="mini-game-footer"><span id="meteorStatus" class="muted">Ready? Start the run and keep moving.</span><button class="btn btn-primary" id="meteorStart">Start run</button></div>
- </div>
-</div>
-</section>
-<section class="page" id="shop">
- <div class="page-top"><div class="eyebrow">Customize your player</div><h1 class="page-title">Player Shop</h1><p class="page-intro">Spend the coins you earn in Tag to unlock and equip a dot color. Your collection follows your account, so your choices are still there when you come back.</p></div>
- <div class="shop-summary">
-  <div class="shop-stat"><small>YOUR COIN BALANCE</small><strong id="tagMoneyBalance">💵 0</strong><span>Earn 100 coins for each successful tag.</span></div>
-  <div class="shop-stat"><small>COLORS OWNED</small><strong id="tagShopOwnedCount">1 / 11</strong><span>Every unlocked color can be equipped again for free.</span></div>
-  <div class="shop-stat"><small>COLLECTION</small><strong id="tagShopCount">11 colors</strong><span>Cosmetic items only — no gameplay advantage.</span></div>
- </div>
- <div class="panel shop-main"><div class="shop-heading"><div><h2>Dot color collection</h2><p>Choose a color to equip it, or unlock a new one with your coins. Red is always reserved for the current tagger.</p></div><span class="status-pill">Account collection</span></div><div class="tag-color-grid" id="tagColorShop"></div></div>
- <div class="grid3 shop-tips"><article class="feature"><div class="feature-icon">💵</div><h3>Earn coins</h3><p>Join a live Tag round. When you are the tagger and successfully catch a runner, you earn 100 coins.</p></article><article class="feature"><div class="feature-icon">●</div><h3>Unlock colors</h3><p>Pick from mint, sky, violet, gold, orange, pink, white, silver, lime, aqua, and lavender.</p></article><article class="feature"><div class="feature-icon">✓</div><h3>Equip anytime</h3><p>Owned colors can be switched whenever you want. Your dot color is cosmetic and never replaces the tagger's red dot.</p></article></div>
-</section>
-<section class="page" id="updates">
+<div class="chess-extra"><div><h3>How a match works</h3><p>Use the board to make legal moves, watch your clock, and follow the move history. You can resign an active match at any time.</p></div><div><h3>Rating and fair play</h3><p>Everyone begins at 1200. Wins, losses, and draws affect your rating based on the opponent's rating. Server-checked moves and clocks keep matches consistent.</p></div></div>
+</section><section class="page" id="updates">
  <div class="page-top"><div class="eyebrow">What's new at PILLTRAK</div><h1 class="page-title">Updates & Patch Notes</h1><p class="page-intro">A clear record of new games, shop improvements, gameplay changes, and fixes as the community grows.</p></div>
  <div class="update-feature"><div class="update-feature-top"><span class="status-pill">Latest release</span><span class="time">December 14, 2026</span></div><h2>Version 1.5.0 — Arcade expansion</h2><p>The arcade now has more ways to play, a dedicated place to customize your player, and clearer information about every game.</p><div class="update-columns"><div><b>New games</b><ul><li><strong>Reaction Rush:</strong> test your reaction speed with randomized green-light timing and false-start detection.</li><li><strong>Memory Match:</strong> match eight pairs on a 4 × 4 board, track your moves, and beat your personal best.</li><li><strong>Meteor Dodge:</strong> survive a falling meteor field with movement controls and an increasing difficulty curve.</li></ul></div><div><b>Shop and navigation</b><ul><li>Shop now has its own top-level navigation tab.</li><li>Color options show ownership, equipped status, and coin prices.</li><li>Wallet balance and collection progress are visible together.</li><li>Community Chat and Updates are easier to reach from the top bar.</li></ul></div><div><b>Tag improvements</b><ul><li>Boost is the only special ability; use F while running.</li><li>Boost cooldown is two seconds.</li><li>The red dot remains exclusive to the current tagger.</li><li>Tag arena events continue rotating every 20 seconds.</li><li>Successful tags continue to award 100 coins.</li></ul></div></div></div>
  <div class="panel update-entry"><div class="eyebrow">Existing features kept</div><h2>Multiplayer foundations</h2><p>Rated Chess still uses the community matchmaking queue, player ratings, live match updates, clocks, and move history. Tag remains a live shared arena with player presence, obstacles, rotating events, and account-based color ownership. Community Chat, topic rooms, shared files, member listings, and moderation tools remain part of the same site.</p></div>
@@ -516,14 +517,14 @@ const ROOM_INFO={community:{title:"General Chat",description:"Everyday conversat
 function toast(message,error=false){const t=document.getElementById("toast");t.textContent=message;t.classList.toggle("error",error);t.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display="none",4200)}
 function safeText(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function switchRoom(room){if(!ROOM_INFO[room])return;currentRoom=room;document.querySelectorAll(".room-tab").forEach(b=>b.classList.toggle("active",b.dataset.room===room));document.getElementById("chatCount").textContent=ROOM_INFO[room].title;document.getElementById("roomDescription").textContent=ROOM_INFO[room].description;document.getElementById("messageInput").placeholder=ROOM_INFO[room].placeholder;document.getElementById("messageSearch").value="";loadMessages()}
-function showPage(page){if(page!=="games"&&tagJoined)leaveTag();if(page!=="games"&&typeof stopMiniGames==="function")stopMiniGames();document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll(".nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="chat")loadMessages();if(page==="files")renderFiles();if(page==="members")loadMembers();if(page==="shop"&&currentUser)loadTagWallet();if(page==="admin"&&isAdmin)loadAdmin();if(page==="games")loadChessLeaderboard();window.scrollTo({top:0,behavior:"smooth"})}
-document.querySelectorAll(".nav [data-page]").forEach(b=>b.addEventListener("click",()=>{if(["chat","files","members","games","shop"].includes(b.dataset.page)&&!currentUser){openAuth();return}if(b.dataset.page==="admin"&&!isAdmin){toast("Admin access is restricted.",true);return}showPage(b.dataset.page)}));
+function showPage(page){if(page!=="games"&&tagJoined)leaveTag();if(page!=="games"&&typeof stopMiniGames==="function")stopMiniGames();document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll(".nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="chat")loadMessages();if(page==="files")renderFiles();if(page==="members")loadMembers();if(page==="admin"&&isAdmin)loadAdmin();if(page==="games")loadChessLeaderboard();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav [data-page]").forEach(b=>b.addEventListener("click",()=>{if(["chat","files","members","games"].includes(b.dataset.page)&&!currentUser){openAuth();return}if(b.dataset.page==="admin"&&!isAdmin){toast("Admin access is restricted.",true);return}showPage(b.dataset.page)}));
 function enterCommunity(){enterPage("chat")}function enterPage(p){if(["chat","files","members","games","shop"].includes(p)&&!currentUser){openAuth();return}showPage(p)}
 function openAuth(){document.getElementById("authOverlay").classList.remove("hidden")}function closeAuth(){document.getElementById("authOverlay").classList.add("hidden")}
 function setAuthMode(mode){authMode=mode;document.getElementById("loginTab").classList.toggle("active",mode==="login");document.getElementById("signupTab").classList.toggle("active",mode==="signup");document.getElementById("authTitle").textContent=mode==="login"?"Good to have you here.":"Create your community account.";document.getElementById("authSubtitle").textContent=mode==="login"?"Sign in to continue your conversations and connect with the community.":"Choose a username and password. Your username will belong to your account.";document.getElementById("authSubmit").textContent=mode==="login"?"Sign in":"Create account";document.getElementById("authPassword").autocomplete=mode==="login"?"current-password":"new-password";document.getElementById("authError").textContent="";document.getElementById("termsCheck").checked=false;document.getElementById("termsCheck").closest(".checkline").style.display=mode==="signup"?"flex":"none"}
 async function callApi(payload){const {data,error}=await db.functions.invoke("community-api",{body:payload});if(error){let msg=error.message;try{const details=await error.context.json();if(details.error)msg=details.error}catch{}throw new Error(msg)}if(data?.error)throw new Error(data.error);return data}
 async function submitAuth(event){event.preventDefault();const username=document.getElementById("authUsername").value.trim(),password=document.getElementById("authPassword").value,accepted=document.getElementById("termsCheck").checked,err=document.getElementById("authError"),btn=document.getElementById("authSubmit");err.textContent="";const usernamePattern=authMode==="login"?/^[a-zA-Z0-9_./-]{3,24}$/:/^[a-zA-Z0-9_.-]{3,24}$/;if(!usernamePattern.test(username)){err.textContent=authMode==="login"?"Enter a valid username.":"Use 3–24 letters, numbers, dots, dashes, or underscores.";return}if(password.length<8||password.length>72){err.textContent="Your password must be 8–72 characters.";return}if(authMode==="signup"&&!accepted){err.textContent="Please agree to the Terms of Service to continue.";return}btn.disabled=true;btn.textContent=authMode==="login"?"Signing in...":"Creating account...";try{const result=await callApi({action:authMode==="signup"?"username-signup":"username-login",username,password});const {error}=await db.auth.setSession({access_token:result.session.access_token,refresh_token:result.session.refresh_token});if(error)throw error;currentUser=result.user;await db.from("terms_acceptances").upsert({user_id:currentUser.id,terms_version:TERMS_VERSION},{onConflict:"user_id,terms_version"});await afterLogin();toast(authMode==="signup"?"Your account is ready. Welcome!":"Welcome back, "+username+".")}catch(e){err.textContent=e.message||"Could not sign in. Please try again."}finally{btn.disabled=false;btn.textContent=authMode==="login"?"Sign in":"Create account"}}
-async function afterLogin(){const {data:{user}}=await db.auth.getUser();if(user)currentUser=user;const {data,error}=await db.from("member_profiles").select("user_id,gamertag,is_muted,created_at").eq("user_id",currentUser.id).maybeSingle();if(error)throw error;profile=data;isMuted=!!data?.is_muted;isAdmin=currentUser.app_metadata?.role==="admin";loadCommunityMusic();document.getElementById("musicUploadBtn").classList.toggle("hidden",!isAdmin);document.getElementById("authOverlay").classList.add("hidden");document.getElementById("loginBtn").classList.add("hidden");document.getElementById("logoutBtn").classList.remove("hidden");document.getElementById("accountName").textContent=data?.gamertag||currentUser.user_metadata?.username||"Member";document.getElementById("adminNav").classList.toggle("hidden",!isAdmin);await loadMessages();await loadMembers();subscribe();if(isAdmin)await loadAdmin();await loadTagWallet();showPage("home")}
+async function afterLogin(){const {data:{user}}=await db.auth.getUser();if(user)currentUser=user;const {data,error}=await db.from("member_profiles").select("user_id,gamertag,is_muted,created_at").eq("user_id",currentUser.id).maybeSingle();if(error)throw error;profile=data;isMuted=!!data?.is_muted;isAdmin=currentUser.app_metadata?.role==="admin";loadCommunityMusic();document.getElementById("musicUploadBtn").classList.toggle("hidden",!isAdmin);document.getElementById("authOverlay").classList.add("hidden");document.getElementById("loginBtn").classList.add("hidden");document.getElementById("logoutBtn").classList.remove("hidden");document.getElementById("accountName").textContent=data?.gamertag||currentUser.user_metadata?.username||"Member";document.getElementById("adminNav").classList.toggle("hidden",!isAdmin);await loadMessages();await loadMembers();subscribe();if(isAdmin)await loadAdmin();showPage("home")}
 async function logout(){if(chatChannel){await db.removeChannel(chatChannel);chatChannel=null}clearTimeout(chatRefreshTimer);messageLoadSequence++;await db.auth.signOut();currentUser=null;profile=null;isAdmin=false;document.getElementById("musicUploadBtn").classList.add("hidden");isMuted=false;messages=[];members=[];updateHomeStats();document.getElementById("loginBtn").classList.remove("hidden");document.getElementById("logoutBtn").classList.add("hidden");document.getElementById("accountName").textContent="";document.getElementById("adminNav").classList.add("hidden");document.getElementById("messages").replaceChildren(safeText("div","empty","Sign in to view the conversation."));document.getElementById("memberList").replaceChildren(safeText("div","empty","Sign in to view members."));showPage("home");toast("You have signed out.")}
 function publicFileUrl(path){return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}
 function attachmentMime(m){if(m.file_type)return m.file_type;const ext=(m.file_name||"").split(".").pop().toLowerCase();return ({png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",gif:"image/gif",webp:"image/webp",mp4:"video/mp4",webm:"video/webm",mp3:"audio/mpeg",wav:"audio/wav",ogg:"audio/ogg",m4a:"audio/mp4",pdf:"application/pdf",txt:"text/plain"})[ext]||"application/octet-stream"}
@@ -880,7 +881,6 @@ function initMiniArcade(){document.getElementById("reactionPad").addEventListene
  panel.addEventListener("pointerleave",()=>panel.classList.remove("chat-aura-active"));
 })();
 
-initMiniArcade();
 boot();
 </script>
 </body>
