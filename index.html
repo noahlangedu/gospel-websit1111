@@ -455,6 +455,32 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .typing-indicator.visible{opacity:1}
 .typing-indicator:before{content:"";display:inline-block;width:5px;height:5px;margin:0 7px 1px 0;border-radius:50%;background:#91b49a;box-shadow:8px 0 #91b49a,16px 0 #91b49a;opacity:.8}
 @media(prefers-reduced-motion:no-preference){.typing-indicator.visible:before{animation:typingPulse 1.1s ease-in-out infinite alternate}@keyframes typingPulse{from{opacity:.35}to{opacity:1}}}
+
+/* Large, tactile home community button */
+.home-actions .community-cta{
+  flex:1 1 100%!important;width:100%!important;min-height:88px!important;
+  padding:22px 30px!important;margin-top:8px!important;
+  border:1px solid #557b5d!important;border-radius:10px!important;
+  background:linear-gradient(180deg,#35583d 0%,#294832 100%)!important;
+  color:#f2f7f2!important;font-size:clamp(19px,2.2vw,24px)!important;
+  font-weight:800!important;letter-spacing:.2px;
+  box-shadow:0 8px 0 #172b1d,0 12px 22px #0005!important;
+  transform:translateY(0)!important;
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease!important;
+  cursor:pointer;
+}
+.home-actions .community-cta:hover{
+  background:linear-gradient(180deg,#3c6445 0%,#304f38 100%)!important;
+  transform:translateY(5px)!important;
+  box-shadow:0 3px 0 #172b1d,0 6px 12px #0005!important;
+}
+.home-actions .community-cta:active{
+  transform:translateY(8px)!important;
+  box-shadow:0 0 0 #172b1d,0 2px 5px #0005!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .home-actions .community-cta{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -488,7 +514,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <p>A community space to play chess, meet people, share projects, and have a conversation. Simple tools, familiar faces, and room to take part at your own pace.</p>
 <div class="home-actions">
 <button class="btn btn-primary" onclick="enterPage('games')">Chess</button>
-<button class="btn btn-secondary" onclick="enterPage('chat')">Community Chat</button>
+<button class="btn btn-secondary community-cta" onclick="enterPage('chat')">Community Chat</button>
 
 </div>
 </div>
