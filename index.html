@@ -600,14 +600,91 @@ body{background:radial-gradient(ellipse at 80% -20%,#432326 0,transparent 38%),#
 .eyebrow{color:#c47b80}
 @media(max-width:900px){.discord-shell{grid-template-columns:210px minmax(0,1fr);padding:12px}.server-topbar{gap:12px;padding:0 14px}.server-topbar .nav{gap:2px}.server-topbar .nav button{padding:9px 10px}}
 @media(max-width:650px){.server-topbar{height:auto;min-height:70px;flex-wrap:wrap;padding:10px 14px;gap:8px}.server-topbar .brand{flex:1}.server-topbar .nav{order:3;flex-basis:100%;overflow-x:auto}.server-topbar .nav button{white-space:nowrap}.shell{height:calc(100vh - 112px)}.discord-shell{display:flex;flex-direction:column;padding:8px;gap:8px}.channel-sidebar{border-radius:12px;max-height:190px;flex:0 0 auto}.server-name-row{height:48px;flex-basis:48px}.server-scroll{padding:8px 10px;max-height:105px;overflow:auto}.channel-section-title{padding:4px 8px}.channel-button{display:inline-flex;width:auto;margin:3px}.dm-section-title{margin-top:8px}.user-panel{display:none}.channel-main{border:1px solid #343a37;border-radius:12px;flex:1}.channel-header{height:auto;min-height:70px;flex-basis:auto;padding:12px}.channel-title-wrap p{max-width:180px}.channel-tools .search{display:none}.chatbox{padding:14px}.composer-wrap{padding:10px}.friends-page{padding:28px 16px}.friends-grid{grid-template-columns:1fr}}
+
+/* PILLCORE clean professional finish */
+:root{--bg:#111212;--surface:#191a1a;--surface2:#202222;--surface3:#282a29;--line:#303332;--text:#ededeb;--muted:#9b9f9c;--green:#d5d8d5;--green2:#bfc4bf;--gold:#b66a70;--red:#b66a70;--shadow:none}
+*{scrollbar-color:#414543 transparent}
+body{background:#111212!important;color:#ededeb;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.topline{height:2px;background:#8c454a}
+.server-topbar{height:66px;min-height:66px;padding:0 clamp(18px,4vw,48px);gap:32px;background:#151616;border-bottom:1px solid #303332;backdrop-filter:none}
+.server-topbar .brand{gap:12px}
+.server-topbar .brandmark{width:34px;height:34px;border-radius:8px;background:#292b2a;border:1px solid #414443;color:#f0eeee;font-size:17px}
+.server-topbar .brandname{font-size:15px;font-weight:750;letter-spacing:1.5px;color:#f1f1ef}
+.server-topbar .brandname span{display:block;margin-top:3px;color:#898e8a;font-size:9px;letter-spacing:2px}
+.server-topbar .nav{gap:5px}
+.server-topbar .nav button{padding:9px 13px;border-radius:6px;background:transparent;color:#a9adaa;font-size:13px;font-weight:550;letter-spacing:0;box-shadow:none}
+.server-topbar .nav button:hover{background:#222524;color:#f0f1ef;box-shadow:none}
+.server-topbar .nav button.active{background:#292222;color:#f0dfe0;box-shadow:inset 0 -2px #a65b61}
+.server-topbar .head-actions .btn-primary{background:#91484e;border:1px solid #91484e;border-radius:6px;color:#fff}
+.server-topbar .head-actions .btn-primary:hover{background:#a3555c}
+.account-chip{color:#c6cbc6}
+.shell{height:calc(100vh - 66px)}
+.discord-shell{grid-template-columns:225px minmax(0,1fr);gap:0;max-width:1500px;margin:0 auto;padding:18px 24px 24px;background:transparent}
+.server-rail,.member-sidebar{display:none!important}
+.channel-sidebar{background:#171919;border:1px solid #303332;border-radius:8px 0 0 8px;overflow:hidden}
+.server-name-row{height:62px;flex-basis:62px;padding:0 18px;background:#191b1a;border-bottom:1px solid #303332;color:#ededeb;font-size:14px;font-weight:700;letter-spacing:1px}
+.server-name-row span:last-child{color:#929894}
+.server-scroll{padding:16px 12px}
+.channel-section-title{padding:9px 9px 10px;color:#858c87;font-size:10px;font-weight:700;letter-spacing:1.3px}
+.channel-section-title button{color:#b77b80}
+.channel-button{padding:10px 11px;margin:2px 0;border-radius:5px;color:#b4bab5;font-size:13px;transition:background .12s ease,color .12s ease}
+.channel-button:hover{background:#242827;color:#f1f2ef}
+.channel-button.active{background:#302526;color:#f1e5e5;box-shadow:inset 2px 0 #a65b61}
+.channel-button .hash{color:#818984}
+.channel-button.active .hash{color:#c17a80}
+.dm-section-title{margin-top:24px}
+.sidebar-link{padding:10px 11px;color:#b77b80}
+.sidebar-link:hover{background:#242827;color:#ead7d8}
+.dm-person{border-radius:5px;padding:8px 10px}
+.user-panel{background:#1b1e1d;border-top:1px solid #303332;padding:12px 14px}
+.user-panel .avatar{border-radius:7px;background:#393031;color:#f2e5e5}
+.user-settings{color:#aeb5b0}
+.channel-main{background:#151717;border:1px solid #303332;border-left:0;border-radius:0 8px 8px 0;min-height:0}
+.channel-header{height:72px;flex-basis:72px;padding:0 24px;border-bottom:1px solid #303332;box-shadow:none;background:#171919}
+.channel-title-wrap{gap:11px}
+.channel-hash{width:29px;height:29px;display:grid;place-items:center;border:1px solid #3b403d;border-radius:6px;background:#222524;color:#bd8589;font-size:16px}
+.channel-title-wrap h2{font:650 16px Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:0;color:#ededeb}
+.channel-title-wrap p{color:#929a94;font-size:12px}
+.channel-tools .search{width:190px;height:35px;background:#111313;border:1px solid #363b38;border-radius:6px}
+.icon-button{color:#aeb5af;border-radius:5px}
+.icon-button:hover{color:#e7cacc;background:#292323}
+.chatbox{background:#151717;padding:22px clamp(16px,3vw,38px) 16px;scrollbar-color:#414744 transparent}
+.chatbox .message{padding:12px 0;border-bottom:1px solid #ffffff0a}
+.message .uname{color:#d0a0a3}.message .time{color:#7e8781}.body{color:#daddd9}
+.message.pinned{background:#211c1d;border-color:#4a3436}
+.composer-wrap{padding:12px clamp(16px,3vw,38px) 18px;background:#151717;border-top:1px solid #303332}
+.composer{background:#111313;border:1px solid #3b403d;border-radius:7px;padding:4px}
+.composer:focus-within{border-color:#8d5559;box-shadow:0 0 0 2px #8d55591a}
+.composer textarea{background:transparent;border:0;box-shadow:none!important}
+.send-button{background:#91484e;color:#fff;border-radius:5px}
+.send-button:hover{background:#a3555c}
+.composer-footer{color:#838b85}
+.upload-file-btn{background:#242524;border:1px solid #3a3e3b;color:#c5c9c5;border-radius:5px}
+.upload-file-btn:hover{background:#2c302e;border-color:#555d57}
+.page:not(#chat){background:#111212!important}
+.friends-page{max-width:1050px;padding:42px 26px 60px}
+.friends-page h1,.page-title{font:700 clamp(26px,3vw,34px) Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.5px}
+.friends-grid .panel,.admin-grid .panel,.panel{background:#191c1b;border:1px solid #303633;border-radius:8px;box-shadow:none}
+.field{background:#111313;border:1px solid #383e3a;border-radius:6px;color:#ededeb}
+.field:focus{border-color:#986065;box-shadow:0 0 0 2px #98606520}
+.btn-primary{background:#91484e;color:#fff;border:1px solid #91484e;border-radius:6px}
+.btn-primary:hover{background:#a3555c}
+.btn-secondary{background:#252827;border:1px solid #3b403d;color:#e0e3df;border-radius:6px}
+.btn-secondary:hover{background:#303533}
+.eyebrow{color:#b77b80;letter-spacing:1.4px}
+.home-credits-wrap{max-width:760px;margin:20px auto 40px}
+.home-credits-title{font:700 clamp(25px,3vw,34px) Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.5px}
+.home-credits-art{border:1px solid #303332;border-radius:8px;box-shadow:none}
+@media(max-width:900px){.discord-shell{grid-template-columns:205px minmax(0,1fr);padding:12px}.server-topbar{gap:16px;padding:0 16px}.server-topbar .nav{gap:2px}.server-topbar .nav button{padding:9px 10px}}
+@media(max-width:650px){.server-topbar{height:auto;min-height:62px;flex-wrap:wrap;padding:9px 12px;gap:8px}.server-topbar .brand{flex:1}.server-topbar .nav{order:3;flex-basis:100%;overflow-x:auto}.server-topbar .nav button{white-space:nowrap}.shell{height:calc(100dvh - 106px)}.discord-shell{display:flex;flex-direction:column;padding:8px;gap:8px}.channel-sidebar{border-radius:7px;max-height:170px;flex:0 0 auto}.server-name-row{height:44px;flex-basis:44px}.server-scroll{padding:7px 9px;max-height:105px;overflow:auto}.channel-section-title{padding:4px 8px}.channel-button{display:inline-flex;width:auto;margin:2px}.dm-section-title{margin-top:7px}.user-panel{display:none}.channel-main{border:1px solid #303332;border-radius:7px;flex:1}.channel-header{height:auto;min-height:62px;flex-basis:auto;padding:10px}.channel-title-wrap p{max-width:180px}.channel-tools .search{display:none}.chatbox{padding:12px}.composer-wrap{padding:9px}.friends-page{padding:24px 14px}.friends-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="topline"></div>
 
 <header class="server-topbar">
- <a class="brand" href="#" onclick="showPage('chat');return false"><div class="brandmark">P</div><div class="brandname">PILLCORE<span>COMMUNITY SERVER</span></div></a>
- <nav class="nav" id="mainNav"><button data-page="home">Home</button><button class="active" data-page="chat">Server</button><button data-page="friends">Friends</button><button data-page="games">Chess</button><button data-page="admin" id="adminNav" class="hidden">Server Settings</button></nav>
+ <a class="brand" href="#" onclick="showPage('chat');return false"><div class="brandmark">P</div><div class="brandname">PILLCORE<span>COMMUNITY</span></div></a>
+ <nav class="nav" id="mainNav"><button data-page="home">Home</button><button class="active" data-page="chat">Chat</button><button data-page="friends">Friends</button><button data-page="games">Chess</button><button data-page="admin" id="adminNav" class="hidden">Server Settings</button></nav>
  <div class="head-actions"><span class="account-chip" id="accountName"></span><button class="btn btn-secondary btn-small hidden" id="logoutBtn" onclick="logout()">Sign out</button><button class="btn btn-primary btn-small" id="loginBtn" onclick="openAuth()">Sign in</button></div>
 </header>
 <div class="music-player hidden" aria-hidden="true"><audio id="communitySong" preload="none"></audio><button id="musicToggle" type="button">▶</button><input id="musicVolume" type="range" min="0" max="1" step=".01" value=".35"><button id="musicUploadBtn" type="button">＋ Add music</button><input id="musicUploadInput" type="file" accept="audio/*"></div>
