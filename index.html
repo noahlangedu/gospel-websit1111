@@ -677,6 +677,91 @@ body{background:#111212!important;color:#ededeb;font-family:Inter,ui-sans-serif,
 .home-credits-art{border:1px solid #303332;border-radius:8px;box-shadow:none}
 @media(max-width:900px){.discord-shell{grid-template-columns:205px minmax(0,1fr);padding:12px}.server-topbar{gap:16px;padding:0 16px}.server-topbar .nav{gap:2px}.server-topbar .nav button{padding:9px 10px}}
 @media(max-width:650px){.server-topbar{height:auto;min-height:62px;flex-wrap:wrap;padding:9px 12px;gap:8px}.server-topbar .brand{flex:1}.server-topbar .nav{order:3;flex-basis:100%;overflow-x:auto}.server-topbar .nav button{white-space:nowrap}.shell{height:calc(100dvh - 106px)}.discord-shell{display:flex;flex-direction:column;padding:8px;gap:8px}.channel-sidebar{border-radius:7px;max-height:170px;flex:0 0 auto}.server-name-row{height:44px;flex-basis:44px}.server-scroll{padding:7px 9px;max-height:105px;overflow:auto}.channel-section-title{padding:4px 8px}.channel-button{display:inline-flex;width:auto;margin:2px}.dm-section-title{margin-top:7px}.user-panel{display:none}.channel-main{border:1px solid #303332;border-radius:7px;flex:1}.channel-header{height:auto;min-height:62px;flex-basis:auto;padding:10px}.channel-title-wrap p{max-width:180px}.channel-tools .search{display:none}.chatbox{padding:12px}.composer-wrap{padding:9px}.friends-page{padding:24px 14px}.friends-grid{grid-template-columns:1fr}}
+
+/* PILLCORE motion system — refined interactive details */
+:root{--pc-red:#a95b62;--pc-red-soft:#6f3d42;--pc-ease:cubic-bezier(.2,.75,.25,1)}
+html{scroll-behavior:smooth}
+body{isolation:isolate}
+body:before{content:"";position:fixed;inset:-35%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 22%,#71363a18,transparent 34%),radial-gradient(ellipse at 82% 76%,#71363a12,transparent 32%);animation:pc-ambient 24s ease-in-out infinite alternate}
+@keyframes pc-ambient{0%{transform:translate3d(-1.5%,0,0) scale(1)}100%{transform:translate3d(1.5%,-1%,0) scale(1.06)}}
+@keyframes pc-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pc-message{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pc-pulse{0%,100%{box-shadow:0 0 0 0 #a95b6200}50%{box-shadow:0 0 0 4px #a95b6215}}
+@keyframes pc-shine{0%{transform:translateX(-130%)}100%{transform:translateX(150%)}}
+.page.active{animation:pc-enter .36s var(--pc-ease) both}
+.page.active .page-top,.page.active .friends-header,.page.active .home-credits-wrap{animation:pc-enter .48s var(--pc-ease) both}
+.page.active .panel,.page.active .chess-intro-strip,.page.active .chess-extra>div,.page.active .tag-info-card,.page.active .shop-stat,.page.active .home-detail{animation:pc-enter .48s var(--pc-ease) both}
+.page.active .panel:nth-of-type(2),.page.active .chess-extra>div:nth-child(2){animation-delay:.045s}
+.page.active .panel:nth-of-type(3){animation-delay:.09s}
+.page.active .panel:nth-of-type(4){animation-delay:.13s}
+.server-topbar{position:relative;z-index:5}
+.server-topbar:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#a95b6277 24%,#a95b62 50%,#a95b6277 76%,transparent);opacity:.65;pointer-events:none}
+.brandmark{transition:transform .25s var(--pc-ease),border-color .25s,background .25s!important}
+.brand:hover .brandmark{transform:rotate(-5deg) scale(1.07);border-color:#a95b62!important;background:#332426!important}
+.server-topbar .nav button{position:relative;overflow:hidden;transition:color .2s,background .2s,transform .2s!important}
+.server-topbar .nav button:hover{transform:translateY(-1px)}
+.server-topbar .nav button:after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:1px;background:#bd777d;transform:scaleX(0);transform-origin:left;transition:transform .22s var(--pc-ease)}
+.server-topbar .nav button:hover:after,.server-topbar .nav button.active:after{transform:scaleX(1)}
+button,.btn,.icon-button,.channel-button,.sidebar-link,.friend-row,.member,.tag-player-chip,.tag-color-option,.shop-stat,.feature,.file-row,.support-card,.chess-social-card,.tag-info-card{transition:transform .2s var(--pc-ease),border-color .2s,background-color .2s,box-shadow .2s,color .2s}
+button:not(:disabled):hover,.btn:not(:disabled):hover{filter:brightness(1.08)}
+button:not(:disabled):active,.btn:not(:disabled):active{transform:translateY(1px) scale(.985)}
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary:after,.send-button:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,#ffffff22 48%,transparent 70%);transform:translateX(-130%)}
+.btn-primary:hover:after,.send-button:hover:after{animation:pc-shine .7s ease}
+.panel,.feature,.file-row,.support-card,.home-detail,.chess-intro-strip,.chess-extra>div,.tag-info-card,.tag-panel,.shop-stat,.tag-wallet,.tag-shop{transition:transform .22s var(--pc-ease),border-color .22s,box-shadow .22s,background-color .22s}
+.panel:hover,.feature:hover,.file-row:hover,.support-card:hover,.home-detail:hover,.chess-extra>div:hover,.tag-info-card:hover,.shop-stat:hover{transform:translateY(-2px);border-color:#555b56;box-shadow:0 10px 28px #0002}
+.channel-sidebar,.channel-main{transition:border-color .25s,box-shadow .25s}
+.channel-sidebar:hover,.channel-main:hover{border-color:#414744}
+.channel-button{transition:padding-left .18s var(--pc-ease),background .18s,color .18s}
+.channel-button:hover{padding-left:15px}
+.channel-button.active{animation:pc-pulse 2.8s ease-in-out infinite}
+.channel-hash{transition:transform .2s,background .2s,border-color .2s}
+.channel-title-wrap:hover .channel-hash{transform:rotate(-7deg);border-color:#a95b62;background:#302426}
+.chatbox .message{animation:pc-message .28s var(--pc-ease) both;transition:background .18s,padding .18s}
+.chatbox .message:hover{background:#ffffff06;padding-left:8px;padding-right:8px}
+.message .uname{transition:color .18s}
+.message:hover .uname{color:#f0c3c6}
+.composer{transition:border-color .2s,box-shadow .2s,background .2s}
+.composer:focus-within{border-color:#a95b62;box-shadow:0 0 0 3px #a95b621c,0 8px 25px #0002}
+.send-button{position:relative;overflow:hidden;transition:transform .2s,background .2s,box-shadow .2s}
+.send-button:hover{box-shadow:0 4px 14px #a95b6244;transform:translateY(-1px)}
+.upload-file-btn{transition:background .2s,border-color .2s,color .2s,transform .2s}
+.upload-file-btn:hover{transform:translateY(-1px)}
+.friend-row,.member,.tag-player-chip{transition:background .18s,border-color .18s,transform .18s}
+.friend-row:hover,.member:hover,.tag-player-chip:hover{transform:translateX(3px)}
+.avatar,.chess-avatar{transition:transform .22s,box-shadow .22s}
+.avatar:hover,.chess-avatar:hover{transform:scale(1.07);box-shadow:0 0 0 3px #a95b6222}
+.chess-board{box-shadow:0 10px 34px #0004;transition:box-shadow .25s}
+.chess-board:hover{box-shadow:0 14px 42px #0006,0 0 0 1px #a95b6230}
+.chess-square{transition:filter .14s,transform .14s,box-shadow .14s}
+.chess-square:hover{filter:brightness(1.14);transform:scale(.97);box-shadow:inset 0 0 0 2px #a95b62}
+.chess-square:focus-visible{outline:2px solid #c17b80;outline-offset:-3px}
+.chess-player{transition:border-color .2s,background .2s,box-shadow .2s}
+.chess-player.turn-active{box-shadow:inset 3px 0 #a95b62,0 0 20px #a95b620d}
+.chess-clock{transition:color .2s}
+.chess-clock.clock-low{animation:pc-pulse 1.3s ease-in-out infinite}
+.tag-arena-wrap{border-radius:10px;overflow:hidden;box-shadow:0 12px 34px #0004;transition:box-shadow .25s}
+.tag-arena-wrap:hover{box-shadow:0 16px 42px #0006,0 0 0 1px #a95b6240}
+.tag-color-option{transition:transform .18s,border-color .18s,box-shadow .18s}
+.tag-color-option:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 7px 18px #0004}
+.tag-color-option.equipped{animation:pc-pulse 2.5s infinite}
+.tag-event{animation:pc-enter .25s var(--pc-ease) both}
+.shop-main,.shop-summary,.shop-stat,.mini-game-panel,.memory-board{transition:border-color .2s,box-shadow .2s,transform .2s}
+.memory-card,.reaction-pad{transition:transform .18s,filter .18s,box-shadow .18s}
+.memory-card:hover,.reaction-pad:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.auth-card,.dialog-card{animation:pc-enter .28s var(--pc-ease) both;box-shadow:0 24px 70px #0008}
+.tabs button{transition:background .18s,color .18s,border-color .18s}
+.auth-submit{transition:transform .18s,filter .18s,box-shadow .18s}
+.auth-submit:hover{box-shadow:0 5px 18px #a95b6233}
+.toast{animation:pc-enter .22s var(--pc-ease) both}
+#toast{filter:drop-shadow(0 8px 20px #0005)}
+input,textarea,select{transition:border-color .18s,box-shadow .18s,background .18s}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px #a95b6218}
+a{transition:color .18s}
+a:hover{color:#d8a0a4}
+:focus-visible{outline:2px solid #bd777d;outline-offset:3px}
+@media(hover:none){.panel:hover,.feature:hover,.file-row:hover,.support-card:hover{transform:none;box-shadow:none}.channel-button:hover{padding-left:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
