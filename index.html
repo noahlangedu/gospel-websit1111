@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101b16">
-<meta name="description" content="PILLCORE — a community server for chat, friends, and chess.">
-<title>PILLCORE | Community Server</title>
+<meta name="theme-color" content="#080f1b">
+<meta name="description" content="C.O.G. — Children Of God. A Christ-centered community for prayer, Scripture, and fellowship.">
+<title>C.O.G. | Children Of God</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -762,9 +762,112 @@ a:hover{color:#d8a0a4}
 :focus-visible{outline:2px solid #bd777d;outline-offset:3px}
 @media(hover:none){.panel:hover,.feature:hover,.file-row:hover,.support-card:hover{transform:none;box-shadow:none}.channel-button:hover{padding-left:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* C.O.G. — Children Of God */
+:root{--cog-bg:#080f1b;--cog-panel:#101b2b;--cog-panel2:#142238;--cog-line:#26364c;--cog-text:#f3f5f8;--cog-muted:#a5b2c4;--cog-gold:#d5b777;--cog-blue:#8eafd8}
+body.cog-mode>header,body.cog-mode>main,body.cog-mode>footer,body.cog-mode>.music-player{display:none!important}
+#cogApp{position:fixed;inset:0;z-index:40;display:grid;grid-template-columns:260px minmax(0,1fr);background:radial-gradient(ellipse at 70% -20%,#233a5a55,transparent 40%),var(--cog-bg);color:var(--cog-text);font:14px 'DM Sans',sans-serif;overflow:hidden}
+#cogApp *{box-sizing:border-box}
+.cog-sidebar{display:flex;flex-direction:column;min-height:0;padding:24px 16px;border-right:1px solid var(--cog-line);background:#0b1422}
+.cog-brand{display:flex;align-items:center;gap:12px;padding:4px 10px 24px;border-bottom:1px solid var(--cog-line);color:inherit;text-decoration:none}
+.cog-cross{width:42px;height:42px;display:grid;place-items:center;border:1px solid #806d48;border-radius:13px;background:#29291f;color:var(--cog-gold);font:24px Georgia}
+.cog-brand b{display:block;font:800 18px Manrope;letter-spacing:2px}.cog-brand small{display:block;margin-top:3px;color:var(--cog-muted);font-size:10px;letter-spacing:2px}
+.cog-nav{display:grid;gap:5px;padding-top:20px;overflow:auto}.cog-nav-label{padding:14px 10px 6px;color:#78899f;font-size:9px;font-weight:900;letter-spacing:1.8px}
+.cog-nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#b5c1d1;text-align:left;font-weight:600;cursor:pointer;transition:.2s}
+.cog-nav button:hover{background:#16243a;color:#fff;transform:translateX(2px)}
+.cog-nav button.active{border-color:#344965;background:#1a2b43;color:#f2dcae}
+.cog-nav .cog-ico{width:20px;text-align:center;color:var(--cog-gold);font-size:16px}
+.cog-sidebar-foot{margin-top:auto;padding:16px 10px 0;border-top:1px solid var(--cog-line);color:#7f8da0;font-size:10px;line-height:1.6}
+.cog-main{min-width:0;min-height:0;display:flex;flex-direction:column;overflow:auto}
+.cog-topbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 30px;border-bottom:1px solid #26364c;background:#0b1422eF;backdrop-filter:blur(16px)}
+.cog-topbar-title{font:700 13px Manrope;letter-spacing:.4px}.cog-user{display:flex;align-items:center;gap:10px;color:var(--cog-muted);font-size:12px}
+.cog-content{width:min(1100px,100%);margin:0 auto;padding:34px 32px 70px}
+.cog-page{display:none;animation:cogEnter .35s ease both}.cog-page.active{display:block}
+@keyframes cogEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.cog-eyebrow{color:var(--cog-gold);font-size:10px;font-weight:900;letter-spacing:2.2px;text-transform:uppercase}
+.cog-hero{position:relative;overflow:hidden;padding:56px;border:1px solid #46546a;border-radius:20px;background:linear-gradient(115deg,#1b2d46,#142238 65%,#202a36);box-shadow:0 25px 70px #0004}
+.cog-hero:after{content:'✝';position:absolute;right:8%;top:50%;transform:translateY(-50%);font:220px Georgia;color:#d5b77710}
+.cog-hero h1{position:relative;z-index:1;max-width:650px;margin:15px 0;font:800 clamp(34px,5vw,58px)/1.08 Manrope;letter-spacing:-1.8px}
+.cog-hero h1 span{color:var(--cog-gold)}.cog-hero p{position:relative;z-index:1;max-width:620px;color:#c1ccda;font-size:15px;line-height:1.8}
+.cog-actions{position:relative;z-index:1;display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.cog-btn{padding:11px 16px;border:1px solid #425675;border-radius:8px;background:#1a2a40;color:#edf3fb;font-weight:700;cursor:pointer;transition:.2s}
+.cog-btn:hover{transform:translateY(-2px);border-color:var(--cog-gold);background:#243954}
+.cog-btn.primary{border-color:#b99d66;background:#b99d66;color:#101827}.cog-btn.primary:hover{background:#d5bd8b}
+.cog-section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:30px 0 15px}.cog-section-head h2,.cog-page-title{margin:0;font:800 24px Manrope}.cog-section-head p,.cog-page-intro{margin:7px 0 0;color:var(--cog-muted);line-height:1.7}
+.cog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.cog-card,.cog-panel{border:1px solid var(--cog-line);border-radius:13px;background:linear-gradient(145deg,#142238,#101a29)}
+.cog-card{padding:20px;cursor:pointer;transition:.2s}.cog-card:hover{transform:translateY(-3px);border-color:#7b6b4d}
+.cog-card-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid #4d4a3c;border-radius:11px;background:#282a2a;color:var(--cog-gold);font-size:18px}
+.cog-card h3{margin:15px 0 7px;font:700 15px Manrope}.cog-card p{margin:0;color:var(--cog-muted);font-size:12px;line-height:1.7}
+.cog-verse{margin-top:15px;padding:20px 22px;border-left:3px solid var(--cog-gold);border-radius:0 10px 10px 0;background:#121f31}
+.cog-verse blockquote{margin:0;color:#e8edf4;font:italic 17px/1.7 Georgia,serif}.cog-verse small{display:block;margin-top:10px;color:var(--cog-gold);font-size:10px;font-weight:800;letter-spacing:1.4px}
+.cog-panel{padding:18px}.cog-chat-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:14px;margin-top:20px}
+.cog-chat-feed{height:min(56vh,570px);min-height:300px;overflow:auto;padding:8px 15px;border:1px solid #26364c;border-radius:10px;background:#0a1421}
+.cog-msg{padding:13px 3px;border-bottom:1px solid #1e2d40;overflow-wrap:anywhere}.cog-msg:last-child{border:0}
+.cog-msg-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}.cog-msg-name{color:#e0c58d;font-weight:800}.cog-msg-time{color:#75869b;font-size:10px}.cog-msg-body{white-space:pre-wrap;color:#dce4ee;line-height:1.7}
+.cog-compose{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
+.cog-input{width:100%;padding:12px;border:1px solid #2c4059;border-radius:8px;background:#0a1421;color:#f3f5f8;outline:none}.cog-input:focus{border-color:#b99d66;box-shadow:0 0 0 3px #b99d6618}
+.cog-note{margin:10px 0 0;color:#8797ab;font-size:10px;line-height:1.6}
+.cog-book-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:15px;margin-top:22px}
+.cog-book-list{max-height:70vh;overflow:auto;padding:8px;border:1px solid var(--cog-line);border-radius:11px;background:#0c1725}
+.cog-book-list button{display:block;width:100%;padding:9px 10px;border:0;border-radius:7px;background:transparent;color:#b9c5d4;text-align:left;font-size:12px;cursor:pointer}
+.cog-book-list button:hover,.cog-book-list button.active{background:#1c2e46;color:#f2dcae}
+.cog-bible-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.cog-chapter-select{max-width:120px}
+.cog-scripture{min-height:400px;padding:25px 28px;border:1px solid var(--cog-line);border-radius:11px;background:#111d2c}
+.cog-scripture h2{margin:0 0 18px;font:800 22px Manrope;color:#e9d4a6}
+.cog-scripture p{margin:0 0 13px;color:#e1e7ef;font:16px/1.9 Georgia,serif}
+.cog-scripture sup{margin-right:7px;color:var(--cog-gold);font:700 10px 'DM Sans'}
+.cog-status{padding:25px;text-align:center;color:var(--cog-muted)}
+.cog-mobile-menu{display:none}
+.cog-auth-hint{padding:12px 14px;border:1px solid #554b36;border-radius:9px;background:#26251e;color:#e8d8b6;font-size:12px;line-height:1.6}
+@media(max-width:900px){#cogApp{grid-template-columns:220px minmax(0,1fr)}.cog-content{padding:25px 20px 55px}.cog-hero{padding:38px 30px}.cog-grid{grid-template-columns:1fr 1fr}.cog-chat-layout{grid-template-columns:1fr}.cog-chat-layout>.cog-panel:last-child{order:-1}}
+@media(max-width:650px){#cogApp{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.cog-sidebar{padding:10px 12px 8px;border-right:0;border-bottom:1px solid var(--cog-line)}.cog-brand{padding:0 4px 9px;border:0}.cog-cross{width:34px;height:34px;font-size:20px}.cog-brand b{font-size:15px}.cog-brand small{font-size:8px}.cog-nav{display:flex;gap:5px;padding:0 0 3px;overflow-x:auto}.cog-nav-label{display:none}.cog-nav button{width:auto;flex:0 0 auto;padding:8px 10px;font-size:11px}.cog-nav .cog-ico{width:auto}.cog-sidebar-foot{display:none}.cog-topbar{padding:10px 14px}.cog-content{padding:20px 13px 50px}.cog-hero{padding:30px 22px}.cog-hero h1{font-size:36px}.cog-hero:after{right:-20px;font-size:130px}.cog-grid{grid-template-columns:1fr}.cog-book-layout{grid-template-columns:1fr}.cog-book-list{max-height:180px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.cog-scripture{padding:18px 15px}.cog-compose{grid-template-columns:1fr}.cog-compose .cog-btn{width:100%}.cog-user{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#cogApp *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
+<div id="cogApp" aria-label="C.O.G. Children Of God">
+ <aside class="cog-sidebar">
+  <a class="cog-brand" href="#" onclick="cogShow('home');return false"><span class="cog-cross">✝</span><span><b>C.O.G.</b><small>CHILDREN OF GOD</small></span></a>
+  <nav class="cog-nav">
+   <div class="cog-nav-label">WALK WITH CHRIST</div>
+   <button class="active" data-cog-page="home" onclick="cogShow('home')"><span class="cog-ico">⌂</span> Home</button>
+   <button data-cog-page="bible" onclick="cogShow('bible')"><span class="cog-ico">▤</span> Holy Bible · KJV</button>
+   <button data-cog-page="study" onclick="cogShow('study')"><span class="cog-ico">✧</span> Bible Study</button>
+   <div class="cog-nav-label">PRAYER & FELLOWSHIP</div>
+   <button data-cog-page="prayer" onclick="cogShow('prayer')"><span class="cog-ico">♡</span> Prayer Wall</button>
+   <button data-cog-page="confession" onclick="cogShow('confession')"><span class="cog-ico">✝</span> Confession & Repentance</button>
+   <button data-cog-page="community" onclick="cogShow('community')"><span class="cog-ico">☷</span> Christian Fellowship</button>
+   <button data-cog-page="testimonies" onclick="cogShow('testimonies')"><span class="cog-ico">✦</span> Testimonies</button>
+   <button data-cog-page="worship" onclick="cogShow('worship')"><span class="cog-ico">♫</span> Praise & Worship</button>
+  </nav>
+  <div class="cog-sidebar-foot">“For we walk by faith, not by sight.”<br>2 Corinthians 5:7 · KJV</div>
+ </aside>
+ <section class="cog-main">
+  <header class="cog-topbar"><div class="cog-topbar-title" id="cogTopTitle">WELCOME TO C.O.G.</div><div class="cog-user"><span id="cogAccountLabel">Browsing as guest</span><button class="cog-btn" id="cogAuthButton" onclick="openAuth()">Sign in</button></div></header>
+  <div class="cog-content">
+   <section class="cog-page active" id="cog-page-home">
+    <div class="cog-hero"><div class="cog-eyebrow">CHILDREN OF GOD</div><h1>One faith.<br>One body.<br><span>One Lord.</span></h1><p>A Christ-centered place to pray together, study the Word, share testimonies, and encourage one another in the love of Jesus Christ.</p><div class="cog-actions"><button class="cog-btn primary" onclick="cogShow('bible')">Read the KJV Bible</button><button class="cog-btn" onclick="cogShow('prayer')">Visit the Prayer Wall</button></div></div>
+    <div class="cog-section-head"><div><h2>Grow in faith</h2><p>Make room for Scripture, prayer, worship, and fellowship.</p></div></div>
+    <div class="cog-grid">
+     <article class="cog-card" onclick="cogShow('bible')"><div class="cog-card-icon">▤</div><h3>The Holy Bible</h3><p>Read all 66 books of the King James Version, chapter by chapter.</p></article>
+     <article class="cog-card" onclick="cogShow('prayer')"><div class="cog-card-icon">♡</div><h3>Prayer Wall</h3><p>Share prayer requests and lift up others in prayer.</p></article>
+     <article class="cog-card" onclick="cogShow('confession')"><div class="cog-card-icon">✝</div><h3>Confession & Repentance</h3><p>Reflect, seek forgiveness, and encourage one another toward Christ.</p></article>
+    </div>
+    <div class="cog-verse"><blockquote>“For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.”</blockquote><small>JOHN 3:16 · KING JAMES VERSION</small></div>
+   </section>
+   <section class="cog-page" id="cog-page-bible"><div class="cog-eyebrow">THE HOLY SCRIPTURES</div><h1 class="cog-page-title">King James Version</h1><p class="cog-page-intro">The complete 66-book Bible. Choose a book and chapter to begin reading.</p><div class="cog-book-layout"><div class="cog-book-list" id="cogBookList"><div class="cog-status">Loading the books of the Bible…</div></div><div><div class="cog-bible-tools"><select class="cog-input cog-chapter-select" id="cogChapterSelect" aria-label="Chapter" onchange="cogLoadChapter()"><option>Chapter</option></select><input class="cog-input" id="cogVerseSearch" placeholder="Find a verse (e.g. John 3:16)" style="max-width:260px"><button class="cog-btn" onclick="cogSearchVerse()">Search</button></div><article class="cog-scripture" id="cogScripture"><div class="cog-status">Choose a book to read.</div></article></div></div></section>
+   <section class="cog-page" id="cog-page-study"><div class="cog-eyebrow">GROW IN THE WORD</div><h1 class="cog-page-title">Bible Study</h1><p class="cog-page-intro">Take time to read Scripture in context, reflect on its meaning, and put Christ's teachings into practice.</p><div class="cog-grid" style="margin-top:22px"><article class="cog-card" onclick="cogOpenReference('John 1')"><div class="cog-card-icon">01</div><h3>Who is Jesus?</h3><p>Begin with the Gospel of John and explore the life and identity of Christ.</p></article><article class="cog-card" onclick="cogOpenReference('Matthew 5')"><div class="cog-card-icon">02</div><h3>The Sermon on the Mount</h3><p>Read Jesus' teaching on humility, mercy, prayer, and love.</p></article><article class="cog-card" onclick="cogOpenReference('Romans 8')"><div class="cog-card-icon">03</div><h3>Life in the Spirit</h3><p>Study hope, grace, and life in Christ in Romans 8.</p></article></div><div class="cog-panel" style="margin-top:15px"><h3>Study reminder</h3><p class="cog-page-intro">Read the passage, note what it says about God, consider what it meant to its first readers, and reflect on how to live it out. Ask questions freely and compare Scripture with Scripture.</p><button class="cog-btn primary" onclick="cogShow('bible')">Open the KJV Bible</button></div></section>
+   <section class="cog-page" id="cog-page-prayer"><div class="cog-eyebrow">PRAY FOR ONE ANOTHER</div><h1 class="cog-page-title">Prayer Wall</h1><p class="cog-page-intro">Share a request, pray for someone, and encourage one another with kindness.</p><div class="cog-chat-layout"><div class="cog-panel"><div class="cog-chat-feed" id="cogPrayerFeed"><div class="cog-status">Loading prayer requests…</div></div><div class="cog-compose"><textarea class="cog-input" id="cogPrayerInput" rows="2" maxlength="1200" placeholder="Share a prayer request or encouragement…"></textarea><button class="cog-btn primary" onclick="cogSend('prayer')">Post request</button></div><div class="cog-note">Please share only what you are comfortable making visible to the community.</div></div><aside class="cog-panel"><h3>Pray with compassion</h3><p class="cog-page-intro">“Pray one for another, that ye may be healed.” — James 5:16 (KJV)</p><p class="cog-note">Be respectful. Do not pressure anyone to share personal details or promise outcomes on God's behalf.</p></aside></div></section>
+   <section class="cog-page" id="cog-page-confession"><div class="cog-eyebrow">GRACE · REPENTANCE · NEW LIFE</div><h1 class="cog-page-title">Confession & Repentance</h1><p class="cog-page-intro">A place for honest reflection, encouragement, and turning toward God.</p><div class="cog-verse"><blockquote>“If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.”</blockquote><small>1 JOHN 1:9 · KJV</small></div><div class="cog-chat-layout"><div class="cog-panel"><div class="cog-chat-feed" id="cogConfessionFeed"><div class="cog-status">Loading messages…</div></div><div class="cog-compose"><textarea class="cog-input" id="cogConfessionInput" rows="2" maxlength="1200" placeholder="Share a reflection or ask for encouragement…"></textarea><button class="cog-btn primary" onclick="cogSend('confession')">Share</button></div><label class="cog-note" style="display:flex;align-items:center;gap:8px;margin-top:12px"><input type="checkbox" id="cogAnonymous"> Display my post as Anonymous</label><div class="cog-note">Anonymous hides your display name from other members, but the post remains linked to your account and may be visible to site administrators. This is a public peer-support space, not private or sacramental confession. Never post passwords, addresses, or identifying details.</div></div><aside class="cog-panel"><h3>Grace, not shame</h3><p class="cog-page-intro">Members can encourage one another with Scripture, humility, and kindness. No one here can grant absolution or replace pastoral guidance.</p></aside></div></section>
+   <section class="cog-page" id="cog-page-community"><div class="cog-eyebrow">FELLOWSHIP</div><h1 class="cog-page-title">Christian Fellowship</h1><p class="cog-page-intro">Talk about faith, Scripture, daily life, and following Jesus together.</p><div class="cog-panel" style="margin-top:20px"><div class="cog-chat-feed" id="cogCommunityFeed"><div class="cog-status">Loading community messages…</div></div><div class="cog-compose"><textarea class="cog-input" id="cogCommunityInput" rows="2" maxlength="1200" placeholder="Write a message…"></textarea><button class="cog-btn primary" onclick="cogSend('community')">Send</button></div></div></section>
+   <section class="cog-page" id="cog-page-testimonies"><div class="cog-eyebrow">GOD AT WORK</div><h1 class="cog-page-title">Testimonies</h1><p class="cog-page-intro">Share a story of faith, gratitude, answered prayer, or a lesson learned while walking with Christ.</p><div class="cog-panel" style="margin-top:20px"><div class="cog-chat-feed" id="cogTestimonyFeed"><div class="cog-status">Loading testimonies…</div></div><div class="cog-compose"><textarea class="cog-input" id="cogTestimonyInput" rows="2" maxlength="1200" placeholder="Share your testimony…"></textarea><button class="cog-btn primary" onclick="cogSend('testimonies')">Share testimony</button></div></div></section>
+   <section class="cog-page" id="cog-page-worship"><div class="cog-eyebrow">PRAISE THE LORD</div><h1 class="cog-page-title">Praise & Worship</h1><p class="cog-page-intro">A space to reflect on worship, hymns, and songs of praise.</p><div class="cog-grid" style="margin-top:22px"><article class="cog-card"><div class="cog-card-icon">♫</div><h3>Hymns & Psalms</h3><p>Share hymn recommendations and discuss the words that encourage your faith.</p></article><article class="cog-card"><div class="cog-card-icon">♪</div><h3>Worship reflections</h3><p>Share what worship means to you and how it points your heart toward God.</p></article></div><p class="cog-note">Music playback is not enabled yet. This section is ready for worship discussions and recommendations.</p></section>
+  </div>
+ </section>
+</div>
+
 <div class="topline"></div>
 
 <header class="server-topbar">
@@ -1326,6 +1429,31 @@ function initMiniArcade(){document.getElementById("reactionPad").addEventListene
 })();
 
 boot();
+</script>
+<script>
+
+// C.O.G. application layer — reuses the existing Supabase project and member accounts.
+document.body.classList.add('cog-mode');
+document.title='C.O.G. | Children Of God';
+let cogBooks=[],cogCurrentBook=null,cogCurrentChapter=1,cogCurrentPage='home',cogRoomChannels={};
+const cogPages={home:'WELCOME TO C.O.G.',bible:'HOLY BIBLE · KING JAMES VERSION',study:'BIBLE STUDY',prayer:'PRAYER WALL',confession:'CONFESSION & REPENTANCE',community:'CHRISTIAN FELLOWSHIP',testimonies:'TESTIMONIES',worship:'PRAISE & WORSHIP'};
+function cogShow(page){cogCurrentPage=page;document.querySelectorAll('.cog-page').forEach(p=>p.classList.toggle('active',p.id==='cog-page-'+page));document.querySelectorAll('[data-cog-page]').forEach(b=>b.classList.toggle('active',b.dataset.cogPage===page));document.getElementById('cogTopTitle').textContent=cogPages[page]||'C.O.G.';if(page==='bible'&&!cogBooks.length)cogLoadBooks();if(['prayer','confession','community','testimonies'].includes(page))cogLoadRoom(page);window.scrollTo({top:0,behavior:'smooth'})}
+function cogEsc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function cogToast(message){if(typeof toast==='function')toast(message,true);else alert(message)}
+async function cogSyncAuth(){try{const {data:{session}}=await db.auth.getSession();const user=session?.user||null;const label=document.getElementById('cogAccountLabel'),button=document.getElementById('cogAuthButton');if(user){let name=user.user_metadata?.username||user.email||'Signed in';const {data}=await db.from('member_profiles').select('gamertag').eq('user_id',user.id).maybeSingle();if(data?.gamertag)name=data.gamertag;label.textContent=name;button.textContent='Sign out';button.onclick=async()=>{await logout();cogSyncAuth()}}else{label.textContent='Browsing as guest';button.textContent='Sign in';button.onclick=()=>openAuth()}if(['prayer','confession','community','testimonies'].includes(cogCurrentPage))cogLoadRoom(cogCurrentPage)}catch(e){console.warn('C.O.G. account status:',e)}}
+async function cogLoadBooks(){const box=document.getElementById('cogBookList');box.innerHTML='<div class="cog-status">Loading books…</div>';try{const res=await fetch('https://bible-api.com/data/kjv');if(!res.ok)throw new Error('Bible catalogue unavailable');const data=await res.json();cogBooks=data.books||[];if(!cogBooks.length)throw new Error('No books were returned');box.replaceChildren();cogBooks.forEach((book,index)=>{const b=document.createElement('button');b.textContent=book.name;b.onclick=()=>cogSelectBook(book,b);if(index===0)b.classList.add('active');box.append(b)});await cogSelectBook(cogBooks[0],box.firstElementChild)}catch(e){box.innerHTML='<div class="cog-status">Could not load the KJV book list. Please try again later.</div>';console.error(e)}}
+async function cogSelectBook(book,button){cogCurrentBook=book;document.querySelectorAll('#cogBookList button').forEach(b=>b.classList.toggle('active',b===button));const select=document.getElementById('cogChapterSelect');select.innerHTML='<option>Loading…</option>';document.getElementById('cogScripture').innerHTML='<div class="cog-status">Loading '+cogEsc(book.name)+'…</div>';try{const res=await fetch('https://bible-api.com/data/kjv/'+encodeURIComponent(book.id));if(!res.ok)throw new Error('Chapter list unavailable');const data=await res.json();let chapters=data.chapters||[];if(typeof chapters==='number')chapters=Array.from({length:chapters},(_,i)=>({chapter:i+1}));if(chapters.length&&typeof chapters[0]==='number')chapters=chapters.map(n=>({chapter:n}));select.innerHTML=chapters.map(c=>'<option value="'+(c.chapter||c)+'">'+(c.chapter||c)+'</option>').join('');cogCurrentChapter=1;select.value='1';await cogLoadChapter()}catch(e){document.getElementById('cogScripture').innerHTML='<div class="cog-status">Could not load chapters for this book. Try another book or refresh.</div>';console.error(e)}}
+async function cogLoadChapter(){if(!cogCurrentBook)return;const select=document.getElementById('cogChapterSelect');const chapter=Number(select.value)||1;cogCurrentChapter=chapter;const box=document.getElementById('cogScripture');box.innerHTML='<div class="cog-status">Loading Scripture…</div>';try{const res=await fetch('https://bible-api.com/data/kjv/'+encodeURIComponent(cogCurrentBook.id)+'/'+chapter);if(!res.ok)throw new Error('Chapter unavailable');const data=await res.json();box.innerHTML='<h2>'+cogEsc(cogCurrentBook.name)+' '+chapter+'</h2>'+(data.verses||[]).map(v=>'<p><sup>'+v.verse+'</sup>'+cogEsc(String(v.text||'').replace(/\s+/g,' ').trim())+'</p>').join('')||'<div class="cog-status">No verses returned.</div>'}catch(e){box.innerHTML='<div class="cog-status">This chapter could not be loaded. Please try again.</div>';console.error(e)}}
+async function cogSearchVerse(){const q=document.getElementById('cogVerseSearch').value.trim();if(!q)return;const box=document.getElementById('cogScripture');box.innerHTML='<div class="cog-status">Searching Scripture…</div>';try{const res=await fetch('https://bible-api.com/'+encodeURIComponent(q)+'?translation=kjv');if(!res.ok)throw new Error('Reference not found');const data=await res.json();box.innerHTML='<h2>'+cogEsc(data.reference||q)+' · KJV</h2>'+(data.verses||[]).map(v=>'<p><sup>'+v.verse+'</sup>'+cogEsc(String(v.text||'').replace(/\s+/g,' ').trim())+'</p>').join('')}catch(e){box.innerHTML='<div class="cog-status">Could not find that reference. Try a format such as John 3:16.</div>'}}
+function cogOpenReference(ref){cogShow('bible');document.getElementById('cogVerseSearch').value=ref;cogSearchVerse()}
+const cogRoomMap={prayer:'cog_prayer',confession:'cog_confession',community:'general',testimonies:'cog_testimonies'};
+const cogFeedMap={prayer:'cogPrayerFeed',confession:'cogConfessionFeed',community:'cogCommunityFeed',testimonies:'cogTestimonyFeed'};
+const cogInputMap={prayer:'cogPrayerInput',confession:'cogConfessionInput',community:'cogCommunityInput',testimonies:'cogTestimonyInput'};
+async function cogLoadRoom(kind){const box=document.getElementById(cogFeedMap[kind]);if(!box)return;box.innerHTML='<div class="cog-status">Loading messages…</div>';try{const room=cogRoomMap[kind];const {data,error}=await db.from('chat_messages').select('id,user_id,room,body,created_at,is_hidden').eq('room',room).eq('is_hidden',false).order('created_at',{ascending:true}).limit(100);if(error)throw error;const ids=[...new Set((data||[]).map(m=>m.user_id))];let names={};if(ids.length){const {data:profiles}=await db.from('member_profiles').select('user_id,gamertag').in('user_id',ids);(profiles||[]).forEach(p=>names[p.user_id]=p.gamertag)}box.replaceChildren();if(!data?.length){box.innerHTML='<div class="cog-status">No posts yet. You can start the conversation.</div>';return}data.forEach(m=>{const raw=String(m.body||'');const anonymous=raw.startsWith('[C.O.G. ANONYMOUS] ');const body=anonymous?raw.slice(19):raw;const article=document.createElement('article');article.className='cog-msg';const head=document.createElement('div');head.className='cog-msg-head';const name=document.createElement('span');name.className='cog-msg-name';name.textContent=anonymous?'Anonymous':(names[m.user_id]||'Member');const time=document.createElement('span');time.className='cog-msg-time';time.textContent=new Date(m.created_at).toLocaleString();head.append(name,time);const text=document.createElement('div');text.className='cog-msg-body';text.textContent=body;article.append(head,text);box.append(article)});box.scrollTop=box.scrollHeight}catch(e){box.innerHTML='<div class="cog-status">Could not load this feed. '+cogEsc(e.message)+'</div>';console.error(e)}}
+async function cogSend(kind){const input=document.getElementById(cogInputMap[kind]);const body=input.value.trim();if(!body)return;if(body.length>1200){cogToast('Please keep posts under 1,200 characters.');return}const {data:{session}}=await db.auth.getSession();if(!session){openAuth();return}let message=body;if(kind==='confession'&&document.getElementById('cogAnonymous').checked)message='[C.O.G. ANONYMOUS] '+body;try{const {error}=await db.from('chat_messages').insert({user_id:session.user.id,room:cogRoomMap[kind],body:message});if(error)throw error;input.value='';await cogLoadRoom(kind)}catch(e){cogToast('Could not post: '+e.message);console.error(e)}}
+document.addEventListener('DOMContentLoaded',()=>{cogShow('home');cogSyncAuth()});
+if(window.db?.auth){db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_IN'||event==='SIGNED_OUT')setTimeout(cogSyncAuth,100)})}
+
 </script>
 </body>
 </html>
