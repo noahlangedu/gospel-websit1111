@@ -996,6 +996,33 @@ body.cog-mode>header,body.cog-mode>main,body.cog-mode>footer,body.cog-mode>.musi
 @keyframes cogGospelPulse{50%{opacity:.35;box-shadow:0 0 2px #8fc69a}}
 @media(max-width:650px){.cog-gospel-guidelines{padding:14px}.cog-gospel-live{font-size:8px}.cog-gospel-panel .cog-chat-feed{max-height:50vh}}
 
+
+.cog-credits-art{position:relative;isolation:isolate;overflow:hidden;width:min(100%,940px);margin:10px auto 0;padding:38px clamp(18px,5vw,64px) 32px;border:1px solid #776747;border-radius:22px;text-align:center;background:radial-gradient(ellipse at 50% -5%,#f3d69b3d,transparent 33%),radial-gradient(ellipse at 50% 100%,#c18b3a20,transparent 38%),linear-gradient(145deg,#0a1930 0%,#122b4c 48%,#071426 100%);box-shadow:0 24px 75px #0005,inset 0 0 65px #b88c3a0b}
+.cog-credits-art:before,.cog-credits-art:after{position:absolute;z-index:-1;content:"";width:340px;height:340px;border:1px solid #c5a66b22;border-radius:50%;pointer-events:none}
+.cog-credits-art:before{top:-230px;left:calc(50% - 170px);box-shadow:0 0 0 18px #c5a66b08,0 0 0 42px #c5a66b06}
+.cog-credits-art:after{bottom:-285px;left:calc(50% - 170px);box-shadow:0 0 0 18px #c5a66b08,0 0 0 42px #c5a66b06}
+.cog-credits-cross{color:#f4d79b;font-size:39px;line-height:1.1;text-shadow:0 0 30px #e7bd70a6;animation:cogCreditsGlow 4s ease-in-out infinite}
+.cog-credits-kicker{margin-top:10px;color:#d8c69e;font-size:10px;font-weight:900;letter-spacing:5px}
+.cog-credits-art h1{margin:4px 0 0;color:#f6e8cb;font-family:Georgia,serif;font-size:clamp(43px,8vw,76px);font-weight:500;letter-spacing:5px;text-shadow:0 4px 28px #e6c27b45}
+.cog-credits-rule{display:flex;align-items:center;gap:13px;width:min(100%,520px);margin:15px auto 17px;color:#d8b879}
+.cog-credits-rule:before,.cog-credits-rule:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#b99556)}
+.cog-credits-rule:after{background:linear-gradient(90deg,#b99556,transparent)}
+.cog-credits-list{width:min(100%,530px);margin:auto}
+.cog-credits-row{display:grid;grid-template-columns:35px minmax(0,1fr) 18px minmax(100px,.8fr);align-items:center;gap:9px;padding:10px 5px;border-bottom:1px solid #ffffff12;text-align:left;transition:background .25s,transform .25s}
+.cog-credits-row:hover{transform:translateX(4px);background:#ffffff08}
+.cog-credits-symbol{color:#e5c47f;text-align:center;font-size:21px}
+.cog-credits-role{color:#e2e8f1;font-family:Georgia,serif;font-size:clamp(13px,2vw,17px)}
+.cog-credits-dash{color:#9e8a66;text-align:center}
+.cog-credits-row strong{color:#f0cf8d;font-family:Georgia,serif;font-size:clamp(14px,2vw,18px);font-weight:600}
+.cog-credits-rule-bottom{margin-top:22px;margin-bottom:12px}
+.cog-credits-thanks{margin:0;color:#f4d28e;font-family:"Segoe Script","Brush Script MT",cursive;font-size:clamp(27px,5vw,43px);line-height:1.3;text-shadow:0 0 22px #f2c97955}
+.cog-credits-verse{margin:17px 0 0;color:#e6d9bf;font-family:Georgia,serif;font-size:14px;font-style:italic}
+.cog-credits-verse small{display:inline-block;margin-top:6px;color:#c6b18a;font-size:11px;font-style:normal;letter-spacing:1px}
+.cog-credits-caption{margin:18px auto 0;color:#9caec3;text-align:center;font-size:11px;letter-spacing:.3px}
+@keyframes cogCreditsGlow{50%{text-shadow:0 0 42px #f4d79b;transform:translateY(-2px)}}
+@media(max-width:560px){.cog-credits-art{padding:29px 15px 25px;border-radius:16px}.cog-credits-kicker{font-size:8px;letter-spacing:3px}.cog-credits-row{grid-template-columns:25px minmax(0,1fr) 12px minmax(82px,.75fr);gap:5px}.cog-credits-role{font-size:12px}.cog-credits-row strong{font-size:13px}.cog-credits-symbol{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.cog-credits-cross{animation:none}.cog-credits-row{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1015,6 +1042,7 @@ body.cog-mode>header,body.cog-mode>main,body.cog-mode>footer,body.cog-mode>.musi
    <button class="cog-support-nav" data-cog-page="support" onclick="cogShow('support')"><span class="cog-ico">♡</span> You're Not Alone · Support</button>
    <button data-cog-page="testimonies" onclick="cogShow('testimonies')"><span class="cog-ico">✦</span> Testimonies</button>
    <button data-cog-page="worship" onclick="cogShow('worship')"><span class="cog-ico">♫</span> Praise & Worship</button>
+   <button data-cog-page="credits" onclick="cogShow('credits')"><span class="cog-ico">✧</span> Credits</button>
   </nav>
   <div class="cog-sidebar-foot">“For we walk by faith, not by sight.”<br>2 Corinthians 5:7 · KJV</div>
  </aside>
@@ -1051,6 +1079,25 @@ body.cog-mode>header,body.cog-mode>main,body.cog-mode>footer,body.cog-mode>.musi
    <section class="cog-page" id="cog-page-testimonies"><div class="cog-eyebrow">GOD AT WORK</div><h1 class="cog-page-title">Testimonies</h1><p class="cog-page-intro">Share a story of faith, gratitude, answered prayer, or a lesson learned while walking with Christ.</p><div class="cog-panel" style="margin-top:20px"><div class="cog-chat-feed" id="cogTestimonyFeed"><div class="cog-status">Loading testimonies…</div></div><div class="cog-compose"><textarea class="cog-input" id="cogTestimonyInput" rows="2" maxlength="1200" placeholder="Share your testimony…"></textarea><button class="cog-btn primary" onclick="cogSend('testimonies')">Share testimony</button></div></div></section>
    <section class="cog-page" id="cog-page-support"><div class="cog-support-page"><div class="cog-eyebrow">YOU ARE NOT ALONE</div><h1 class="cog-page-title">A free space to be heard.</h1><p class="cog-page-intro">Whatever you're carrying, you deserve kindness, patience, and understanding. You do not have to pretend everything is okay here. Share only what feels safe, take your time, and remember that asking for help is not weakness.</p><div class="cog-support-callout"><div class="cog-eyebrow">UNITED STATES · 24/7 CRISIS SUPPORT</div><h2>Call or text 988</h2><p>The 988 Suicide & Crisis Lifeline offers free, confidential support from trained crisis counselors for emotional distress, mental health or substance-use concerns, or when you simply need someone to talk to. You do not have to be suicidal to reach out.</p><div class="cog-support-links"><a href="tel:988">Call 988</a><a class="secondary" href="sms:988">Text 988</a><a class="secondary" href="https://988lifeline.org/" target="_blank" rel="noopener noreferrer">Chat online</a></div><p class="cog-support-footnote">The 988 service is for people in the United States and its territories. If you are elsewhere, contact your local crisis line or emergency service. If you are in immediate danger or need urgent medical help, contact local emergency services now.</p></div><div class="cog-verse"><blockquote>“The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.”</blockquote><small>PSALM 34:18 · KJV</small></div><div class="cog-panel" style="margin-top:16px"><h3>A gentle reminder</h3><p class="cog-page-intro">C.O.G. is a faith community, not a crisis-response service or a substitute for professional care. You can ask for prayer and encouragement, but please don't wait for a community reply if you need urgent help. You are worthy of care, and you do not need to face a difficult moment alone.</p></div></div></section>
    <section class="cog-page" id="cog-page-worship"><div class="cog-eyebrow">PRAISE THE LORD</div><h1 class="cog-page-title">Praise & Worship</h1><p class="cog-page-intro">A space to reflect on worship, hymns, and songs of praise.</p><div class="cog-grid" style="margin-top:22px"><article class="cog-card"><div class="cog-card-icon">♫</div><h3>Hymns & Psalms</h3><p>Share hymn recommendations and discuss the words that encourage your faith.</p></article><article class="cog-card"><div class="cog-card-icon">♪</div><h3>Worship reflections</h3><p>Share what worship means to you and how it points your heart toward God.</p></article></div><p class="cog-note">Music playback is not enabled yet. This section is ready for worship discussions and recommendations.</p></section>
+   <section class="cog-page" id="cog-page-credits">
+    <div class="cog-credits-art">
+     <div class="cog-credits-cross">✝</div>
+     <div class="cog-credits-kicker">C.O.G. · CHILDREN OF GOD</div>
+     <h1>CREDITS</h1>
+     <div class="cog-credits-rule"><span>✦</span></div>
+     <div class="cog-credits-list">
+      <div class="cog-credits-row"><span class="cog-credits-symbol">⌘</span><span class="cog-credits-role">Developer</span><span class="cog-credits-dash">—</span><strong>PiLLTae</strong></div>
+      <div class="cog-credits-row"><span class="cog-credits-symbol">♛</span><span class="cog-credits-role">Website Owner</span><span class="cog-credits-dash">—</span><strong>PiLLTae</strong></div>
+      <div class="cog-credits-row"><span class="cog-credits-symbol">◉</span><span class="cog-credits-role">Discord Manager</span><span class="cog-credits-dash">—</span><strong>Buck</strong></div>
+      <div class="cog-credits-row"><span class="cog-credits-symbol">✝</span><span class="cog-credits-role">Discord Preacher</span><span class="cog-credits-dash">—</span><strong>THORX</strong></div>
+      <div class="cog-credits-row"><span class="cog-credits-symbol">✝</span><span class="cog-credits-role">Discord Preacher</span><span class="cog-credits-dash">—</span><strong>Karter</strong></div>
+     </div>
+     <div class="cog-credits-rule cog-credits-rule-bottom"><span>✝</span></div>
+     <p class="cog-credits-thanks">Thank you & God Blesssssss!!!</p>
+     <p class="cog-credits-verse">“For with God nothing shall be impossible.”<br><small>Luke 1:37 · KJV</small></p>
+    </div>
+    <p class="cog-credits-caption">With gratitude to everyone who helps make this community possible. All glory to God.</p>
+   </section>
    <section class="cog-page" id="cog-page-owner">
     <div class="cog-owner-heading"><div><div class="cog-eyebrow">PRIVATE ADMINISTRATION</div><h1 class="cog-page-title">Owner control center</h1><p class="cog-page-intro">Manage access to C.O.G. and keep the community safe.</p></div><button class="cog-btn" onclick="cogLoadOwnerMembers()">Refresh members</button></div>
     <div class="cog-owner-stats"><div><small>CONTROL LEVEL</small><strong>OWNER</strong></div><div><small>MEMBER ACTIONS</small><strong>Kick · Mute · Ban</strong></div><div><small>ACCOUNT SECURITY</small><strong>Server verified</strong></div></div>
