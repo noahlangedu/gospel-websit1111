@@ -1023,6 +1023,20 @@ body.cog-mode>header,body.cog-mode>main,body.cog-mode>footer,body.cog-mode>.musi
 @media(max-width:560px){.cog-credits-art{padding:29px 15px 25px;border-radius:16px}.cog-credits-kicker{font-size:8px;letter-spacing:3px}.cog-credits-row{grid-template-columns:25px minmax(0,1fr) 12px minmax(82px,.75fr);gap:5px}.cog-credits-role{font-size:12px}.cog-credits-row strong{font-size:13px}.cog-credits-symbol{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.cog-credits-cross{animation:none}.cog-credits-row{transition:none}}
 
+
+/* Daily Scripture card */
+.cog-daily-verse{position:relative;overflow:hidden;margin:26px 0;padding:27px 30px;border:1px solid #b99b6545;border-radius:19px;background:radial-gradient(ellipse at 92% 8%,#b99b651b,transparent 42%),linear-gradient(135deg,#17271f,#101b16 72%);box-shadow:0 18px 48px #0003;animation:cogDailyReveal .75s ease both}
+.cog-daily-verse:after{content:"✝";position:absolute;right:28px;bottom:-28px;font-size:118px;color:#d9c18a0b;pointer-events:none}
+.cog-daily-top,.cog-daily-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cog-daily-top{color:#d9c18a;font-size:10px;font-weight:800;letter-spacing:2px}
+.cog-daily-time{color:#a0b0a4;font-size:9px;letter-spacing:1px}
+.cog-daily-verse blockquote{position:relative;z-index:1;margin:23px 0 20px;max-width:900px;color:#f0f3e9;font:500 clamp(19px,2.5vw,27px)/1.55 Manrope,serif;letter-spacing:-.5px}
+.cog-daily-bottom{position:relative;z-index:1;border-top:1px solid #ffffff18;padding-top:14px}
+.cog-daily-bottom strong{color:#d9c18a;font-size:11px;letter-spacing:1.5px}
+.cog-daily-bottom span{color:#9eafa3;font-size:12px}
+@keyframes cogDailyReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){.cog-daily-verse{padding:21px 18px}.cog-daily-time{font-size:8px}.cog-daily-bottom span{width:100%}}
+@media(prefers-reduced-motion:reduce){.cog-daily-verse{animation:none}}
 </style>
 </head>
 <body>
@@ -1057,7 +1071,7 @@ body.cog-mode>header,body.cog-mode>main,body.cog-mode>footer,body.cog-mode>.musi
      <article class="cog-card" onclick="cogShow('prayer')"><div class="cog-card-icon">♡</div><h3>Prayer Wall</h3><p>Share prayer requests and lift up others in prayer.</p></article>
      <article class="cog-card" onclick="cogShow('confession')"><div class="cog-card-icon">✝</div><h3>Confession & Repentance</h3><p>Reflect, seek forgiveness, and encourage one another toward Christ.</p></article>
     </div>
-    <div class="cog-verse"><blockquote>“For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.”</blockquote><small>JOHN 3:16 · KING JAMES VERSION</small></div>
+    <div class="cog-daily-verse" aria-live="polite" aria-atomic="true"><div class="cog-daily-top"><span>✝ &nbsp; DAILY SCRIPTURE</span><span class="cog-daily-time">NEW VERSE EVERY DAY · 2:00 PM EASTERN</span></div><blockquote id="cogDailyVerseText">“For God so loved the world, that he gave his only begotten Son...”</blockquote><div class="cog-daily-bottom"><strong id="cogDailyVerseRef">JOHN 3:16 · KJV</strong><span>Take a moment to reflect on the Word.</span></div></div>
     <div class="cog-support-banner"><div><h2>You're not alone.</h2><p>Here is a free space to be heard, understood, and encouraged. Whatever you're facing, you deserve compassion and support.</p><button class="cog-btn" style="margin-top:13px" onclick="cogShow('support')">Find support</button></div><div class="cog-support-number">988</div></div>
    </section>
    <section class="cog-page" id="cog-page-bible"><div class="cog-eyebrow">THE HOLY SCRIPTURES</div><h1 class="cog-page-title">King James Version</h1><p class="cog-page-intro">The complete 66-book Bible. Choose a book and chapter to begin reading.</p><div class="cog-book-layout"><div class="cog-book-list" id="cogBookList"><div class="cog-status">Loading the books of the Bible…</div></div><div><div class="cog-bible-tools"><select class="cog-input cog-chapter-select" id="cogChapterSelect" aria-label="Chapter" onchange="cogLoadChapter()"><option>Chapter</option></select><input class="cog-input" id="cogVerseSearch" placeholder="Find a verse (e.g. John 3:16)" style="max-width:260px"><button class="cog-btn" onclick="cogSearchVerse()">Search</button></div><article class="cog-scripture" id="cogScripture"><div class="cog-status">Choose a book to read.</div></article></div></div></section>
@@ -1738,6 +1752,52 @@ async function cogClaimOwner(event){event.preventDefault();const input=document.
 async function cogLoadOwnerMembers(){const box=document.getElementById('cogOwnerMembers');if(!box||!cogIsAdmin)return;box.innerHTML='<div class="cog-status">Loading member accounts…</div>';try{const result=await callApi({action:'admin-members'}),members=result.members||[];document.getElementById('cogOwnerCount').textContent=String(members.length);box.replaceChildren();if(!members.length){box.innerHTML='<div class="cog-status">No member accounts found.</div>';return}members.forEach(member=>{const row=document.createElement('div');row.className='cog-owner-member';const main=document.createElement('div');main.className='cog-owner-member-main';const name=document.createElement('strong');name.textContent=member.gamertag||'Member';const status=document.createElement('small');const banned=member.banned_until&&Date.parse(member.banned_until)>Date.now();status.textContent=(member.is_admin?'ADMIN · protected':banned?'BANNED':member.is_muted?'MUTED':'ACTIVE')+' · '+member.user_id.slice(0,8);main.append(name,status);row.append(main);const actions=document.createElement('div');actions.className='cog-owner-member-actions';const add=(label,action,danger=false)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(danger)b.classList.add('danger');b.disabled=!!member.is_admin;b.addEventListener('click',()=>cogModerateMember(member.user_id,action));actions.append(b)};if(!member.is_admin){if(banned)add('Unban','unban');else{add('Kick · 1 min','timeout');add('Ban permanently','ban',true)}add(member.is_muted?'Unmute':'Mute',member.is_muted?'unmute':'mute')}else{const protectedLabel=document.createElement('small');protectedLabel.textContent='Protected owner/admin';protectedLabel.style.color='#d5b777';actions.append(protectedLabel)}row.append(actions);box.append(row)})}catch(e){box.innerHTML='<div class="cog-status">'+cogEsc(e.message||'Could not load members.')+'</div>'}}
 async function cogModerateMember(targetUserId,moderationAction){const labels={timeout:'kick this member with a 1-minute timeout',ban:'permanently ban this member',unban:'remove this member’s ban',mute:'mute this member',unmute:'unmute this member'};if(!confirm('Are you sure you want to '+labels[moderationAction]+'?'))return;let reason='Owner moderation';if(moderationAction==='ban'||moderationAction==='timeout'){const entered=prompt('Reason (optional):','Community rules');if(entered===null)return;reason=entered.slice(0,500)}try{await callApi({action:'moderate',targetUserId,moderationAction,timeoutDuration:moderationAction==='timeout'?'1m':undefined,reason});cogToast('Member action completed.');await cogLoadOwnerMembers()}catch(e){cogToast(e.message||'Moderation action failed.')}} 
 
+
+/* Daily KJV verse: one shared verse per calendar day, rolling over at 2:00 PM America/New_York. */
+(function cogDailyScripture(){
+ const verses=[
+  ["John 3:16","For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."],
+  ["Psalm 23:1","The LORD is my shepherd; I shall not want."],
+  ["Proverbs 3:5","Trust in the LORD with all thine heart; and lean not unto thine own understanding."],
+  ["Isaiah 41:10","Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness."],
+  ["Romans 8:28","And we know that all things work together for good to them that love God, to them who are the called according to his purpose."],
+  ["Philippians 4:13","I can do all things through Christ which strengtheneth me."],
+  ["Matthew 11:28","Come unto me, all ye that labour and are heavy laden, and I will give you rest."],
+  ["Joshua 1:9","Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest."],
+  ["Psalm 46:1","God is our refuge and strength, a very present help in trouble."],
+  ["1 Peter 5:7","Casting all your care upon him; for he careth for you."],
+  ["Romans 12:12","Rejoicing in hope; patient in tribulation; continuing instant in prayer;"],
+  ["John 14:6","Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me."],
+  ["Micah 6:8","He hath shewed thee, O man, what is good; and what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?"],
+  ["Psalm 119:105","Thy word is a lamp unto my feet, and a light unto my path."],
+  ["2 Corinthians 5:7","(For we walk by faith, not by sight:)"],
+  ["Galatians 6:9","And let us not be weary in well doing: for in due season we shall reap, if we faint not."],
+  ["Romans 15:13","Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost."],
+  ["Psalm 34:8","O taste and see that the LORD is good: blessed is the man that trusteth in him."],
+  ["Matthew 5:16","Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven."],
+  ["1 John 4:19","We love him, because he first loved us."],
+  ["Psalm 27:1","The LORD is my light and my salvation; whom shall I fear? the LORD is the strength of my life; of whom shall I be afraid?"],
+  ["James 1:5","If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him."],
+  ["John 8:12","Then spake Jesus again unto them, saying, I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life."],
+  ["Ephesians 2:8","For by grace are ye saved through faith; and that not of yourselves: it is the gift of God:"],
+  ["Psalm 37:4","Delight thyself also in the LORD; and he shall give thee the desires of thine heart."],
+  ["Colossians 3:23","And whatsoever ye do, do it heartily, as to the Lord, and not unto men;"],
+  ["Lamentations 3:22-23","It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness."],
+  ["Hebrews 11:1","Now faith is the substance of things hoped for, the evidence of things not seen."],
+  ["1 Corinthians 16:14","Let all your things be done with charity."],
+  ["John 15:12","This is my commandment, That ye love one another, as I have loved you."]
+ ];
+ const parts=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{});
+ function update(){
+  const p=parts();let day=p.year+"-"+p.month+"-"+p.day;
+  if(Number(p.hour)<14){const d=new Date(Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day)-1));day=d.toISOString().slice(0,10)}
+  let hash=0;for(let i=0;i<day.length;i++)hash=(hash*31+day.charCodeAt(i))>>>0;
+  const verse=verses[hash%verses.length],text=document.getElementById("cogDailyVerseText"),ref=document.getElementById("cogDailyVerseRef");
+  if(text&&ref){text.textContent="“"+verse[1]+"”";ref.textContent=verse[0].toUpperCase()+" · KING JAMES VERSION"}
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",update);else update();
+ window.setInterval(update,30000);
+})();
 </script>
 </body>
 </html>
