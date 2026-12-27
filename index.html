@@ -765,7 +765,7 @@ a:hover{color:#d8a0a4}
 /* C.O.G. — Children Of God */
 :root{--cog-bg:#080f1b;--cog-panel:#101b2b;--cog-panel2:#142238;--cog-line:#26364c;--cog-text:#f3f5f8;--cog-muted:#a5b2c4;--cog-gold:#d5b777;--cog-blue:#8eafd8}
 body.cog-mode>header,body.cog-mode>main,body.cog-mode>footer,body.cog-mode>.music-player{display:none!important}
-#cogApp{position:fixed;inset:0;z-index:40;display:grid;grid-template-columns:260px minmax(0,1fr);background:radial-gradient(ellipse at 70% -20%,#233a5a55,transparent 40%),var(--cog-bg);color:var(--cog-text);font:14px 'DM Sans',sans-serif;overflow:hidden}
+#cogApp{position:fixed;inset:0;z-index:80;display:grid;grid-template-columns:260px minmax(0,1fr);background:radial-gradient(ellipse at 70% -20%,#233a5a55,transparent 40%),var(--cog-bg);color:var(--cog-text);font:14px 'DM Sans',sans-serif;overflow:hidden}
 #cogApp *{box-sizing:border-box}
 .cog-sidebar{display:flex;flex-direction:column;min-height:0;padding:24px 16px;border-right:1px solid var(--cog-line);background:#0b1422}
 .cog-brand{display:flex;align-items:center;gap:12px;padding:4px 10px 24px;border-bottom:1px solid var(--cog-line);color:inherit;text-decoration:none}
@@ -971,6 +971,13 @@ body.cog-mode>header,body.cog-mode>main,body.cog-mode>footer,body.cog-mode>.musi
 .cog-owner-gate-card>small{display:block;margin-top:16px;color:#8797ac;font-size:10px;line-height:1.6}
 .cog-owner-error{min-height:17px;margin-top:7px;color:#f0a6a6;font-size:11px}
 @media(max-width:650px){.cog-owner-heading{align-items:flex-start;flex-direction:column}.cog-owner-stats{grid-template-columns:1fr}.cog-owner-member{align-items:flex-start;flex-direction:column}.cog-owner-member-actions{justify-content:flex-start}.cog-owner-panel{padding:14px}.cog-owner-gate-card{padding:24px}}
+
+
+/* Layering fix: the legacy sign-in overlay must never cover the C.O.G. app at rest. */
+#authOverlay,#termsGate{z-index:100}
+#cogApp{z-index:80}
+#cogApp button,#cogApp a,#cogApp [role="button"]{pointer-events:auto}
+#cogApp:before{pointer-events:none}
 
 </style>
 </head>
