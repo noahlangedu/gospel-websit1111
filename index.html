@@ -841,6 +841,98 @@ body.cog-mode>header,body.cog-mode>main,body.cog-mode>footer,body.cog-mode>.musi
 .cog-support-footnote{margin-top:16px;color:#aeb9c8;font-size:12px;line-height:1.8}
 @media(max-width:650px){.cog-support-banner{align-items:flex-start;flex-direction:column}.cog-support-number{font-size:26px}}
 
+
+/* C.O.G. visual refinement — calm depth, clear hierarchy, and restrained motion */
+:root{--cog-ease:cubic-bezier(.2,.75,.25,1)}
+#cogApp{background:radial-gradient(ellipse at 78% 8%,#314d7130 0,transparent 32%),radial-gradient(ellipse at 10% 88%,#92744312 0,transparent 34%),linear-gradient(145deg,#080f1b,#0a1422 55%,#09111e)}
+#cogApp:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;z-index:0;background-image:radial-gradient(#d9e4f0 .65px,transparent .65px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+.cog-sidebar,.cog-main{position:relative;z-index:1}
+.cog-sidebar{background:linear-gradient(180deg,#0b1422f5,#0a1320f7);box-shadow:12px 0 40px #00000016}
+.cog-cross{box-shadow:0 0 0 5px #d5b7770b,0 8px 24px #0005;transition:transform .35s var(--cog-ease),box-shadow .35s}
+.cog-brand:hover .cog-cross{transform:rotate(-5deg) translateY(-2px);box-shadow:0 0 0 7px #d5b77712,0 12px 30px #0007}
+.cog-nav button{position:relative;overflow:hidden;min-height:42px;transition:background .25s,border-color .25s,color .25s,transform .25s var(--cog-ease)}
+.cog-nav button:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:var(--cog-gold);transform:scaleY(0);transition:transform .25s}
+.cog-nav button.active:before{transform:scaleY(1)}
+.cog-nav button.active{box-shadow:inset 0 0 22px #d5b77708,0 5px 18px #0002}
+.cog-nav .cog-ico{transition:transform .25s var(--cog-ease),color .25s}
+.cog-nav button:hover .cog-ico{transform:scale(1.12)}
+.cog-topbar{box-shadow:0 8px 28px #0002}
+.cog-topbar-title{letter-spacing:1.2px;text-transform:uppercase;color:#dce5f1}
+.cog-user{padding:5px 7px 5px 12px;border:1px solid #ffffff0d;border-radius:999px;background:#ffffff05}
+.cog-content{position:relative;isolation:isolate}
+.cog-hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #52617a66;border-radius:22px;background:linear-gradient(112deg,#172b43 0%,#14243a 47%,#1c2734 100%);box-shadow:0 24px 70px #0005,inset 0 1px #ffffff12}
+.cog-hero:before{content:"";position:absolute;z-index:-1;width:460px;height:460px;right:-110px;top:-220px;border-radius:50%;background:radial-gradient(circle,#d5b77728 0,#8eafd812 38%,transparent 70%);filter:blur(3px);animation:cogGlow 9s ease-in-out infinite alternate}
+.cog-hero:after{content:"✝";position:absolute;z-index:-1;right:8%;bottom:-100px;color:#e7d4a60b;font:340px Georgia;transform:rotate(-8deg);animation:cogFloat 10s ease-in-out infinite}
+.cog-hero h1{letter-spacing:-2.4px;text-wrap:balance;text-shadow:0 8px 32px #0003}
+.cog-hero h1 span{background:linear-gradient(100deg,#f0dfb8,#c4a66e 55%,#e6d5ad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cog-hero p{max-width:570px;line-height:1.9;color:#c3cfdd}
+.cog-eyebrow{letter-spacing:2.5px}
+.cog-btn{position:relative;overflow:hidden;transition:transform .22s var(--cog-ease),background .22s,border-color .22s,box-shadow .22s}
+.cog-btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#ffffff22 48%,transparent 72%);transform:translateX(-130%);transition:transform .55s}
+.cog-btn:hover{transform:translateY(-2px);box-shadow:0 9px 24px #0003}
+.cog-btn:hover:after{transform:translateX(130%)}
+.cog-btn:active{transform:translateY(0) scale(.985)}
+.cog-section-head{margin-top:42px}
+.cog-section-head h2{letter-spacing:-.5px}
+.cog-card{position:relative;overflow:hidden;min-height:170px;border-radius:16px;background:linear-gradient(145deg,#14243a,#101b2b);border:1px solid #30435d;box-shadow:0 12px 32px #0002;cursor:pointer;transition:transform .35s var(--cog-ease),border-color .3s,box-shadow .35s,background .3s}
+.cog-card:before{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),#d5b77714,transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.cog-card:hover{transform:translateY(-6px);border-color:#8a7955;box-shadow:0 22px 44px #0004}
+.cog-card:hover:before{opacity:1}
+.cog-card-icon{width:44px;height:44px;border:1px solid #d5b77738;border-radius:13px;background:linear-gradient(145deg,#d5b77720,#8eafd80c);box-shadow:inset 0 1px #ffffff12}
+.cog-card h3{font-size:16px;letter-spacing:-.2px}
+.cog-card p{line-height:1.75}
+.cog-verse{position:relative;overflow:hidden;margin-top:22px;padding:29px 32px;border:1px solid #66583d;border-radius:16px;background:linear-gradient(115deg,#24271f,#172438 78%);box-shadow:0 16px 40px #0002}
+.cog-verse:before{content:"“";position:absolute;right:22px;top:-36px;color:#d5b77713;font:170px Georgia}
+.cog-verse blockquote{position:relative;font:italic 19px/1.8 Georgia,serif;color:#e9e1d0}
+.cog-verse small{letter-spacing:1.8px;color:#d5b777}
+.cog-support-banner{position:relative;overflow:hidden;box-shadow:0 16px 42px #0003}
+.cog-support-banner:after{content:"";position:absolute;right:16%;top:-100px;width:230px;height:230px;border-radius:50%;border:1px solid #d5b77716;box-shadow:0 0 0 24px #d5b77708,0 0 0 50px #d5b77705;pointer-events:none}
+.cog-page-title{letter-spacing:-1px}
+.cog-page-intro{line-height:1.8}
+.cog-book-layout,.cog-chat-layout{gap:18px}
+.cog-book-list,.cog-scripture,.cog-compose,.cog-feed{border-color:#2b3e57;box-shadow:0 12px 34px #0002}
+.cog-book-list button{transition:background .2s,color .2s,padding .2s}
+.cog-book-list button:hover{padding-left:15px}
+.cog-book-list button.active{box-shadow:inset 2px 0 var(--cog-gold)}
+.cog-scripture{background:linear-gradient(145deg,#111e30,#101a29)}
+.cog-scripture h2{font:700 24px Manrope;letter-spacing:-.7px}
+.cog-scripture p{line-height:2.05;color:#dce4ef}
+.cog-scripture sup{color:var(--cog-gold);font-weight:800;margin-right:7px}
+.cog-msg{border-bottom-color:#ffffff10;animation:cogMsgIn .35s var(--cog-ease) both}
+.cog-msg:hover{background:#ffffff04}
+.cog-msg-name{color:#e3c98e}
+.cog-status{border:1px dashed #3b506b;border-radius:12px;background:#ffffff04;padding:22px;color:#aab8ca}
+.cog-support-callout{box-shadow:0 20px 50px #0003}
+.cog-sidebar-foot{color:#8998ab}
+#cogApp button:focus-visible,#cogApp a:focus-visible,#cogApp input:focus-visible,#cogApp textarea:focus-visible,#cogApp select:focus-visible{outline:2px solid #d5b777;outline-offset:3px}
+#cogApp ::selection{background:#d5b77755;color:#fff}
+#cogApp ::-webkit-scrollbar{width:9px;height:9px}
+#cogApp ::-webkit-scrollbar-thumb{background:#344963;border:2px solid #0b1422;border-radius:20px}
+#cogApp ::-webkit-scrollbar-thumb:hover{background:#536985}
+.cog-page.active{animation:cogPageIn .42s var(--cog-ease) both}
+.cog-page.active .cog-card{animation:cogCardIn .55s var(--cog-ease) both}
+.cog-page.active .cog-card:nth-child(2){animation-delay:70ms}
+.cog-page.active .cog-card:nth-child(3){animation-delay:140ms}
+@keyframes cogGlow{from{transform:translate3d(-10px,0,0) scale(.92);opacity:.65}to{transform:translate3d(18px,18px,0) scale(1.08);opacity:1}}
+@keyframes cogFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-13px) rotate(-5deg)}}
+@keyframes cogPageIn{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes cogCardIn{from{opacity:0;transform:translateY(13px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes cogMsgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){#cogApp{grid-template-columns:210px minmax(0,1fr)}.cog-sidebar{padding:18px 11px}.cog-content{padding:26px 22px 60px}}
+@media(max-width:650px){
+ #cogApp{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .cog-sidebar{min-height:0;padding:10px 12px 8px;border-right:0;border-bottom:1px solid var(--cog-line);box-shadow:0 8px 25px #0003}
+ .cog-brand{padding:0 5px 9px;border-bottom:0}.cog-cross{width:32px;height:32px;font-size:19px;border-radius:10px}
+ .cog-brand b{font-size:15px}.cog-brand small{font-size:8px}
+ .cog-nav{display:flex;gap:5px;padding:4px 0 0;overflow-x:auto;scrollbar-width:none}.cog-nav::-webkit-scrollbar{display:none}
+ .cog-nav-label{display:none}.cog-nav button{flex:0 0 auto;width:auto;min-height:35px;padding:7px 9px;font-size:10px;white-space:nowrap}.cog-nav .cog-ico{font-size:13px}
+ .cog-sidebar-foot{display:none}.cog-main{min-height:0}.cog-topbar{position:relative;padding:10px 14px}
+ .cog-content{padding:18px 14px 48px}.cog-hero{padding:31px 22px;border-radius:17px}
+ .cog-hero h1{font-size:clamp(34px,10vw,46px);letter-spacing:-1.8px}.cog-hero:after{right:-28px;bottom:-62px;font-size:220px}
+ .cog-grid{grid-template-columns:1fr}.cog-card{min-height:0}.cog-verse{padding:22px 20px}.cog-verse blockquote{font-size:17px}.cog-support-banner{padding:19px}
+}
+@media(prefers-reduced-motion:reduce){#cogApp *,#cogApp *:before,#cogApp *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
@@ -1475,6 +1567,25 @@ async function cogSend(kind){const input=document.getElementById(cogInputMap[kin
 document.addEventListener('DOMContentLoaded',()=>{cogShow('home');cogSyncAuth()});
 if(typeof window.afterLogin==='function'){const cogOriginalAfterLogin=window.afterLogin;window.afterLogin=async function(){await cogOriginalAfterLogin();await cogSyncAuth()}}
 if(typeof window.setAuthMode==='function'){const cogOriginalSetAuthMode=window.setAuthMode;window.setAuthMode=function(mode){cogOriginalSetAuthMode(mode);document.getElementById('authTitle').textContent=mode==='login'?'Welcome back to C.O.G.':'Join Children Of God';document.getElementById('authSubtitle').textContent=mode==='login'?'Sign in to continue in prayer, Scripture, and fellowship.':'Create an account to take part in the C.O.G. community.'}}\ndb.auth.onAuthStateChange((event)=>{if(event==='SIGNED_IN'||event==='SIGNED_OUT')setTimeout(cogSyncAuth,100)});
+
+
+/* Small pointer-light interactions; disabled for touch and reduced-motion users. */
+(function cogPolishInteractions(){
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduced)return;
+ document.querySelectorAll(".cog-card").forEach(card=>{
+  card.addEventListener("pointermove",event=>{
+   if(event.pointerType==="touch")return;
+   const rect=card.getBoundingClientRect();
+   card.style.setProperty("--mx",(event.clientX-rect.left)+"px");
+   card.style.setProperty("--my",(event.clientY-rect.top)+"px");
+  });
+ });
+ const nav=document.querySelector(".cog-nav");
+ if(nav)nav.addEventListener("wheel",event=>{
+  if(Math.abs(event.deltaY)>Math.abs(event.deltaX)){nav.scrollLeft+=event.deltaY;event.preventDefault()}
+ },{passive:false});
+})();
 
 </script>
 </body>
